@@ -474,7 +474,46 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sample-rate", type=int, default=DEFAULT_SAMPLE_RATE, help="계산 전 공통 샘플레이트. 기본 16000 Hz.")
     parser.add_argument("--max-delay-seconds", type=float, default=DEFAULT_MAX_DELAY_SECONDS, help="고정 지연 탐색 범위. 기본 ±0.5초, 0이면 시작 시점을 유지합니다.")
     parser.add_argument("--prefilter-bpf", action="store_true", help="등록된 새 144조건의 원본/BPF를 같은 Clean 구간으로 비교해 별도 회차에 보존합니다.")
+    parser.add_argument("--wiener-fixed", action="store_true", help="완료된 두 Wiener 후보×두 Butterworth 회차의 576개 WAV를 계산합니다.")
+    parser.add_argument("--wiener-run-id", help="--wiener-fixed에 사용할 명시적인 완료 처리 회차 ID입니다.")
+    parser.add_argument("--post-candidates", action="store_true", help="완료된 Butterworth→SS·Wiener 8개 조합의 STOI·ESTOI를 계산합니다.")
+    parser.add_argument("--ss-run-id", help="--post-candidates에 사용할 명시적인 SS 완료 회차 ID입니다.")
     args = parser.parse_args(argv)
+    if args.post_candidates:
+        if (not args.ss_run_id or not args.wiener_run_id or args.wiener_fixed
+                or args.prefilter_bpf or args.algorithm
+                or args.max_delay_seconds != DEFAULT_MAX_DELAY_SECONDS
+                or args.sample_rate != DEFAULT_SAMPLE_RATE
+                or args.root.resolve() != PROJECT_ROOT
+                or args.output_dir.resolve() != DEFAULT_OUTPUT_DIR):
+            parser.error('--post-candidates requires both run IDs and the fixed 16kHz, ±0.5s paired method.')
+        from .post_metrics import generate as generate_post
+        try:
+            result = generate_post(args.ss_run_id, args.wiener_run_id)
+        except (ValueError, OSError, KeyError) as error:
+            print(json.dumps({'status': 'error', 'message': str(error)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
+    if args.ss_run_id:
+        parser.error('--ss-run-id is only used with --post-candidates.')
+    if args.wiener_fixed:
+        if (not args.wiener_run_id or args.prefilter_bpf or args.algorithm
+                or args.max_delay_seconds != DEFAULT_MAX_DELAY_SECONDS
+                or args.sample_rate != DEFAULT_SAMPLE_RATE
+                or args.root.resolve() != PROJECT_ROOT
+                or args.output_dir.resolve() != DEFAULT_OUTPUT_DIR):
+            parser.error('--wiener-fixed requires --wiener-run-id and the fixed 16kHz, ±0.5s paired method.')
+        from .wiener_metrics import generate as generate_wiener
+        try:
+            result = generate_wiener(args.wiener_run_id)
+        except (ValueError, OSError, KeyError) as error:
+            print(json.dumps({'status': 'error', 'message': str(error)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
+    if args.wiener_run_id:
+        parser.error('--wiener-run-id is only used with --wiener-fixed.')
     if args.prefilter_bpf:
         from .prefilter_metrics import generate
         try:

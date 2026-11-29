@@ -468,14 +468,36 @@ def export_results(root=PROJECT_ROOT):
         analysis = export_noise_analysis(root, stage, manifest, fingerprints)
         clean_recordings = copy_clean_collection(root, stage, files)
         copy_registered_inputs(root, stage, files)
+        paper_study_path = Path(__file__).with_name("paper_study.py")
+        paper_study = None
+        if paper_study_path.is_file():
+            import importlib.util as _importlib_util
+            _spec = _importlib_util.spec_from_file_location("paper_study", paper_study_path)
+            _module = _importlib_util.module_from_spec(_spec)
+            _spec.loader.exec_module(_module)
+            paper_study = _module.export_paper_study(root, stage, files)
         peak_comparisons = export_peak_analysis(root, stage, files)
         export_mixture_summary(root, stage)
         export_fixed_prefilter(root, stage, files)
         export_fixed_prefilter(root, stage, files, bpf=True)
         write_json(stage / "audio/catalog.json", {"version": 1, "files": files})
+        listening_path = root / 'experiment/listening/five-methods-20261128-v2/assignment.json'
+        if listening_path.is_file():
+            assignment = load_json(listening_path)
+            selected = [trial for group in assignment['groups'] for trial in group['trials']]
+            exported = {entry['path']: entry for entry in files}
+            if len(selected) != 60 or len({r['audio_id'] for r in selected}) != 60:
+                raise ValueError('Listening assignment requires sixty distinct selected audio files.')
+            for trial in selected:
+                if exported.get(trial['audio_path'], {}).get('sha256') != trial['sha256']:
+                    raise ValueError('Listening assignment audio fingerprint differs.')
+                if trial['processing_id'] in 'ABC' and (trial['stoi'] is not None or trial['estoi'] is not None):
+                    raise ValueError('Unmeasured listening scores must remain null.')
+            (stage / 'listening_study').mkdir()
+            write_json(stage / 'listening_study/assignment.json', assignment)
         write_json(stage / "manifest.json", manifest)
         write_json(stage / "results.json", rows)
-        write_json(stage / "export.json", {"version": 1, "exported_at": datetime.now(timezone.utc).isoformat(), "audio_files": len(files), "metric_rows": len(rows)})
+        write_json(stage / "export.json", {"version": 1, "exported_at": datetime.now(timezone.utc).isoformat(), "audio_files": len(files), "metric_rows": len(rows), "paper_study": paper_study})
         if destination.exists():
             destination.rename(backup)
         try:
@@ -484,7 +506,7 @@ def export_results(root=PROJECT_ROOT):
             if backup.exists():
                 backup.rename(destination)
             raise
-        return {"audio": len(files), "metrics": len(rows), "clean_recordings": clean_recordings, "noise_analysis": analysis, "peak_comparisons": peak_comparisons, "destination": str(destination)}
+        return {"audio": len(files), "metrics": len(rows), "clean_recordings": clean_recordings, "noise_analysis": analysis, "peak_comparisons": peak_comparisons, "paper_study": paper_study, "destination": str(destination)}
     finally:
         if stage.exists():
             shutil.rmtree(stage)

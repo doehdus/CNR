@@ -33,10 +33,10 @@ test('STOI·ESTOI와 SNR 4단계가 12×3 표의 무처리·처리·Δ 및 36쌍
   }
   hashes={};app.render();assert.equal(get('#prefilter-analysis-content').hidden,true);assert.match(get('#prefilter-analysis-status').textContent,/표시를 보류/);
 });
-test('분석 메뉴와 화면은 사전필터링 바로 다음이며 재생표와 별도로 표시한다',async()=>{
+test('STOI·ESTOI 요약과 상세표는 독립된 후처리 섹터 다음에 통합 표시된다',async()=>{
   const html=await readFile(new URL('../../src/collection/index.html',import.meta.url),'utf8');
-  assert(html.indexOf('href="#prefilter"')<html.indexOf('href="#prefilter-analysis"'));
-  assert(html.indexOf('href="#prefilter-analysis"')<html.indexOf('href="#demo"'));
-  assert(html.indexOf('id="prefilter"')<html.indexOf('id="prefilter-analysis"'));
-  assert(html.indexOf('id="prefilter-analysis"')<html.indexOf('id="demo"'));
+  assert(html.indexOf('href="#wiener-results"')<html.indexOf('href="#metrics"'));
+  assert(html.indexOf('id="wiener-results"')<html.indexOf('id="metrics"'));
+  assert(html.indexOf('id="metrics"')<html.indexOf('id="metrics-table"'));
+  assert(html.indexOf('id="metrics-table"')<html.indexOf('id="listening-test"'));
 });

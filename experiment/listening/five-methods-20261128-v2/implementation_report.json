@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-28",
+  "study_id": "five-methods-20261128-v2",
+  "deployment_version": 43,
+  "deployment_status": "succeeded",
+  "site_url": "https://cnr.hillyparsnip1.chatgpt.site",
+  "researcher_url": "https://cnr.hillyparsnip1.chatgpt.site/website/listening-study-admin.html",
+  "group_urls": {
+    "1": "https://cnr.hillyparsnip1.chatgpt.site/website/listening-study.html?group=1",
+    "2": "https://cnr.hillyparsnip1.chatgpt.site/website/listening-study.html?group=2",
+    "3": "https://cnr.hillyparsnip1.chatgpt.site/website/listening-study.html?group=3",
+    "4": "https://cnr.hillyparsnip1.chatgpt.site/website/listening-study.html?group=4",
+    "5": "https://cnr.hillyparsnip1.chatgpt.site/website/listening-study.html?group=5"
+  },
+  "response_mode": "four existing multiple-choice questions (4 choices plus unknown), two positive 1-5 ratings; click only",
+  "assignment_audio_count": 60,
+  "assignment_unchanged": true,
+  "measured_audio_count": 24,
+  "unmeasured_audio_count": 36,
+  "unmeasured_value": null,
+  "new_stoi_estoi_calculations": 0,
+  "new_audio_processing": 0,
+  "agent_created_research_responses": 0,
+  "objective_correlation_max_distinct_audio": 24,
+  "local_snapshot_wav_count": 1611,
+  "deployed_wav_count": 1347,
+  "web_tests": {
+    "passed": 110,
+    "failed": 0
+  },
+  "selection_tests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "export_tests": {
+    "passed": 13,
+    "skipped_legacy_archive": 2,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "build": "passed",
+  "live_http_checks": {
+    "participant_page": 200,
+    "researcher_page": 200,
+    "private_assignment_public_url": 404,
+    "unauthenticated_study_state": 401
+  },
+  "unverified": [
+    "Visual browser interaction and actual listening: browser access host unavailable."
+  ],
+  "changed_files": [
+    "README.md",
+    "PROJECT_CONTEXT.md",
+    "CONTRIBUTING.md",
+    "code/config/listening_study.json",
+    "code/evaluation/select_listening_study.py",
+    "code/tests/evaluation/test_listening_study.py",
+    "export/export_results.py",
+    "experiment/listening/five-methods-20261128-v2/assignment.json",
+    "experiment/listening/five-methods-20261128-v2/listening_test_manifest.csv",
+    "website/backend/api/research.ts",
+    "website/backend/migrations/0006_five_method_listening.sql",
+    "website/backend/migrations/meta/_journal.json",
+    "website/backend/surveys/listening-study.ts",
+    "website/scripts/prepare-audio.mjs",
+    "website/scripts/prepare-backend.mjs",
+    "website/scripts/prepare-frontend.mjs",
+    "website/scripts/verify-dataset.mjs",
+    "website/shared/research/listening-study.js",
+    "website/src/collection/index.html",
+    "website/src/comparison/paper-study.js",
+    "website/src/listening-test/listening-study.html",
+    "website/src/listening-test/listening-study-participant.js",
+    "website/src/listening-test/listening-study-admin.html",
+    "website/src/listening-test/listening-study-admin.js",
+    "website/tests/backend/listening-study.test.js",
+    "website/tests/frontend/listening-study.test.js",
+    "website/tests/frontend/paper-study.test.js",
+    "website/tests/shared/listening-study.test.js",
+    "website/tests/integration/deployed-audio.test.js"
+  ],
+  "retained_unpublished_draft_artifacts": [
+    "experiment/listening/five-methods-20261128-v1/assignment.json",
+    "experiment/listening/five-methods-20261128-v1/listening_test_manifest.csv"
+  ]
+}

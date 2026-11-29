@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "status": "completed",
+  "evaluation_run_id": "20261126T125101Z-a13a2f59",
+  "processing_runs": {
+    "ss_fixed": "20261126T085030Z-3eb9b0b1",
+    "wiener_fixed": "20261126T101826Z-36bd5774"
+  },
+  "planned_scored_wavs": 1152,
+  "actual_scored_wavs": 1152,
+  "planned_score_values": 2304,
+  "actual_score_values": 2304,
+  "planned_groups": 96,
+  "actual_groups": 96,
+  "reference_count": 12,
+  "tool_version": "pystoi/0.4.1; numpy/2.5.4; scipy/1.18.1; soundfile/0.13.1; cnr/2",
+  "method": {
+    "sample_rate_hz": 16000,
+    "clean_reference": "registered unfiltered Clean WAV",
+    "alignment": "one absolute cross-correlation delay from paired Butterworth WAV, reused for SS 01/02 and Wiener 01/02",
+    "max_delay_seconds": 0.5,
+    "interval": "complete Clean overlap shared by all four postprocessors of each BPF/noise/SNR/statement condition",
+    "score": "raw pystoi 0.4.1 STOI and ESTOI coefficients"
+  },
+  "source_manifests": {
+    "ss_fixed/ss01/bpf01": {
+      "path": "experiment/post/ss_fixed/ss01/bpf01/20261126T085030Z-3eb9b0b1/result.json",
+      "sha256": "3101c216c71ef267ed53852b11a9df9af2f0bd63582fed9698569427fbaef3f4"
+    },
+    "ss_fixed/ss01/bpf02": {
+      "path": "experiment/post/ss_fixed/ss01/bpf02/20261126T085030Z-3eb9b0b1/result.json",
+      "sha256": "4a262db92e1dc53581b3e0c05d2f7ccb79509b243f8a3d26966957f3107e4d99"
+    },
+    "ss_fixed/ss02/bpf01": {
+      "path": "experiment/post/ss_fixed/ss02/bpf01/20261126T085030Z-3eb9b0b1/result.json",
+      "sha256": "2f480979894866e20e7fdf9b9f59d8d9a1bf87e78c0a2fc8ea79efdfee19fba0"
+    },
+    "ss_fixed/ss02/bpf02": {
+      "path": "experiment/post/ss_fixed/ss02/bpf02/20261126T085030Z-3eb9b0b1/result.json",
+      "sha256": "a02e6ca41c491434c59b1965a27e827db9c1cc7b5908db342d18701341b409f1"
+    },
+    "wiener_fixed/wiener01/bpf01": {
+      "path": "experiment/post/wiener_fixed/wiener01/bpf01/20261126T101826Z-36bd5774/result.json",
+      "sha256": "dfede173811dcc9a5e354014617d92b7528d8a99ea7c55d16cc308ad2baa91e1"
+    },
+    "wiener_fixed/wiener01/bpf02": {
+      "path": "experiment/post/wiener_fixed/wiener01/bpf02/20261126T101826Z-36bd5774/result.json",
+      "sha256": "ab988af04047b91e8df932533fb62374e66a9ac64f90f18d75f5a0e3faa52953"
+    },
+    "wiener_fixed/wiener02/bpf01": {
+      "path": "experiment/post/wiener_fixed/wiener02/bpf01/20261126T101826Z-36bd5774/result.json",
+      "sha256": "ddaee698aa0a86f2620ddda15cbb89374a32dbbdba9ae5c18c956e54d3622902"
+    },
+    "wiener_fixed/wiener02/bpf02": {
+      "path": "experiment/post/wiener_fixed/wiener02/bpf02/20261126T101826Z-36bd5774/result.json",
+      "sha256": "7cd738297ae7002e88444ae3c8fc9f01a13b8e578d6477102b2f43f5a26469de"
+    }
+  },
+  "input_registry_sha256": "bea4702868d5aa9c42169ee21b2fafac8bc52fbd669af9cecf594a386f1c35b8",
+  "workflow_sha256": "273358c9179865982915ff0a31889d063e8a7c4654a93a0fdbc932f44570a121",
+  "code_sha256": {
+    "code/evaluation/post_metrics.py": "9c0f78bbcb878c4dab27a7d4876dd2ef7303e7e8de99ce4329556210cf4c26ee",
+    "code/evaluation/calculate_metrics.py": "fb1c12a6eafa9474ad27713b2d812c8748853945c7736492783008f4d4c4308c"
+  },
+  "artifacts": {
+    "conditions.csv": {
+      "size": 606972,
+      "sha256": "769605dd6e477e48ef845915626fc5fcfb67d3850e0ff0d50222806211891e9a"
+    },
+    "group_summary.csv": {
+      "size": 14735,
+      "sha256": "ad84185ac3a30dde329cf92b354f5663f732081d3988aed646c99fa414a0c616"
+    },
+    "code/evaluation/calculate_metrics.py": {
+      "size": 31638,
+      "sha256": "fb1c12a6eafa9474ad27713b2d812c8748853945c7736492783008f4d4c4308c"
+    },
+    "code/evaluation/post_metrics.py": {
+      "size": 15832,
+      "sha256": "9c0f78bbcb878c4dab27a7d4876dd2ef7303e7e8de99ce4329556210cf4c26ee"
+    }
+  },
+  "selection_evaluation_split": null,
+  "interpretation": "Same 12 statements and 144 mixtures were used for candidate setting; paired diagnostic scores are not independent final evaluation evidence."
+}

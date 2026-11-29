@@ -29,11 +29,11 @@ test('5개 참여 링크와 QR은 같은 그룹 주소이며 완료 평균·대�
  assert(!walk(get('#prefilter-listening-means')).some(e=>e.textContent==='75.00%'));
  assert.match(get('#prefilter-listening-empty').textContent,/객관 지표 계산 후/);
 });
-test('새 메뉴 위치와 참여 화면은 확정된 문항·척도·개별 재생으로 연결된다',async()=>{
+test('청취평가 메뉴와 참여 화면은 STOI·ESTOI 지표 다음이며 종합비교와 분리되어 있다',async()=>{
  const html=await readFile(new URL('../../src/collection/index.html',import.meta.url),'utf8');
- assert(html.indexOf('href="#prefilter-analysis"')<html.indexOf('href="#prefilter-listening"'));assert(html.indexOf('href="#prefilter-listening"')<html.indexOf('href="#demo"'));
- assert(html.indexOf('id="prefilter-analysis"')<html.indexOf('id="prefilter-listening"'));assert(html.indexOf('id="prefilter-listening"')<html.indexOf('id="demo"'));
- const survey=await readFile(new URL('../../src/listening-test/prefilter-survey.html',import.meta.url),'utf8');assert(survey.includes('<audio'));assert(survey.includes('총 12개'));assert(survey.includes('1~5점'));assert(!survey.includes('−1dB'));assert(!survey.includes('진행자가 재생'));
+ assert(html.indexOf('href="#metrics"')<html.indexOf('href="#listening-test"'));assert(html.indexOf('href="#listening-test"')<html.indexOf('href="#analysis"'));
+ assert(html.indexOf('id="metrics-table"')<html.indexOf('id="listening-test"'));assert(html.indexOf('id="listening-test"')<html.indexOf('id="analysis"'));
+ const survey=await readFile(new URL('../../src/listening-test/prefilter-survey.html',import.meta.url),'utf8');assert(survey.includes('<audio'));assert(survey.includes('총 12개'));assert(survey.includes('1~5점'));assert(!survey.includes('−1dB'));assert(!survey.includes('진행자가 재생'));assert(!survey.includes('./#prefilter-listening'));
 });
 test('재생 기록 저장이 지연되어도 연속 다시 듣기 두 번을 모두 기록하고 제출을 잠근다',async t=>{
  const elements=new Map(),get=id=>{if(!elements.has(id)){const e=new Element();e.classList={toggle(){}};e.reset=()=>{};e.pause=()=>{};elements.set(id,e);}return elements.get(id);};

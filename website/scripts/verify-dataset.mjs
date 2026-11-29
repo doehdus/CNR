@@ -11,6 +11,8 @@ import { metricMatchesInputs } from '../shared/research/study-tables.js';
 import { normalizeNoiseAnalysis, noiseAnalysisMatches, noiseAnalysisImages } from '../shared/research/noise-analysis-data.js';
 import { normalizeCleanCollection, collectionMatches } from '../shared/research/collection-data.js';
 import { normalizeListeningAssignment } from '../shared/research/prefilter-listening-data.js';
+import { normalizePaperStudy } from '../shared/research/paper-study-data.js';
+import { validateStudy } from '../shared/research/listening-study.js';
 
 const manifest = JSON.parse(await readFile(new URL('../public/dataset/manifest.json', import.meta.url), 'utf8'));
 const rows = validateMetricResults(JSON.parse(await readFile(new URL('../public/dataset/results.json', import.meta.url), 'utf8')), { allowEmpty: manifest.samples.every(sample => sample.kind === 'clean') });
@@ -149,3 +151,40 @@ try {
  for(const group of listening.groups)for(const row of group.conditions)for(const kind of ['input','output'])if(fingerprints[row[kind+'_path']]!==row[kind+'_sha256'])throw Error('Listening assignment WAV fingerprint mismatch.');
  console.log('Verified prefilter listening: 5 groups, 30 paired conditions, 60 existing WAVs.');
 }catch(e){if(e.code!=='ENOENT')throw e;}
+
+let paperStudy = null;
+try {
+  paperStudy = normalizePaperStudy(JSON.parse(await readFile(new URL('../public/dataset/paper_study/data.json', import.meta.url), 'utf8')));
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+if (paperStudy) {
+  for (const graph of paperStudy.graphs) {
+    const target = new URL('../public/dataset/' + graph.path, import.meta.url);
+    if (await realpath(target) !== fileURLToPath(target)) throw Error('Paper study graph must stay inside dataset.');
+    const bytes = await readFile(target);
+    if (createHash('sha256').update(bytes).digest('hex') !== graph.sha256 || !bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
+      throw Error(`Paper study graph SHA-256 mismatch: ${graph.id}`);
+    }
+  }
+  const csvBytes = await readFile(new URL('../public/dataset/' + paperStudy.post_evaluation.csv_path, import.meta.url));
+  if (createHash('sha256').update(csvBytes).digest('hex') !== paperStudy.post_evaluation.csv_sha256) {
+    throw Error('Paper study conditions CSV SHA-256 mismatch.');
+  }
+  for (const row of paperStudy.post_evaluation.conditions) {
+    if (!fingerprints[row.output_path]) throw Error(`Missing exported post audio: ${row.output_path}`);
+  }
+  console.log(`Verified paper study: ${paperStudy.graphs.length} graphs, ${paperStudy.post_evaluation.conditions.length} scored conditions.`);
+}
+try {
+  const study = validateStudy(JSON.parse(await readFile(new URL('../public/dataset/listening_study/assignment.json', import.meta.url), 'utf8')));
+  const selected = study.groups.flatMap(g => g.trials);
+  for (const row of selected) {
+    if (fingerprints[row.audio_path] !== row.sha256) throw Error('Selected listening audio fingerprint differs.');
+    if (row.postfilter_id) {
+      const measured = paperStudy?.post_evaluation.conditions.find(r => r.output_path === row.audio_path);
+      if (!measured || measured.stoi !== row.stoi || measured.estoi !== row.estoi) throw Error('Selected listening scores differ from completed per-file metrics.');
+    }
+  }
+  console.log('Verified listening study: 60 WAVs, 24 measured + 36 NULL, five fixed groups.');
+} catch (error) { if (error.code !== 'ENOENT') throw error; }

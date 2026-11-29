@@ -50,7 +50,9 @@ GitHub에는 현재 입력 WAV 171개와 코드·설정·검사 자료를 공유
 
 확정한 두 Butterworth 필터의 SOS 계수를 각각 C 코드에 넣고, 공통 출력 감쇠 −1.7dB로 중간 WAV를 **각 144개, 총 288개** 생성·검증했습니다. 독립 SciPy 처리와 최대 차이는 **0 LSB**, 클리핑은 0샘플입니다. 회차별 결과는 WAV 144개·통합 기록 1개·코드 사본 2개의 **147파일**로 보존합니다.
 
-[확정 설정과 완료 기록](PROJECT_CONTEXT.md#2026-11-24-butterworth-고정-sos와-간소화-결과), [폴더 구조와 실행법](CONTRIBUTING.md)을 따릅니다. 후처리·객관 지표·청취평가·웹 반영은 후속 작업입니다.
+팀원 고정형 SS 구현을 확인해 같은 동작을 C로 옮겼습니다. 감산 1(`ss01`)·감산 5(`ss02`)의 C 코드와 결과 회차를 각각 분리했습니다. Wiener 01(`μ=1.0`)·02(`μ=1.5`)도 C로 구현했습니다. 두 Butterworth 출력에서 SS·Wiener 네 후보로 분기한 **1,152개 WAV**를 생성·검증하고, 동일 조건으로 STOI·ESTOI **2,304값**을 계산해 저장했습니다. Log-MMSE는 후속 작업입니다. 새 청취평가는 5그룹·60음원에서 기존 객관식 4문항과 두 평점을 모두 클릭으로 수집하도록 구현했습니다. 후처리 24개만 기존 객관 지표에 연결하고 나머지 36개는 NULL로 유지합니다. [확정 설계와 구현 기록](PROJECT_CONTEXT.md#2026-11-28-다섯-처리-방식의-청취평가-구현-요청)을 따릅니다.
+
+[SS·Wiener STOI·ESTOI 재측정 결과](experiment/evaluation/post_candidates/20261126T125101Z-a13a2f59/result.json), [평가 기록](PROJECT_CONTEXT.md#2026-11-26-sswiener-stoiestoi-재측정), [Wiener 후보별 완료 기록](PROJECT_CONTEXT.md#2026-11-26-butterworth-후-wiener-후보별-처리), [SS 후보별 완료 기록](PROJECT_CONTEXT.md#2026-11-26-고정형-ss-후보별-코드와-결과-분리), [Butterworth 완료 기록](PROJECT_CONTEXT.md#2026-11-24-butterworth-고정-sos와-간소화-결과), [폴더 구조와 실행법](CONTRIBUTING.md)을 따릅니다.
 
 ## 문서
 

@@ -1,0 +1,33 @@
+{
+  "study_id": "five-methods-20261128-v2",
+  "assignment_version": 1,
+  "questionnaire_version": "five-methods-mc-v1",
+  "scale_version": "positive-likert-1-5-v1",
+  "methods": {
+    "A": {"prefilter_id": null, "postfilter_id": null},
+    "B": {"prefilter_id": "bpf01", "postfilter_id": null},
+    "C": {"prefilter_id": "bpf02", "postfilter_id": null},
+    "D": {"prefilter_id": "bpf01", "postfilter_id": "ss01"},
+    "E": {"prefilter_id": "bpf01", "postfilter_id": "wiener01"}
+  },
+  "rows": [
+    ["instruction01", "single", 0, "ABCDE"],
+    ["warning01", "single", 5, "BCDEA"],
+    ["instruction02", "single", 10, "EABCD"],
+    ["warning02", "single", 20, "DEABC"],
+    ["warning03", "complex", 0, "EABCD"],
+    ["instruction03", "complex", 5, "ABCDE"],
+    ["warning04", "complex", 10, "BCDEA"],
+    ["instruction04", "complex", 20, "CDEAB"],
+    ["instruction05", "changing", 0, "DEABC"],
+    ["warning05", "changing", 5, "CDEAB"],
+    ["warning06", "changing", 10, "ABCDE"],
+    ["instruction06", "changing", 20, "BCDEA"]
+  ],
+  "post_evaluation": "experiment/evaluation/post_candidates/20261126T125101Z-a13a2f59/conditions.csv",
+  "limitations": [
+    "문장과 소음·SNR이 고정 연결되어 각 요인의 독립 효과를 분리할 수 없다.",
+    "후보 선정과 청취평가에 같은 12문장·합성 자료를 사용하며 독립 최종 검증 자료가 아니다.",
+    "참가자 수는 미정이며 계획 음원 60개와 실제 수집 응답 수를 구분한다."
+  ]
+}

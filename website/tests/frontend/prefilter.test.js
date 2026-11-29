@@ -50,13 +50,12 @@ test('두 표의 36개 재생 경로가 모든 SNR에서 정확히 대응하고 
   assert.equal(descendants(get('#prefilter-filtered-matrix')).filter(node => node.tagName === 'audio').length, 0);
   assert.match(get('#prefilter-status').textContent, /재생을 보류/);
 });
-test('설명 섹션을 제거하고 음원 종류·SNR 선택 다음에 하나의 재생표를 둔다', async () => {
+test('전처리 결과 섹터는 설계 선정 다음이며 비교 청취와 진단 그래프를 포함한다', async () => {
   const html = await readFile(new URL('../../src/collection/index.html', import.meta.url), 'utf8');
-  assert.doesNotMatch(html, /id="prefilter-preparation"|href="#prefilter-preparation"/);
-  const page = html.slice(html.indexOf('<section id="prefilter"'), html.indexOf('<section id="demo"'));
-  assert.doesNotMatch(page, /고정 Butterworth BPF|설계에서 예상한 변화|같은 조건으로 들어보기|prefilter-fixed-settings|prefilter-original-matrix|prefilter-filtered-matrix/);
-  assert(page.indexOf('id="prefilter-kind-options"') < page.indexOf('id="prefilter-matrix"'));
-  assert(page.indexOf('id="prefilter-snr-options"') < page.indexOf('id="prefilter-matrix"'));
-  assert.equal((page.match(/id="prefilter-matrix"/g) || []).length, 1);
-  assert.match(html, /id="mixture-c-comparison"/);
+  assert(html.indexOf('id="prefilter-design"') < html.indexOf('id="prefilter"'));
+  assert(html.indexOf('id="prefilter"') < html.indexOf('id="ss-design"'));
+  const page = html.slice(html.indexOf('<section id="prefilter"'), html.indexOf('<section id="ss-design"'));
+  assert.match(page, /id="paper-bpf-diag-figures"/);
+  assert.match(page, /id="paper-bpf-matrix"/);
+  assert.match(page, /id="paper-bpf-compare-players"/);
 });

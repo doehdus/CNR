@@ -43,14 +43,128 @@
         "ss01",
         "ss02"
       ],
-      "parameters": null
+      "parameters": {
+        "ss01": {
+          "domain": "power",
+          "sample_rate_hz": 16000,
+          "frame_samples": 512,
+          "hop_samples": 256,
+          "window": "hann_periodic",
+          "noise_interval_samples": [
+            800,
+            7200
+          ],
+          "noise_frames": 24,
+          "noise_update": false,
+          "beta": 0.02,
+          "denominator_floor": 1e-30,
+          "amplitude_gain_cap": 1.0,
+          "frequency_gain_smoothing": [
+            0.25,
+            0.5,
+            0.25
+          ],
+          "frequency_edge": "nearest",
+          "temporal_previous_weight": 0.6,
+          "temporal_current_weight": 0.4,
+          "first_frame": "unchanged",
+          "boundary": "zeros_centered",
+          "padded": true,
+          "output_length": "same_as_input",
+          "quantization": "PCM16_round_halves_away_from_zero",
+          "extra_output_gain_db": 0,
+          "volume_normalization": false,
+          "parameter_status": "team_reference_reproduction",
+          "alpha": 1
+        },
+        "ss02": {
+          "domain": "power",
+          "sample_rate_hz": 16000,
+          "frame_samples": 512,
+          "hop_samples": 256,
+          "window": "hann_periodic",
+          "noise_interval_samples": [
+            800,
+            7200
+          ],
+          "noise_frames": 24,
+          "noise_update": false,
+          "beta": 0.02,
+          "denominator_floor": 1e-30,
+          "amplitude_gain_cap": 1.0,
+          "frequency_gain_smoothing": [
+            0.25,
+            0.5,
+            0.25
+          ],
+          "frequency_edge": "nearest",
+          "temporal_previous_weight": 0.6,
+          "temporal_current_weight": 0.4,
+          "first_frame": "unchanged",
+          "boundary": "zeros_centered",
+          "padded": true,
+          "output_length": "same_as_input",
+          "quantization": "PCM16_round_halves_away_from_zero",
+          "extra_output_gain_db": 0,
+          "volume_normalization": false,
+          "parameter_status": "team_reference_reproduction",
+          "alpha": 5
+        }
+      }
     },
     "wiener": {
       "ids": [
         "wiener01",
         "wiener02"
       ],
-      "parameters": null
+      "parameters": {
+        "wiener01": {
+          "domain": "power",
+          "sample_rate_hz": 16000,
+          "frame_samples": 512,
+          "hop_samples": 256,
+          "window": "hann_periodic",
+          "noise_interval_samples": [800, 7200],
+          "noise_frames": 24,
+          "noise_update": false,
+          "noise_weight": 1.0,
+          "prior_snr_smoothing": 0.98,
+          "minimum_amplitude_gain": 0.05,
+          "initial_prior_snr": "positive_part_of_posterior_minus_one",
+          "prior_snr_method": "decision_directed_previous_floored_gain_squared_times_previous_noisy_power",
+          "denominator_floor": 1e-30,
+          "boundary": "zeros_centered",
+          "padded": true,
+          "output_length": "same_as_input",
+          "quantization": "PCM16_round_halves_away_from_zero",
+          "extra_output_gain_db": 0,
+          "volume_normalization": false,
+          "parameter_status": "user_selected"
+        },
+        "wiener02": {
+          "domain": "power",
+          "sample_rate_hz": 16000,
+          "frame_samples": 512,
+          "hop_samples": 256,
+          "window": "hann_periodic",
+          "noise_interval_samples": [800, 7200],
+          "noise_frames": 24,
+          "noise_update": false,
+          "noise_weight": 1.5,
+          "prior_snr_smoothing": 0.98,
+          "minimum_amplitude_gain": 0.05,
+          "initial_prior_snr": "positive_part_of_posterior_minus_one",
+          "prior_snr_method": "decision_directed_previous_floored_gain_squared_times_previous_noisy_power",
+          "denominator_floor": 1e-30,
+          "boundary": "zeros_centered",
+          "padded": true,
+          "output_length": "same_as_input",
+          "quantization": "PCM16_round_halves_away_from_zero",
+          "extra_output_gain_db": 0,
+          "volume_normalization": false,
+          "parameter_status": "user_selected"
+        }
+      }
     },
     "logmmse": {
       "ids": [
