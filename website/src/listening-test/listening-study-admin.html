@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>청취평가 연구자 분석</title><link rel="stylesheet" href="css/survey.css"><link rel="stylesheet" href="css/style.css"><script type="module" src="js/listening-study-admin.js"></script></head>
+<body><main style="max-width:1200px;margin:auto;padding:24px">
+<header><a href="./#listening-test">연구 홈페이지</a><h1>다섯 처리 방식 청취평가</h1></header>
+<p>음원 60개 · 5그룹 × 12개. 주요단어 정답률·음성 자연스러움·소음 정도를 동일하게 수집합니다. STOI·ESTOI는 후처리 24개만 측정돼 있으며 나머지 36개는 미측정(NULL)입니다.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="button-row"><a class="button secondary" href="/signin-with-chatgpt?return_to=/website/listening-study-admin.html">연구자 로그인</a><button id="initialize" class="button primary" type="button">이 계정으로 평가 관리 시작</button><button id="refresh" class="button secondary" type="button">현황 새로고침</button></div>
+<p>처음 관리 시작 시 로그인한 계정에 연결됩니다. 같은 브라우저의 관리 키를 보존해 주세요. 다른 계정이나 관리 키로는 원응답을 조회할 수 없습니다.</p>
+<section class="panel"><h2>그룹별 참여 URL · QR</h2><div id="links" class="prefilter-group-links"></div></section>
+<section class="panel"><h2>평가 진행</h2><div id="counts"></div><div id="groups" class="table-scroll"></div></section>
+<section class="panel"><h2>분석 범위</h2><div class="filter-row"><label>참가자<select id="completed"><option value="0">제출된 응답 전체 · 미완료 포함</option><option value="1">12개 평가 완료자만</option></select></label><label>재생 규칙<select id="playback-policy"><option value="repeat-allowed-v1">현재 · 반복 청취 허용</option><option value="single-play-v1">이전 · 1회 재생</option><option value="all">전체 · 규칙 혼재</option></select></label><label>소음<select id="noise"><option value="all">전체</option><option value="single">single</option><option value="complex">complex</option><option value="changing">changing</option></select></label><label>SNR<select id="snr"><option value="all">전체</option><option>0</option><option>5</option><option>10</option><option>20</option></select></label><label>문장 종류<select id="category"><option value="all">전체</option><option value="instruction">instruction</option><option value="warning">warning</option></select></label></div>
+<p>각 음원의 제출 응답 평균을 먼저 구한 뒤 음원을 동일 가중으로 요약합니다. 상관분석의 표본 수도 응답자가 아닌 음원 수입니다. 기존 핵심정보 4문항의 4지선다+모르겠음과 정답표를 그대로 사용하고 선택한 보기의 원응답을 보존합니다.</p></section>
+<section class="panel"><h2>처리 방식별 평균·분포</h2><div id="methods" class="table-scroll"></div></section>
+<section class="panel"><h2>세부 조건별 비교</h2><div id="breakdowns" class="table-scroll"></div></section>
+<section class="panel"><h2>Mixture·BPF01 대비 변화</h2><p>같은 문장·소음·SNR에 양쪽 응답 평균이 있을 때만 차이를 계산합니다. 미측정 객관 지표로 개선량을 만들지 않습니다.</p><div id="deltas" class="table-scroll"></div></section>
+<section class="panel"><h2>객관·주관 평가 관계</h2><p>STOI·ESTOI 관계는 D·E의 측정 음원 24개 중 대응 응답이 있는 음원만 사용합니다. 주요단어 정답률과 주관 척도 간 관계는 전체 60개 중 대응 응답이 있는 음원을 사용합니다. 상관계수는 동점을 고려한 Spearman ρ입니다.</p><div id="correlations" class="table-scroll"></div></section>
+<section class="panel"><h2>음원별 응답 수·평균</h2><div id="audio-results" class="table-scroll"></div></section>
+<section class="panel"><h2>다운로드 · 원응답 보존</h2><div class="button-row"><button id="manifest-csv" class="button secondary" type="button">선정 배정표 CSV</button><button id="raw-csv" class="button secondary" type="button">원응답 CSV</button><button id="analysis-csv" class="button secondary" type="button">분석 결과 CSV</button><button id="backup" class="button secondary" type="button">응답·검토 이력 JSON 백업</button></div><p>CSV의 미측정 지표는 빈칸으로, JSON은 null로 유지합니다. 기존 전체 객관 평가 결과와 별도로 관리합니다.</p></section>
+<section class="panel"><h2>원응답·주요단어 수동 검토</h2><div id="review"></div></section>
+<section class="panel"><h2>설계상 한계</h2><ul id="limitations"></ul></section>
+</main></body></html>

@@ -5,7 +5,7 @@ import { prepareSurvey } from './prepare-survey.mjs';
 import { prepareAudio } from './prepare-audio.mjs';
 
 const siteRoot = fileURLToPath(new URL('../', import.meta.url));
-const sharedModules = ['dataset.js', 'evaluation.js', 'metrics.js', 'correlation.js', 'report.js', 'study-tables.js', 'noise-analysis-data.js', 'peak-analysis-data.js', 'mixture-summary-data.js', 'prefilter-data.js', 'prefilter-fixed-data.js', 'prefilter-bpf-data.js', 'prefilter-metrics-data.js', 'prefilter-listening-data.js', 'collection-data.js'];
+const sharedModules = ['dataset.js', 'evaluation.js', 'metrics.js', 'correlation.js', 'report.js', 'study-tables.js', 'noise-analysis-data.js', 'peak-analysis-data.js', 'mixture-summary-data.js', 'prefilter-data.js', 'prefilter-fixed-data.js', 'prefilter-bpf-data.js', 'prefilter-metrics-data.js', 'prefilter-listening-data.js', 'collection-data.js', 'paper-study-data.js', 'listening-study.js'];
 export const frontendAssets = [
   ['collection/index.html', 'website/index.html'],
   ['collection/style.css', 'website/css/style.css'],
@@ -13,6 +13,8 @@ export const frontendAssets = [
   ['collection/clean-library.js', 'website/js/clean-library.js'],
   ['collection/favicon.svg', 'favicon.svg'],
   ['comparison/audio-comparison.js', 'website/js/audio-comparison.js'],
+  ['comparison/paper-study.js', 'website/js/paper-study.js'],
+  ['comparison/research-phase.js', 'website/js/research-phase.js'],
   ['comparison/graphs.js', 'website/js/graphs.js'],
   ['comparison/peak-analysis.js', 'website/js/peak-analysis.js'],
   ['comparison/noise-analysis.js', 'website/js/noise-analysis.js'],
@@ -27,6 +29,10 @@ export const frontendAssets = [
   ['listening-test/survey.html', 'website/survey.html'],
   ['listening-test/survey-admin.html', 'website/survey-admin.html'],
   ['listening-test/survey.css', 'website/css/survey.css'],
+  ['listening-test/listening-study.html', 'website/listening-study.html'],
+  ['listening-test/listening-study-participant.js', 'website/js/listening-study-participant.js'],
+  ['listening-test/listening-study-admin.html', 'website/listening-study-admin.html'],
+  ['listening-test/listening-study-admin.js', 'website/js/listening-study-admin.js'],
   ...['survey-common', 'survey-admin', 'survey-participant'].map(name => [`listening-test/${name}.js`, `website/js/${name}.js`]),
 ];
 
@@ -61,6 +67,7 @@ export async function prepareFrontend({ development = false } = {}) {
       try {
         await cp(path.join(siteRoot, 'public', name), path.join(stage, name), { recursive: true,
           filter: source => {
+            if (source === path.join(siteRoot, 'public/dataset/listening_study')) return false;
             const relative = path.relative(sourceAudioRoot, source);
             if (!relative || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) return true;
             if (relative === 'catalog.json') return false;

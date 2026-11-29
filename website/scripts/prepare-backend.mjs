@@ -29,10 +29,11 @@ export async function prepareBackend() {
   const catalog = await prepareAudio(siteRoot);
   const metrics = await readSnapshot('public/dataset/results.json', []);
   const listening = await readSnapshot('public/dataset/prefilter_listening/assignment.json', null);
+  const study = await readSnapshot('public/dataset/listening_study/assignment.json', null);
   normalizeManifest(dataset);
   normalizeNoiseSources(dataset.noise_sources || []);
   if (metrics.length) validateMetricResults(metrics);
-  for (const [name, value] of [['dataset', dataset], ['audio-catalog', catalog], ['metrics', metrics], ['prefilter-listening', listening]]) {
+  for (const [name, value] of [['dataset', dataset], ['audio-catalog', catalog], ['metrics', metrics], ['prefilter-listening', listening], ['listening-study', study]]) {
     await writeFile(path.join(target, name + '.json'), JSON.stringify(value, null, 2) + '\n');
   }
 }

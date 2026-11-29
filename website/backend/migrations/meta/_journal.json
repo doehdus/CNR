@@ -36,6 +36,20 @@
       "when": 1794744000000,
       "tag": "0004_remove_subjective_understanding",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795824000000,
+      "tag": "0006_five_method_listening",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795910400000,
+      "tag": "0007_listening_repeat_plays",
+      "breakpoints": true
     }
   ]
 }

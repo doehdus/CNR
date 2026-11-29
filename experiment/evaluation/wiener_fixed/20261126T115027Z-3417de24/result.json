@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "status": "completed",
+  "evaluation_run_id": "20261126T115027Z-3417de24",
+  "processing_run_id": "20261126T101826Z-36bd5774",
+  "algorithm": "wiener_fixed",
+  "planned_wavs": 576,
+  "actual_scored_wavs": 576,
+  "planned_score_values": 1152,
+  "actual_score_values": 1152,
+  "group_count": 48,
+  "reference_count": 12,
+  "tool_version": "pystoi/0.4.1; numpy/2.5.4; scipy/1.18.1; soundfile/0.13.1; cnr/2",
+  "method": {
+    "sample_rate_hz": 16000,
+    "reference": "registered unfiltered Clean WAV",
+    "alignment": "one absolute cross-correlation delay against the paired Butterworth input, reused for both Wiener candidates",
+    "max_delay_seconds": 0.5,
+    "interval": "same complete overlapping Clean interval within each BPF/noise/SNR/statement pair",
+    "score": "pystoi 0.4.1 STOI and ESTOI, raw coefficients"
+  },
+  "sources": {
+    "wiener01/bpf01": {
+      "path": "experiment/post/wiener_fixed/wiener01/bpf01/20261126T101826Z-36bd5774/result.json",
+      "sha256": "dfede173811dcc9a5e354014617d92b7528d8a99ea7c55d16cc308ad2baa91e1"
+    },
+    "wiener01/bpf02": {
+      "path": "experiment/post/wiener_fixed/wiener01/bpf02/20261126T101826Z-36bd5774/result.json",
+      "sha256": "ab988af04047b91e8df932533fb62374e66a9ac64f90f18d75f5a0e3faa52953"
+    },
+    "wiener02/bpf01": {
+      "path": "experiment/post/wiener_fixed/wiener02/bpf01/20261126T101826Z-36bd5774/result.json",
+      "sha256": "ddaee698aa0a86f2620ddda15cbb89374a32dbbdba9ae5c18c956e54d3622902"
+    },
+    "wiener02/bpf02": {
+      "path": "experiment/post/wiener_fixed/wiener02/bpf02/20261126T101826Z-36bd5774/result.json",
+      "sha256": "7cd738297ae7002e88444ae3c8fc9f01a13b8e578d6477102b2f43f5a26469de"
+    }
+  },
+  "code_sha256": {
+    "code/evaluation/wiener_metrics.py": "71364102ecf6376f8cf4077a4093503113d1f0767021bc7e786746eb2bfab87d",
+    "code/evaluation/calculate_metrics.py": "04d8fc298be003d2b34ecf2feb0c6616d35b343ca4f6070d7665ddbbeaef5c95"
+  },
+  "artifacts": {
+    "conditions.csv": {
+      "size": 300708,
+      "sha256": "b3d2d615c1d53329af5e7624f00dd797f688e1f5aa285f7572fb68847eabbc95"
+    },
+    "group_summary.csv": {
+      "size": 6987,
+      "sha256": "2a861632b0db21cc5bedb0e401dcc5e025c28d8b3d81bbc0e38e127125eadde9"
+    }
+  },
+  "selection_evaluation_split": null,
+  "interpretation": "The same 12 statements and 144 mixture conditions were used for candidate selection and these paired scores; they are not independent final performance estimates."
+}

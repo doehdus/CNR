@@ -1,0 +1,1290 @@
+{
+  "version": 1,
+  "status": "completed",
+  "run_id": "20261126T093033Z-561bc9c5",
+  "kind": "butterworth_after_filter_e1_m2_m3",
+  "source_analysis": "analysis/results/signals/20261123T112950Z-54e19287/manifest.json",
+  "butterworth_inputs": {
+    "bpf01": {
+      "result": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/result.json",
+      "sha256": "1315b0d625b6525c215435665a4fb0f28b69d83c4d34bf742de5da8f2c19f181"
+    },
+    "bpf02": {
+      "result": "experiment/pre/butterworth2result/20261124T143946Z-c6588e16/result.json",
+      "sha256": "be4a3a725b7dc8a3e675068ca460ae35f8d549c36f2875cc2b3a4dfbe8d96a4a"
+    }
+  },
+  "methods": {
+    "sample_rate_hz": 16000,
+    "reference_gain": "common_gain_for_utterance",
+    "filtered_clean": "causal fixed SOS, zero state, fixed -1.7dB output gain; double precision before PCM16 quantization",
+    "added_noise": "actual Butterworth PCM16 mixture minus paired filtered Clean; includes input/output quantization residual",
+    "e1": "SS fixed 24 periodic-Hann 512/256 frames at samples 800..7200, no detrend; true noise uses complete global-grid speech frames",
+    "e1_power": "one-sided doubled interior bins for total-power ratio and PSD-shape TVD",
+    "m2": "2048/1024 periodic Hann, per-frame mean subtraction, complete registered speech frames; normalized by filtered Clean RMS; ratio of equal-weight mean linear PSDs",
+    "m3": "512/256 unwindowed frame energy SNR, complete registered speech frames; condition median then equal-weight group mean/min/max",
+    "changing_split_sample": 40000,
+    "zero_power": "undefined SNR reported null and counted separately"
+  },
+  "planned_counts": {
+    "butterworth_conditions": 288,
+    "groups": 24,
+    "m2_frequency_rows": 24600,
+    "graphs": 3,
+    "new_wavs": 0,
+    "stoi_estoi_values": 0
+  },
+  "actual_counts": {
+    "butterworth_conditions": 288,
+    "groups": 24,
+    "m2_frequency_rows": 24600,
+    "graphs": 3,
+    "new_wavs": 0,
+    "stoi_estoi_values": 0
+  },
+  "sources": {
+    "analysis/mkgraphs/butterworth_diagnostics.c": "9d28a0f4e002361595666a20d53decf7e33ed86d4e5cc21eafb8d0ca931bd598",
+    "code/pre/butterworth1/butterworth1.c": "0896d687a07081aa43e881e3b6351c82fda08b4530f94ad1679b724130adf509",
+    "code/pre/butterworth2/butterworth2.c": "47e04984b7fa351aaebe1cff0a31aceccb531ad3e68be308d2cdf2d3eb8927b2",
+    "analysis/mkgraphs/run_butterworth_diagnostics.py": "464acd17b548938b2aeab44033847ee6a61f342acaac506621dffc6404e392be",
+    "analysis/mkgraphs/plot_butterworth_diagnostics.py": "1a98e80e7953a75f43d8be04785220849b1f5b514c798962562e5c10a471bc2b",
+    "analysis/mkgraphs/run_research.py": "0e3de02d56ec720387568279b8f191b21e0bd812f0fe3a5e4c8ce98dcb3d85be",
+    "code/config/workflow.json": "0089c796359f56da2c428ea541bdf0d21bda867f74ec05ef61e4a5ec708425ac",
+    ".tools/tcc/tcc.exe": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0",
+    "data/metadata/inputs.json": "bea4702868d5aa9c42169ee21b2fafac8bc52fbd669af9cecf594a386f1c35b8",
+    "data/metadata/collection.json": "34da8bdde66d724c3b93243761650be84b0c596b5ca3b8aed67aeb9ce9ad7abf",
+    "data/preparation/tables/mixtures.csv": "54d582c2d4ace69315aea86919682d8a5060ffac232d3afd161114b4850cc3e1",
+    "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/result.json": "1315b0d625b6525c215435665a4fb0f28b69d83c4d34bf742de5da8f2c19f181",
+    "experiment/pre/butterworth2result/20261124T143946Z-c6588e16/result.json": "be4a3a725b7dc8a3e675068ca460ae35f8d549c36f2875cc2b3a4dfbe8d96a4a"
+  },
+  "artifacts": {
+    "butterworth/bpf01/changing/snr00/instruction01.json.gz": {
+      "size": 23685,
+      "sha256": "5e613a512268f96e161c795570d586c36c19812bd0ea00c58214f95c3e0888a4"
+    },
+    "butterworth/bpf01/changing/snr00/instruction02.json.gz": {
+      "size": 23606,
+      "sha256": "20824a1b37d1956f87d5b0fe533eca3a4dfcdb1031aefd6c9b5364e4e6a0747d"
+    },
+    "butterworth/bpf01/changing/snr00/instruction03.json.gz": {
+      "size": 23562,
+      "sha256": "d0c17ed12591e74248d657821b1c7c49741782c20c6b8659d97eb4f4ad79359b"
+    },
+    "butterworth/bpf01/changing/snr00/instruction04.json.gz": {
+      "size": 23833,
+      "sha256": "2ee72b2053eb0310e13b607e41451decc2e13bd0f1bc49f83609b861e957e4f4"
+    },
+    "butterworth/bpf01/changing/snr00/instruction05.json.gz": {
+      "size": 23675,
+      "sha256": "29b657f215f94a5f68b45c28274d7a200aa91efbb19e7a3c7599b8f32042527f"
+    },
+    "butterworth/bpf01/changing/snr00/instruction06.json.gz": {
+      "size": 23780,
+      "sha256": "39f37251cb07f9fc265bf3c8a075d6d589940f5caec3945138a0b015099e5ed3"
+    },
+    "butterworth/bpf01/changing/snr00/warning01.json.gz": {
+      "size": 23318,
+      "sha256": "72f4dae8cb133950e5d877d7a0183fa4db48489922cf54ae948bd60f719ef72c"
+    },
+    "butterworth/bpf01/changing/snr00/warning02.json.gz": {
+      "size": 23354,
+      "sha256": "cd39ab677d045f05b7a929197ab5cc9402fa8b60a59b559737ecbda22bd80794"
+    },
+    "butterworth/bpf01/changing/snr00/warning03.json.gz": {
+      "size": 23777,
+      "sha256": "47f0ae44653137d67b2fda7db04569d1983694ab12513335250a73a05f90610a"
+    },
+    "butterworth/bpf01/changing/snr00/warning04.json.gz": {
+      "size": 23427,
+      "sha256": "ed2636cb7ec8998cd5d628d386f8bfd850dacad7894d8e55657bffd643fd6201"
+    },
+    "butterworth/bpf01/changing/snr00/warning05.json.gz": {
+      "size": 23489,
+      "sha256": "4f2478f95e8337101685827b87982667f26b041a6cc9af680277ad87d626d3f4"
+    },
+    "butterworth/bpf01/changing/snr00/warning06.json.gz": {
+      "size": 23346,
+      "sha256": "a297af24325c05246171a84150053b3b25cc64f41c7dc6a5dd16c5d90ed0499f"
+    },
+    "butterworth/bpf01/changing/snr05/instruction01.json.gz": {
+      "size": 23658,
+      "sha256": "e0fc1f22543efc9ec2dd2b481e91c3b324b0d372a1b0f8e4fc218b5ccee4006c"
+    },
+    "butterworth/bpf01/changing/snr05/instruction02.json.gz": {
+      "size": 23606,
+      "sha256": "31b50c69d5b46d4f66fee2c9b42b436dc0fbbdeb31dfb46ea069ad4c45406112"
+    },
+    "butterworth/bpf01/changing/snr05/instruction03.json.gz": {
+      "size": 23531,
+      "sha256": "991539392b762a5719e941e09c52fd49d07f77268eac4fecf2634ad691531ac7"
+    },
+    "butterworth/bpf01/changing/snr05/instruction04.json.gz": {
+      "size": 23809,
+      "sha256": "a515b24ff6aff8efd071914fbe7527a2c0b2c190dda330c60278b3d8e85af0b0"
+    },
+    "butterworth/bpf01/changing/snr05/instruction05.json.gz": {
+      "size": 23694,
+      "sha256": "adc56d89fdb8ced723d7b61567002cdff8ea05e357f429b14fb664bb167cd13a"
+    },
+    "butterworth/bpf01/changing/snr05/instruction06.json.gz": {
+      "size": 23752,
+      "sha256": "97bbc82ca619706dfb217aa644681a66ec21638cd35399f01937ae949cde8ab3"
+    },
+    "butterworth/bpf01/changing/snr05/warning01.json.gz": {
+      "size": 23313,
+      "sha256": "a107be97fbf8af933488bf8ee95250c12e7cd0aea0a0966bd1f8923bcb5524d2"
+    },
+    "butterworth/bpf01/changing/snr05/warning02.json.gz": {
+      "size": 23340,
+      "sha256": "8ebcce794b79a0faa916dfd2aecb4bdede75655878f79f91d2d39eae88855bc1"
+    },
+    "butterworth/bpf01/changing/snr05/warning03.json.gz": {
+      "size": 23730,
+      "sha256": "e8d4e152716f88ef92c403274663dde7a75c332372e6181a75bf746da392ef93"
+    },
+    "butterworth/bpf01/changing/snr05/warning04.json.gz": {
+      "size": 23416,
+      "sha256": "f0c6968b65da1787eca61d9aac2d69c88633e256a6f5af143809a6cb789c6817"
+    },
+    "butterworth/bpf01/changing/snr05/warning05.json.gz": {
+      "size": 23494,
+      "sha256": "486288f749af867a5d423147f07ccb2e4ac2eec6988b5d6647f37dc33c91d7dc"
+    },
+    "butterworth/bpf01/changing/snr05/warning06.json.gz": {
+      "size": 23324,
+      "sha256": "5f92e1b6f81ea77b70d3ff7ebdf3ead7a755e3860af377e5bf12d64384cc9625"
+    },
+    "butterworth/bpf01/changing/snr10/instruction01.json.gz": {
+      "size": 23629,
+      "sha256": "c9b54c5443afd426153c73b03c2259065e4eec3a263da0462daed09e21e2af2a"
+    },
+    "butterworth/bpf01/changing/snr10/instruction02.json.gz": {
+      "size": 23564,
+      "sha256": "69e182b6a7b0e1933736f0c45b536f9a23c311d113c904a060e4a83185a0359a"
+    },
+    "butterworth/bpf01/changing/snr10/instruction03.json.gz": {
+      "size": 23499,
+      "sha256": "a7045a653ec449eafb0979aabfd8e7aed44a3eb3582ff48e86014efd5e396eb1"
+    },
+    "butterworth/bpf01/changing/snr10/instruction04.json.gz": {
+      "size": 23815,
+      "sha256": "e5bdfbf3c9ea9e15536cf1823b1996ed0dd474523ff259b033712c6a271b9fb7"
+    },
+    "butterworth/bpf01/changing/snr10/instruction05.json.gz": {
+      "size": 23667,
+      "sha256": "be8b0cdb9ea04e2f10425f6084014b84c2ab8ff739fb4065c8761b2b8fae1420"
+    },
+    "butterworth/bpf01/changing/snr10/instruction06.json.gz": {
+      "size": 23778,
+      "sha256": "e723388b25b92b847d5d16c32d8452588bdf7d8f28116e8444482b0387ce09e0"
+    },
+    "butterworth/bpf01/changing/snr10/warning01.json.gz": {
+      "size": 23250,
+      "sha256": "395651073a43dce9a19910cb3ae3a1179412d114e7d732bbdaeff59ab4363ab7"
+    },
+    "butterworth/bpf01/changing/snr10/warning02.json.gz": {
+      "size": 23326,
+      "sha256": "3247bd2a1a98febfe0f3831507f8efe9db3f67b8c6a16bba76f00d5a82635e11"
+    },
+    "butterworth/bpf01/changing/snr10/warning03.json.gz": {
+      "size": 23731,
+      "sha256": "1e51d099c4e11359bb9f55ad9f8cdc77955d41328973245e4cf092c41f5cbeb0"
+    },
+    "butterworth/bpf01/changing/snr10/warning04.json.gz": {
+      "size": 23445,
+      "sha256": "4fd0a58f512e0bc2261904bfaf5f7189f14a9991300ddde0abb4634e01e46e85"
+    },
+    "butterworth/bpf01/changing/snr10/warning05.json.gz": {
+      "size": 23490,
+      "sha256": "23609999bd1342e05c0d5cda0bb74875d3925f6e8f96869d6d2236a6b2a212e3"
+    },
+    "butterworth/bpf01/changing/snr10/warning06.json.gz": {
+      "size": 23368,
+      "sha256": "f67ea7fe352d44023069a711d356be3bfc5e20f3d8ea43182a204787781ee0ce"
+    },
+    "butterworth/bpf01/changing/snr20/instruction01.json.gz": {
+      "size": 23561,
+      "sha256": "b87fbe933c69c337f16f68acb4e65a74e3e606578739304964af8c1c49edef40"
+    },
+    "butterworth/bpf01/changing/snr20/instruction02.json.gz": {
+      "size": 23503,
+      "sha256": "f3aac0d13073a3733fdc53e3423dd3d59cb21ea206dcb370e1c91cdb0a2221ee"
+    },
+    "butterworth/bpf01/changing/snr20/instruction03.json.gz": {
+      "size": 23473,
+      "sha256": "bb407298d7e7c603b649d9510ba132d78fca8a329bb42c223e7730367edd3e3a"
+    },
+    "butterworth/bpf01/changing/snr20/instruction04.json.gz": {
+      "size": 23789,
+      "sha256": "02a30c03e62a854fcb8b1522d8d50e9bd6ada18c84eece418848cc12f530f8b5"
+    },
+    "butterworth/bpf01/changing/snr20/instruction05.json.gz": {
+      "size": 23633,
+      "sha256": "631334a336defbbd134e7afeb02561c24f4e94b02d85dbde9801fed439241f63"
+    },
+    "butterworth/bpf01/changing/snr20/instruction06.json.gz": {
+      "size": 23684,
+      "sha256": "03be02bfa47e6fb4f16a578a09b502eae0cfefe3ba46ed4081acc6b478802f58"
+    },
+    "butterworth/bpf01/changing/snr20/warning01.json.gz": {
+      "size": 23262,
+      "sha256": "8830df755a2a1e2cd2106a0fefd0f83e4f4151eaafce0fe6287c73b859feccb0"
+    },
+    "butterworth/bpf01/changing/snr20/warning02.json.gz": {
+      "size": 23336,
+      "sha256": "6e5f4f0a0d060dcbee18f0b59dab2e56249138844b34fe48b76cde2e249cddeb"
+    },
+    "butterworth/bpf01/changing/snr20/warning03.json.gz": {
+      "size": 23705,
+      "sha256": "3830f095b65e68bb8a1931253e2c3e565b777750fc9806028f457150b4235c4e"
+    },
+    "butterworth/bpf01/changing/snr20/warning04.json.gz": {
+      "size": 23376,
+      "sha256": "345d6496add5c0a02ca446c1beeb40fbafcf8a7db138a05fce8eb5006b60366e"
+    },
+    "butterworth/bpf01/changing/snr20/warning05.json.gz": {
+      "size": 23451,
+      "sha256": "545d87a876054bbb9440caaefd93bb3b2375ce8b5501642260d1082ea3bb3392"
+    },
+    "butterworth/bpf01/changing/snr20/warning06.json.gz": {
+      "size": 23275,
+      "sha256": "497828b19e546392c543d219f24715c41b69b6d2bb8b702cee155039cbfb354b"
+    },
+    "butterworth/bpf01/complex/snr00/instruction01.json.gz": {
+      "size": 23562,
+      "sha256": "f5453cd4ebd520b26d9be3039f94222fe26fcd53eb4d398fcde9cc56da8e2813"
+    },
+    "butterworth/bpf01/complex/snr00/instruction02.json.gz": {
+      "size": 23512,
+      "sha256": "a429868c8f0a01fe245ffebcf62d92aa41454dc5e3889a2667b571972187a9af"
+    },
+    "butterworth/bpf01/complex/snr00/instruction03.json.gz": {
+      "size": 23460,
+      "sha256": "d743d355e7be49472da5c174cfbb422dd1b48bb5fdbc050c61b8bd1faf540937"
+    },
+    "butterworth/bpf01/complex/snr00/instruction04.json.gz": {
+      "size": 23729,
+      "sha256": "8422935b8436182231ddf0b3d3390e87d0fb68284de8366c6198f8201b3b25b2"
+    },
+    "butterworth/bpf01/complex/snr00/instruction05.json.gz": {
+      "size": 23532,
+      "sha256": "7b5102801f6d387777dbaf50888ea78874c93c233fb29e49f2d1d7a336b6f077"
+    },
+    "butterworth/bpf01/complex/snr00/instruction06.json.gz": {
+      "size": 23644,
+      "sha256": "a2bb86747f876b7bf778e380372884f812e0c2d743cb22643cc9b95f740b1f1d"
+    },
+    "butterworth/bpf01/complex/snr00/warning01.json.gz": {
+      "size": 23201,
+      "sha256": "ec6c7b19e4cf2554d3e7ac470718ac460683eacffeda4028c3d9b762361da380"
+    },
+    "butterworth/bpf01/complex/snr00/warning02.json.gz": {
+      "size": 23268,
+      "sha256": "051956aa1cc27cbbfecc6d3fc404abbbb2ed2f84657a6f8cf9ef0487d58a0603"
+    },
+    "butterworth/bpf01/complex/snr00/warning03.json.gz": {
+      "size": 23660,
+      "sha256": "105f9672eb038b92c0e4afde099f62602f1e06d6f2a57df0484f39f98130d37f"
+    },
+    "butterworth/bpf01/complex/snr00/warning04.json.gz": {
+      "size": 23286,
+      "sha256": "929b15a391a5cc496bf5dc768d758024c10fa0e52ce0d33df6cfde1e304e218f"
+    },
+    "butterworth/bpf01/complex/snr00/warning05.json.gz": {
+      "size": 23394,
+      "sha256": "3b87cd9e7e588623adefc9df0299bd294bf69366899443725c422bb76fa9fd9a"
+    },
+    "butterworth/bpf01/complex/snr00/warning06.json.gz": {
+      "size": 23259,
+      "sha256": "9f3c4c1517f9518f894db4eee27db16d6b6af87c512176950f59857c3108be13"
+    },
+    "butterworth/bpf01/complex/snr05/instruction01.json.gz": {
+      "size": 23509,
+      "sha256": "06372381f686da91684343f85ce6adbeda720aec62b59319e9cf25f6c5e0fbfc"
+    },
+    "butterworth/bpf01/complex/snr05/instruction02.json.gz": {
+      "size": 23487,
+      "sha256": "c24dbe934c88cd3f14560e3b15a9e5371e5cab8ca508075278e57d503cca9fd1"
+    },
+    "butterworth/bpf01/complex/snr05/instruction03.json.gz": {
+      "size": 23447,
+      "sha256": "87d43b6f2cb0cea839f8849fba18b17ff1d2b598dbee87ea418203b5ef740ec8"
+    },
+    "butterworth/bpf01/complex/snr05/instruction04.json.gz": {
+      "size": 23732,
+      "sha256": "6531337ace2d3c7bdbcb79496b557884df6b929eaf5144dd5d599f16c8b4b3f7"
+    },
+    "butterworth/bpf01/complex/snr05/instruction05.json.gz": {
+      "size": 23553,
+      "sha256": "abc6e47bd3318598b0e8dcdfc479a7f2c86a05d1f9a0fedb4c4f042566201525"
+    },
+    "butterworth/bpf01/complex/snr05/instruction06.json.gz": {
+      "size": 23697,
+      "sha256": "a71028de1b1f07552ca1e7feb11981b218ccd95699b0b1f75738617a7008ec31"
+    },
+    "butterworth/bpf01/complex/snr05/warning01.json.gz": {
+      "size": 23180,
+      "sha256": "efa0479af42dc1fc38e573861b7183d16b074967342a9eea7c906008807a0f58"
+    },
+    "butterworth/bpf01/complex/snr05/warning02.json.gz": {
+      "size": 23249,
+      "sha256": "fcfe25a97bc4cf1d40f41fd6f177d5d56f62e006259141d81938359337d8fd5d"
+    },
+    "butterworth/bpf01/complex/snr05/warning03.json.gz": {
+      "size": 23603,
+      "sha256": "799bce74752deb8f78f0ea957fb2b354a4e3430394c6ea020f1a5e956c00540e"
+    },
+    "butterworth/bpf01/complex/snr05/warning04.json.gz": {
+      "size": 23302,
+      "sha256": "a26fffcdc3f4cd921ba8f32d32a5c971a6e553e58f40aa6686f86528876d99d4"
+    },
+    "butterworth/bpf01/complex/snr05/warning05.json.gz": {
+      "size": 23391,
+      "sha256": "369406748c100354b93fc53379eb0f941045b76360aaa1cffa91aa99cb21c624"
+    },
+    "butterworth/bpf01/complex/snr05/warning06.json.gz": {
+      "size": 23203,
+      "sha256": "a2e0d91547301e19693d7fd110d092eb4425c1cb0727d06e951216e9a3057fa5"
+    },
+    "butterworth/bpf01/complex/snr10/instruction01.json.gz": {
+      "size": 23516,
+      "sha256": "95d585323a65ff5a9dbbb61732e715c8f8314581720f6bfb6136436fd2ce62d3"
+    },
+    "butterworth/bpf01/complex/snr10/instruction02.json.gz": {
+      "size": 23449,
+      "sha256": "b64227b9117929ac3c37b97328cbc2b2f5f1dff56e3624b36cde1742ff14c2f1"
+    },
+    "butterworth/bpf01/complex/snr10/instruction03.json.gz": {
+      "size": 23421,
+      "sha256": "09a5db964dd4b03f9a98423e10fb9e3e6241b8161e9855ea763b97239fcf1ec0"
+    },
+    "butterworth/bpf01/complex/snr10/instruction04.json.gz": {
+      "size": 23690,
+      "sha256": "f3342a930c2335535b2889cb3ea3ed17a792b81e9848006d9e6e80b5049eadc8"
+    },
+    "butterworth/bpf01/complex/snr10/instruction05.json.gz": {
+      "size": 23542,
+      "sha256": "7749011bea56061dba53f2480d5952bc576a063aa0f08e93f1d8c99ee3198f21"
+    },
+    "butterworth/bpf01/complex/snr10/instruction06.json.gz": {
+      "size": 23656,
+      "sha256": "5635a8bbe7b7d25f83685bb85016d26990d5c40b7082244ee6b3922127130369"
+    },
+    "butterworth/bpf01/complex/snr10/warning01.json.gz": {
+      "size": 23182,
+      "sha256": "9358d51cc30264489541e4ca543e91311ae56a8b9af098587899d6fcb8beb71b"
+    },
+    "butterworth/bpf01/complex/snr10/warning02.json.gz": {
+      "size": 23239,
+      "sha256": "1a62249a054d0dd663c984df405ae3854098fed48f64832fdd19c351f141016f"
+    },
+    "butterworth/bpf01/complex/snr10/warning03.json.gz": {
+      "size": 23634,
+      "sha256": "deed4f3ad21e6b3c63e56d4df8f264cb92788b24743e98ba8245073ba742e702"
+    },
+    "butterworth/bpf01/complex/snr10/warning04.json.gz": {
+      "size": 23326,
+      "sha256": "5be1f501c35bc4ba4d92b13e22e8076bb63d81743c771df965c420117714ed38"
+    },
+    "butterworth/bpf01/complex/snr10/warning05.json.gz": {
+      "size": 23377,
+      "sha256": "3fa3c1e81242924d351e466ac1082c076f8871b9895b35a32d0bbaebe2ff61aa"
+    },
+    "butterworth/bpf01/complex/snr10/warning06.json.gz": {
+      "size": 23236,
+      "sha256": "5e2b06781f8109c1f3c2b066cd95c2bc52832cafd7e2567a3a0c05626538b2bb"
+    },
+    "butterworth/bpf01/complex/snr20/instruction01.json.gz": {
+      "size": 23435,
+      "sha256": "e8025a3bf325794090d88975ed190bf67de4650e31d5c6c9b51cfcee8a915da1"
+    },
+    "butterworth/bpf01/complex/snr20/instruction02.json.gz": {
+      "size": 23403,
+      "sha256": "6939eca242189c3bbd780bb030e8f528d6d9dc59bdac274756a7c1405baa02db"
+    },
+    "butterworth/bpf01/complex/snr20/instruction03.json.gz": {
+      "size": 23377,
+      "sha256": "fce41a00d049490f873f60276c0e82774c664d45bf964b06044955e61f56ea84"
+    },
+    "butterworth/bpf01/complex/snr20/instruction04.json.gz": {
+      "size": 23684,
+      "sha256": "c9c10a0f36bb9f325212d6d2484a2544c41344897218a91d99d55c5df76845f8"
+    },
+    "butterworth/bpf01/complex/snr20/instruction05.json.gz": {
+      "size": 23517,
+      "sha256": "57956be5ea74b0755ce449e7cd1212c447ed0307830e04d64461d3146680f2f2"
+    },
+    "butterworth/bpf01/complex/snr20/instruction06.json.gz": {
+      "size": 23617,
+      "sha256": "b11f5ca6649f48f0f581b16f0153cadd232f93f9a09a9db9917248c46bd83cdb"
+    },
+    "butterworth/bpf01/complex/snr20/warning01.json.gz": {
+      "size": 23178,
+      "sha256": "84f1e4927b0d61ecadf275c06d1aa1ef5667a0e3e84b14078e0b98dddfdf212a"
+    },
+    "butterworth/bpf01/complex/snr20/warning02.json.gz": {
+      "size": 23193,
+      "sha256": "6ccfb860eafe1dacde0c774c8abc8c059deca7ae9e84c873c61a1f9454a0b409"
+    },
+    "butterworth/bpf01/complex/snr20/warning03.json.gz": {
+      "size": 23641,
+      "sha256": "933bf023660ce14b3bd93f38c25c4f69163ad8e2291ff590c234c2fd23f8cee4"
+    },
+    "butterworth/bpf01/complex/snr20/warning04.json.gz": {
+      "size": 23247,
+      "sha256": "f74092a9aaa9a2918508fbc4cac87a9878d1db3819c3ebb6a3e643f49c4e5bd2"
+    },
+    "butterworth/bpf01/complex/snr20/warning05.json.gz": {
+      "size": 23365,
+      "sha256": "685bc37f08f5878de2fc49cc5001aafa054d7b2a35f41eaad1d834e663bcc4f4"
+    },
+    "butterworth/bpf01/complex/snr20/warning06.json.gz": {
+      "size": 23189,
+      "sha256": "c8e8e984bb009008ead5638e6221fefefa2295869f88aa634598eb6feb4fa1c9"
+    },
+    "butterworth/bpf01/single/snr00/instruction01.json.gz": {
+      "size": 23559,
+      "sha256": "98dd9ba6d7f7627d081f0497bccb71093d88cc2d6c95091a44c5d22984b6e8e3"
+    },
+    "butterworth/bpf01/single/snr00/instruction02.json.gz": {
+      "size": 23503,
+      "sha256": "ac000c1bee7ca401429b220a30ced5dc5f0e1f70f17e3aca36e1d10576995970"
+    },
+    "butterworth/bpf01/single/snr00/instruction03.json.gz": {
+      "size": 23468,
+      "sha256": "6f9db550fe3f6f50122eab3ea1d7be2824f396afc6d110388ab5058e37f05b03"
+    },
+    "butterworth/bpf01/single/snr00/instruction04.json.gz": {
+      "size": 23763,
+      "sha256": "6f4dd4467802a896d052899db8417b2b03def12a979c0c2a2253e7ff3e4ed398"
+    },
+    "butterworth/bpf01/single/snr00/instruction05.json.gz": {
+      "size": 23572,
+      "sha256": "ef6b64336eff241389bc7a528ef6c206e12723d8d5497ea9dfb06dd67f6d93a7"
+    },
+    "butterworth/bpf01/single/snr00/instruction06.json.gz": {
+      "size": 23706,
+      "sha256": "c45f046fca649c8fe4448685533c12df95cc877f9c1fb824d850e04d5abdd751"
+    },
+    "butterworth/bpf01/single/snr00/warning01.json.gz": {
+      "size": 23218,
+      "sha256": "6a3e4dce51117f99cb01626e903a786aecf5052d11e6fcad59fc80394bb4cfe9"
+    },
+    "butterworth/bpf01/single/snr00/warning02.json.gz": {
+      "size": 23259,
+      "sha256": "ec5996804fb13dc7b6b3b840a338bdb5a4acc6429e02d9263ed21ed7636673b3"
+    },
+    "butterworth/bpf01/single/snr00/warning03.json.gz": {
+      "size": 23636,
+      "sha256": "5dc4af7ae0fdee1a33e5e59663227eb7d4ece4e0b81f3ec362604c03b782b7e3"
+    },
+    "butterworth/bpf01/single/snr00/warning04.json.gz": {
+      "size": 23348,
+      "sha256": "f11c0dba564c65a17c46a48038bdf56f3295b226bb306ac82dc0169760e83c4e"
+    },
+    "butterworth/bpf01/single/snr00/warning05.json.gz": {
+      "size": 23426,
+      "sha256": "181f66eb46638051604e97907da970d3332ffb13621573a84c3950b91416cc10"
+    },
+    "butterworth/bpf01/single/snr00/warning06.json.gz": {
+      "size": 23228,
+      "sha256": "9c2d88ca71e935f102d8522b60515ebf3ba0cd80622af25f9debc6b00ba411a4"
+    },
+    "butterworth/bpf01/single/snr05/instruction01.json.gz": {
+      "size": 23552,
+      "sha256": "fc37f4bbeda54b29582ce47dc22236a48a34dabbbd71fc1401e14e7f1766b820"
+    },
+    "butterworth/bpf01/single/snr05/instruction02.json.gz": {
+      "size": 23474,
+      "sha256": "248ea8067cf21ab28c68583bf2460ba6187253556d11a4d848a641640ceec001"
+    },
+    "butterworth/bpf01/single/snr05/instruction03.json.gz": {
+      "size": 23426,
+      "sha256": "f7adc13ddb55e2443dbc77e8d2b7f3fa17d20fcb88747f6b7f9c001fccf8b08f"
+    },
+    "butterworth/bpf01/single/snr05/instruction04.json.gz": {
+      "size": 23747,
+      "sha256": "2be98bb050a4c1626869671d5a2d4add0e8f6ac4705058e68e6e62f0c734d5f5"
+    },
+    "butterworth/bpf01/single/snr05/instruction05.json.gz": {
+      "size": 23546,
+      "sha256": "00f288a3a8e89eae29b81ff55b4a5ae78140cdbc5820710f4efa35407c771089"
+    },
+    "butterworth/bpf01/single/snr05/instruction06.json.gz": {
+      "size": 23701,
+      "sha256": "88edbc2488c3ebefa1d907d889c3369b7833a6badab05074516703b444c30ac7"
+    },
+    "butterworth/bpf01/single/snr05/warning01.json.gz": {
+      "size": 23235,
+      "sha256": "3c94a0e4a632d922c2bb45fb436d8cff415a40c628615a406c7cb7a4a09cedc5"
+    },
+    "butterworth/bpf01/single/snr05/warning02.json.gz": {
+      "size": 23235,
+      "sha256": "f8914b86660349935a916a90d7cb91006aa35d2e7f2788c6e3e88ec7a7dc02c4"
+    },
+    "butterworth/bpf01/single/snr05/warning03.json.gz": {
+      "size": 23641,
+      "sha256": "c070302919dde43b3574795d08ee273eacc342d712dd6bb7439fdaa3e812ae95"
+    },
+    "butterworth/bpf01/single/snr05/warning04.json.gz": {
+      "size": 23343,
+      "sha256": "0ebfb08da65b8b2e7ce355c059d210ec26b9a863c6839ca0dee5c48330c5af65"
+    },
+    "butterworth/bpf01/single/snr05/warning05.json.gz": {
+      "size": 23386,
+      "sha256": "2d3767b729299ba647af48cd93455fd4f77edd362bd020ff7cb237c522f1fb83"
+    },
+    "butterworth/bpf01/single/snr05/warning06.json.gz": {
+      "size": 23258,
+      "sha256": "b0b489e1e9ea6636b7a9a735c1f5f685aa6756c1aeaef49979d210328d71683d"
+    },
+    "butterworth/bpf01/single/snr10/instruction01.json.gz": {
+      "size": 23538,
+      "sha256": "a8138e5b82ca66dd60c26a470c4fd7d6378d83f23d2d9d9ba8dc6b0773e987d6"
+    },
+    "butterworth/bpf01/single/snr10/instruction02.json.gz": {
+      "size": 23461,
+      "sha256": "e2742ca0f694961ebadb1d5d150baffb17fa61979a0ccdf8ee900578ab20d22a"
+    },
+    "butterworth/bpf01/single/snr10/instruction03.json.gz": {
+      "size": 23406,
+      "sha256": "9713aa467ebd4de85f2d1bc4555de2ade76c69002043237e72f6f72e5bd9568c"
+    },
+    "butterworth/bpf01/single/snr10/instruction04.json.gz": {
+      "size": 23725,
+      "sha256": "69dfa2f8f0821e54eed1abe52c996e8d6ce0a4bff5d2da5c6295800494408bfc"
+    },
+    "butterworth/bpf01/single/snr10/instruction05.json.gz": {
+      "size": 23561,
+      "sha256": "0b7470031af5e23655ee579272ef427fddead7825334708a2169233b6c0ede02"
+    },
+    "butterworth/bpf01/single/snr10/instruction06.json.gz": {
+      "size": 23682,
+      "sha256": "41d45358f07203ab990e8a4d3597edcfc7204d51d3be671e101b82b67c8712b4"
+    },
+    "butterworth/bpf01/single/snr10/warning01.json.gz": {
+      "size": 23169,
+      "sha256": "5528d8963aa61b4008a11d2d331a3f3a98db79f629cc75fcd18a51d5c660c688"
+    },
+    "butterworth/bpf01/single/snr10/warning02.json.gz": {
+      "size": 23216,
+      "sha256": "d12536226bc34f83e9237708ed4a31c9304c1bf301f8dc48c08ad468b05c8ef8"
+    },
+    "butterworth/bpf01/single/snr10/warning03.json.gz": {
+      "size": 23638,
+      "sha256": "9b560c91674c5181b0b8696246caee1081cd97ff2db963a754d4bcf7eb6952b7"
+    },
+    "butterworth/bpf01/single/snr10/warning04.json.gz": {
+      "size": 23335,
+      "sha256": "06a8a17b6aa2eaa397cb3a51f34a6a0c39c8d62b539a4e7c4585a99db2746ee3"
+    },
+    "butterworth/bpf01/single/snr10/warning05.json.gz": {
+      "size": 23444,
+      "sha256": "1cc1d4e4ec26adf87b1ec5875ccc70b72a47be2b8428ba9274ebb10763d1d8bd"
+    },
+    "butterworth/bpf01/single/snr10/warning06.json.gz": {
+      "size": 23226,
+      "sha256": "9b6e2e24e0f079a782de7c9a961b414245315e7e44c733f082f44d28cddd2971"
+    },
+    "butterworth/bpf01/single/snr20/instruction01.json.gz": {
+      "size": 23483,
+      "sha256": "25ba973a46f86047da06646b99ee76cd4aea0d3bed96a26f8018addbaac7c87d"
+    },
+    "butterworth/bpf01/single/snr20/instruction02.json.gz": {
+      "size": 23437,
+      "sha256": "36326d26fdd8579f8d5dfdd3f8e6c451016486865e64dcc4895e2e0f63988710"
+    },
+    "butterworth/bpf01/single/snr20/instruction03.json.gz": {
+      "size": 23402,
+      "sha256": "aed1f1d3fcb6e578e95e9256c12808b284918ff4d518fcd2ddb59a23f13d26ff"
+    },
+    "butterworth/bpf01/single/snr20/instruction04.json.gz": {
+      "size": 23680,
+      "sha256": "4a9c62f44dc3c4e96456b9013b5c9718cfe6358196a2acd398f60df92a19ac34"
+    },
+    "butterworth/bpf01/single/snr20/instruction05.json.gz": {
+      "size": 23559,
+      "sha256": "117dd8ba7d96bc315631dcc358c0ed7e6642db39fa73f98d14405395d6160b3c"
+    },
+    "butterworth/bpf01/single/snr20/instruction06.json.gz": {
+      "size": 23665,
+      "sha256": "bc642f5a832213da3a1cbe84f7e6dcb3c4e1f50d78456abe0ec5236bbb7ea36e"
+    },
+    "butterworth/bpf01/single/snr20/warning01.json.gz": {
+      "size": 23146,
+      "sha256": "6681a5360d07c5dc1774eaa0dc6f5aee556d504e62ba0990289a2c726518ed22"
+    },
+    "butterworth/bpf01/single/snr20/warning02.json.gz": {
+      "size": 23241,
+      "sha256": "61a3d4c3df6fd825700c7c65a434bc06ec23bebc4d818d379f186fb224d99113"
+    },
+    "butterworth/bpf01/single/snr20/warning03.json.gz": {
+      "size": 23634,
+      "sha256": "f25f7f76459dbfef5aafd0e70b2ae85f0c82dba0189a8986db666e6dd96e4c0c"
+    },
+    "butterworth/bpf01/single/snr20/warning04.json.gz": {
+      "size": 23281,
+      "sha256": "0fd515a7e9dfd98b91c125296475ebfbf2c1ee109c6b4589c1ba19ba82b4bc24"
+    },
+    "butterworth/bpf01/single/snr20/warning05.json.gz": {
+      "size": 23373,
+      "sha256": "01899e766a96fc1b0d52f222834742b408992cdeecc8b8a9c5232b857173fb72"
+    },
+    "butterworth/bpf01/single/snr20/warning06.json.gz": {
+      "size": 23214,
+      "sha256": "1bf396b09a492f69b18d61eebdce819f3f75612af7b447cbaa169cbde46275a4"
+    },
+    "butterworth/bpf02/changing/snr00/instruction01.json.gz": {
+      "size": 23717,
+      "sha256": "f1bac2cfb66f4b850261e0274f4a38a639a1b72ca96b215c7de5b4aef0ac4841"
+    },
+    "butterworth/bpf02/changing/snr00/instruction02.json.gz": {
+      "size": 23682,
+      "sha256": "0ff539217b174b6355297926d3851a48c7ed49b0295e0fee5fd44b8f471053f8"
+    },
+    "butterworth/bpf02/changing/snr00/instruction03.json.gz": {
+      "size": 23630,
+      "sha256": "e5490eda048fb9a0f79cd201600c03934b1795c0f33374c8fab69ea36903b42f"
+    },
+    "butterworth/bpf02/changing/snr00/instruction04.json.gz": {
+      "size": 23900,
+      "sha256": "eb4fc39f5fa653f71f1dc0aac9653720199db9d878c44c73295c7dc1a48a456c"
+    },
+    "butterworth/bpf02/changing/snr00/instruction05.json.gz": {
+      "size": 23808,
+      "sha256": "9126b40e5f4c37496fbb03143e181db19863e5e7fb0dd5fa45cc8ba8adb1dfa6"
+    },
+    "butterworth/bpf02/changing/snr00/instruction06.json.gz": {
+      "size": 23922,
+      "sha256": "af87cb9dc4f8300a6b358d73d09be20904d1f56355f500d28d337baa5cce3412"
+    },
+    "butterworth/bpf02/changing/snr00/warning01.json.gz": {
+      "size": 23498,
+      "sha256": "c8c90f00009a7eaf70ef844fac0500a0dc58ab1925c9a8dd2c859522c4310bb3"
+    },
+    "butterworth/bpf02/changing/snr00/warning02.json.gz": {
+      "size": 23461,
+      "sha256": "05a6df33957bc16e6b1ab1e1c48f725be0c2972ff69cdf80cfd1431071cd6cc1"
+    },
+    "butterworth/bpf02/changing/snr00/warning03.json.gz": {
+      "size": 23926,
+      "sha256": "ee513399fac6157a5071a2482976437eb41668406db8bb1367e1bf8f824bb2b4"
+    },
+    "butterworth/bpf02/changing/snr00/warning04.json.gz": {
+      "size": 23538,
+      "sha256": "83bcb6f994966bd5f0dc1e2462067051a9985ce8804be7467a25d06ce01b5947"
+    },
+    "butterworth/bpf02/changing/snr00/warning05.json.gz": {
+      "size": 23630,
+      "sha256": "7bfb376dcace40300d5e3833c1b7f094f26573dc885a1e65bde9bda9722aebc8"
+    },
+    "butterworth/bpf02/changing/snr00/warning06.json.gz": {
+      "size": 23473,
+      "sha256": "20aae07dc973831d925b44dda8daf574245e9db2395ac6a9a0b85a8468e92694"
+    },
+    "butterworth/bpf02/changing/snr05/instruction01.json.gz": {
+      "size": 23656,
+      "sha256": "ab216fc123acce626c67da60944293a5b224f1afb1ff3c9e40a2ccb0763d9d90"
+    },
+    "butterworth/bpf02/changing/snr05/instruction02.json.gz": {
+      "size": 23651,
+      "sha256": "50771966ed0b2c299bceb099ba318f198057cbb538348488834b38da12b6b840"
+    },
+    "butterworth/bpf02/changing/snr05/instruction03.json.gz": {
+      "size": 23582,
+      "sha256": "d9914c58eedd3b6b5bdaf57eec7e2afeaa7cca7fd2cce198662e24a5d5d0c6ed"
+    },
+    "butterworth/bpf02/changing/snr05/instruction04.json.gz": {
+      "size": 23936,
+      "sha256": "c307d90b6f0a419dab6e659d5230235fd745e46aa9e9823d15135a8eb0f3db83"
+    },
+    "butterworth/bpf02/changing/snr05/instruction05.json.gz": {
+      "size": 23789,
+      "sha256": "50efd3d86ea8ab0cf3cee2f324c0d89f1036a998f9e9b5592adc6e638484a1d6"
+    },
+    "butterworth/bpf02/changing/snr05/instruction06.json.gz": {
+      "size": 23887,
+      "sha256": "a0bcccd02b849887925b4b1a40d26cfb75f2cac40f68278043bf3e3e515c2cb5"
+    },
+    "butterworth/bpf02/changing/snr05/warning01.json.gz": {
+      "size": 23444,
+      "sha256": "27312ff11847d29e680334c1d7bacffedd1abfebb6aa610a1ddf36df7a57ce1a"
+    },
+    "butterworth/bpf02/changing/snr05/warning02.json.gz": {
+      "size": 23449,
+      "sha256": "bdec3332406b6ea8704cf299869a6a8c5b4e4f2107831ccdc4adea4f84809ac8"
+    },
+    "butterworth/bpf02/changing/snr05/warning03.json.gz": {
+      "size": 23843,
+      "sha256": "1d92a06181c16f4641c878cb86141cef47a16372777f432819bf4ed0934fdbac"
+    },
+    "butterworth/bpf02/changing/snr05/warning04.json.gz": {
+      "size": 23623,
+      "sha256": "fe0e44e8c46992c5b6eb94e222ff44959ba006218f839a5fdee9deb64b70c158"
+    },
+    "butterworth/bpf02/changing/snr05/warning05.json.gz": {
+      "size": 23679,
+      "sha256": "2b2988e25d77501d379336d31d56b38bd3f443cde0cafeaae2746da4d0ecaec4"
+    },
+    "butterworth/bpf02/changing/snr05/warning06.json.gz": {
+      "size": 23474,
+      "sha256": "b45d067843805b40c27d85e416ed3229b5c573806407293d98b8295214fb9c85"
+    },
+    "butterworth/bpf02/changing/snr10/instruction01.json.gz": {
+      "size": 23675,
+      "sha256": "4f4d7b5faa3c5943982ad5f28464e472cf9bd8d0e5e0ead17d19e09cfca24a95"
+    },
+    "butterworth/bpf02/changing/snr10/instruction02.json.gz": {
+      "size": 23689,
+      "sha256": "f2e0fb46c8617845de209492b8af471c07a101514c9209e1f8962a205e75a959"
+    },
+    "butterworth/bpf02/changing/snr10/instruction03.json.gz": {
+      "size": 23598,
+      "sha256": "b2255ab71463c614bb77e9d71e3015cb2f6bde8f4c28e6c6439a22778b15967a"
+    },
+    "butterworth/bpf02/changing/snr10/instruction04.json.gz": {
+      "size": 23932,
+      "sha256": "71c35b674a4dca7993bbbe524fc340aea3fc8b56af47ae95a55c66e5b387901e"
+    },
+    "butterworth/bpf02/changing/snr10/instruction05.json.gz": {
+      "size": 23773,
+      "sha256": "1097d9d591b2270a7fa03533a30bbc656ec5152a0e3b9e4146b6132bb73d5146"
+    },
+    "butterworth/bpf02/changing/snr10/instruction06.json.gz": {
+      "size": 23923,
+      "sha256": "8a4fd80a507c0b5cec3b4dc809abe7dda70ed9637691f972c0e9dcfe1eafe3ea"
+    },
+    "butterworth/bpf02/changing/snr10/warning01.json.gz": {
+      "size": 23496,
+      "sha256": "fef76da1d6311c0847543c7a75a2dde703d85ec3b88f60ed5688ed940b614867"
+    },
+    "butterworth/bpf02/changing/snr10/warning02.json.gz": {
+      "size": 23459,
+      "sha256": "a89cc1bbc58406bfb8318852a837bc3c73e99fcf3d8969237f56b6b5b4fa67e2"
+    },
+    "butterworth/bpf02/changing/snr10/warning03.json.gz": {
+      "size": 23870,
+      "sha256": "bb07f150460e9e8e9d86ff59e5f65d6c1cce010d95ae4bef8145131f890a30d4"
+    },
+    "butterworth/bpf02/changing/snr10/warning04.json.gz": {
+      "size": 23545,
+      "sha256": "623c08e528c634242a4948ac20a8bc9fbaf9b78d3eecb9dc80384ac843f66a0e"
+    },
+    "butterworth/bpf02/changing/snr10/warning05.json.gz": {
+      "size": 23671,
+      "sha256": "2da9b2efcb3e2e688565013960aea90947c41c85177b17a96f5a317cd1079472"
+    },
+    "butterworth/bpf02/changing/snr10/warning06.json.gz": {
+      "size": 23458,
+      "sha256": "dc97064c23d3ccfd7239849ef9b927ad6c862b1b30bb65eb94977e1eb6ab80a4"
+    },
+    "butterworth/bpf02/changing/snr20/instruction01.json.gz": {
+      "size": 23616,
+      "sha256": "41267bddc9ed710149f3fb7928615c880c5d66f76fbeff920d590f249c3a38cc"
+    },
+    "butterworth/bpf02/changing/snr20/instruction02.json.gz": {
+      "size": 23607,
+      "sha256": "031df0ce2bc2f416dbe0b544daad9778cbc3512a46a5bcbec895524272930bc2"
+    },
+    "butterworth/bpf02/changing/snr20/instruction03.json.gz": {
+      "size": 23553,
+      "sha256": "00a2a01ea9661562463b9d480c08cbdda58b22acec8d969aa3d7d1fc0558039d"
+    },
+    "butterworth/bpf02/changing/snr20/instruction04.json.gz": {
+      "size": 23886,
+      "sha256": "5cb007b4fdcc9e6ede2216d32a2b2c6275d110980475ee51d23f194228c36d9b"
+    },
+    "butterworth/bpf02/changing/snr20/instruction05.json.gz": {
+      "size": 23713,
+      "sha256": "a2d831d87ec848522dd29937a66a65395a6472ef0d1b33637057720c1319be8b"
+    },
+    "butterworth/bpf02/changing/snr20/instruction06.json.gz": {
+      "size": 23909,
+      "sha256": "ba7dd253309a2eb9142d04ececf72a28db3bfdf7bc9b970fa3fa3fe36b5ef1c1"
+    },
+    "butterworth/bpf02/changing/snr20/warning01.json.gz": {
+      "size": 23414,
+      "sha256": "a3be43c6910b3338f4b43ce83547b7fc389f44f4dc904d5d4a1b13897714c388"
+    },
+    "butterworth/bpf02/changing/snr20/warning02.json.gz": {
+      "size": 23364,
+      "sha256": "ef5c883d43b3fcd4ba7bfd6f7030acde8cd8ef2279fded83b3f4f3095dc4dd66"
+    },
+    "butterworth/bpf02/changing/snr20/warning03.json.gz": {
+      "size": 23801,
+      "sha256": "b5037c02186d55c5d2d51f45fc6206201a23cfd90003db2fa2c3d783351a7cbe"
+    },
+    "butterworth/bpf02/changing/snr20/warning04.json.gz": {
+      "size": 23470,
+      "sha256": "8d52a2cc9e66339bf829cec823515d8149e14160f3e75e2911b8cbe320b706b4"
+    },
+    "butterworth/bpf02/changing/snr20/warning05.json.gz": {
+      "size": 23607,
+      "sha256": "54e82cf5242e67551dca76e019d260441602dba6f596da073259653e02f00c93"
+    },
+    "butterworth/bpf02/changing/snr20/warning06.json.gz": {
+      "size": 23402,
+      "sha256": "8cd6a76d3a1d6a905f735c84346f878bbb9e990ee60c14c501b7ce25fdefe052"
+    },
+    "butterworth/bpf02/complex/snr00/instruction01.json.gz": {
+      "size": 23603,
+      "sha256": "d614674be6d9dbfa1a9df7bb3d697b03ddeeac6c6a6c393d49e8e90d85c24231"
+    },
+    "butterworth/bpf02/complex/snr00/instruction02.json.gz": {
+      "size": 23611,
+      "sha256": "f92c76a43c6306fe29733f04ac5d412e5bd7cf3036de64657f070c970ed79c66"
+    },
+    "butterworth/bpf02/complex/snr00/instruction03.json.gz": {
+      "size": 23555,
+      "sha256": "6c68b4ff00d8c36408e0abd1ebdc18e04f949e4aa1b2d32250e88092a4fa083f"
+    },
+    "butterworth/bpf02/complex/snr00/instruction04.json.gz": {
+      "size": 23833,
+      "sha256": "1e6a8068c3d631b8d466299a9b517a12c35dcd4d949fc2198d0aeeae194ae357"
+    },
+    "butterworth/bpf02/complex/snr00/instruction05.json.gz": {
+      "size": 23684,
+      "sha256": "90466d60859f180780f162c4f66480d0b7bff7043d509464e35f30612179d226"
+    },
+    "butterworth/bpf02/complex/snr00/instruction06.json.gz": {
+      "size": 23811,
+      "sha256": "b0352911613a3d82513c1211a4bff429c8135e6486ad105c28eaf8244073b0ff"
+    },
+    "butterworth/bpf02/complex/snr00/warning01.json.gz": {
+      "size": 23429,
+      "sha256": "d96ab38921092238a1c24b2b512bcdc921ed9d0231ebaaf19eaae75ce6d8a67a"
+    },
+    "butterworth/bpf02/complex/snr00/warning02.json.gz": {
+      "size": 23376,
+      "sha256": "f216b231d0682d00bc7692f1a8668a460e354e51c83b70b7448e3ac5466ab0a7"
+    },
+    "butterworth/bpf02/complex/snr00/warning03.json.gz": {
+      "size": 23793,
+      "sha256": "5ef7140ba20cdec4699d45456152003b0392fa1d5ad98011c4e11b0ca342f21f"
+    },
+    "butterworth/bpf02/complex/snr00/warning04.json.gz": {
+      "size": 23479,
+      "sha256": "5c85c684d966cc1bc7b6ae77c0ec101487a7231c2fcac869257e6174495ff1f5"
+    },
+    "butterworth/bpf02/complex/snr00/warning05.json.gz": {
+      "size": 23593,
+      "sha256": "2e7a7d1078a9c938b8a171ec27f3aef578eb3e999da5a36ecd614f5377c00d9c"
+    },
+    "butterworth/bpf02/complex/snr00/warning06.json.gz": {
+      "size": 23362,
+      "sha256": "c82e86511f3e9f37c3732e11bef07d53480ade0879f602e6acb04d979f3b0b9d"
+    },
+    "butterworth/bpf02/complex/snr05/instruction01.json.gz": {
+      "size": 23566,
+      "sha256": "3de8f5048dcb631d8582d16bdf54580de95963bbd6e99e04399e11fffa05f69f"
+    },
+    "butterworth/bpf02/complex/snr05/instruction02.json.gz": {
+      "size": 23557,
+      "sha256": "41d9f05b0b97a25987b76d9615832853b44e475fd8d16557e616db08d287e80c"
+    },
+    "butterworth/bpf02/complex/snr05/instruction03.json.gz": {
+      "size": 23502,
+      "sha256": "26a244cd1f43a5339b1c6876581465f4de1221a89b5d37f1490a604ce931cdff"
+    },
+    "butterworth/bpf02/complex/snr05/instruction04.json.gz": {
+      "size": 23821,
+      "sha256": "9b17e99ddbdd7c6949ee0872c18a648625cc70835900b8962ee7be118baca5ee"
+    },
+    "butterworth/bpf02/complex/snr05/instruction05.json.gz": {
+      "size": 23666,
+      "sha256": "fc6a05ec228c2afdc471e7efd6cfdcb336b271d5b3661b13b93fbc929f30c181"
+    },
+    "butterworth/bpf02/complex/snr05/instruction06.json.gz": {
+      "size": 23836,
+      "sha256": "ce4c72c69f70a80befc1122470c2faf923b81bde7b32687384ddc72c87b11da2"
+    },
+    "butterworth/bpf02/complex/snr05/warning01.json.gz": {
+      "size": 23377,
+      "sha256": "39c8bf2b7f0fa280b3f2b248127456f04b90b82ef3355aeeed77e45258ab4d7f"
+    },
+    "butterworth/bpf02/complex/snr05/warning02.json.gz": {
+      "size": 23340,
+      "sha256": "9398e9b41bceac3fe43706f97199e851f7d5c9fd15617452900a667970231da7"
+    },
+    "butterworth/bpf02/complex/snr05/warning03.json.gz": {
+      "size": 23749,
+      "sha256": "eb5c2bc0626359a6df27f16a5cebf13bdcd20d728121c9ddeaaac082fac0cdaa"
+    },
+    "butterworth/bpf02/complex/snr05/warning04.json.gz": {
+      "size": 23447,
+      "sha256": "64b7bd67e12aa57d2bb941d3f713d12df640367f6020665c632b0e2ce2e9968e"
+    },
+    "butterworth/bpf02/complex/snr05/warning05.json.gz": {
+      "size": 23586,
+      "sha256": "9689c78f483d7e196a2d15922b5aa2ee49a8b694c9f875e1fe6f35687c5fce10"
+    },
+    "butterworth/bpf02/complex/snr05/warning06.json.gz": {
+      "size": 23381,
+      "sha256": "320b9236b1fd080726e87dcbd7fc405d3e0b44af4536c97ff751ef7404edc582"
+    },
+    "butterworth/bpf02/complex/snr10/instruction01.json.gz": {
+      "size": 23612,
+      "sha256": "ff99d79ba6be53f9c0d44d0f71db2d19183fb3dbc40919f2279a0879ef389d59"
+    },
+    "butterworth/bpf02/complex/snr10/instruction02.json.gz": {
+      "size": 23516,
+      "sha256": "3858b7958ffadb0ee3691e161661deedb9d806f8f03c55ddc948c42c0e176b05"
+    },
+    "butterworth/bpf02/complex/snr10/instruction03.json.gz": {
+      "size": 23468,
+      "sha256": "be6b8211f5603d367aac9c27c24c433d31ddc0c59a5752b002fd369387c78833"
+    },
+    "butterworth/bpf02/complex/snr10/instruction04.json.gz": {
+      "size": 23847,
+      "sha256": "d7c6694053e72bdf6b7e02f39d4738b83b212fa9637e5c6518941965c660c3b7"
+    },
+    "butterworth/bpf02/complex/snr10/instruction05.json.gz": {
+      "size": 23657,
+      "sha256": "c51c34267efc11eada924d938ceb914a1fbd8a0fec6c092b93e060f297422782"
+    },
+    "butterworth/bpf02/complex/snr10/instruction06.json.gz": {
+      "size": 23826,
+      "sha256": "a5ad22300ac83054037939448399452243ede3c907b1a08e017af194292512e5"
+    },
+    "butterworth/bpf02/complex/snr10/warning01.json.gz": {
+      "size": 23378,
+      "sha256": "f58be95f33fd9bcf12a169496b0568543f43b7e8a23df9869e2e16f8de07965e"
+    },
+    "butterworth/bpf02/complex/snr10/warning02.json.gz": {
+      "size": 23350,
+      "sha256": "82a4767b72a668ec9883bd5a826e3b8cae64a777fce0b13c69f7c33f68aa5b26"
+    },
+    "butterworth/bpf02/complex/snr10/warning03.json.gz": {
+      "size": 23752,
+      "sha256": "6842cd006743035d857e25ea43dc83528f1ca3e076c47522c93ca5dbe5e313ca"
+    },
+    "butterworth/bpf02/complex/snr10/warning04.json.gz": {
+      "size": 23464,
+      "sha256": "c6cf71ddace5923f7d268b0d721f4b44a548985251795e33f59ae3052b02a37e"
+    },
+    "butterworth/bpf02/complex/snr10/warning05.json.gz": {
+      "size": 23559,
+      "sha256": "ea3afb48ed7c87beac57e0e2b7ff51667c1847f43876f13e365f882acdd3117c"
+    },
+    "butterworth/bpf02/complex/snr10/warning06.json.gz": {
+      "size": 23377,
+      "sha256": "c84ee964b71e4939520b5bf18cbde99799ea31d29ec1bb983cc760f7ff63024c"
+    },
+    "butterworth/bpf02/complex/snr20/instruction01.json.gz": {
+      "size": 23496,
+      "sha256": "770c4074fb24d2b4dcc44b4385609a1f01d90a019bf12804c20099d5cadaee32"
+    },
+    "butterworth/bpf02/complex/snr20/instruction02.json.gz": {
+      "size": 23495,
+      "sha256": "7d257c508a1fd88f9d6830b80591770425a81d037c71212c67bcd3e110ea7cce"
+    },
+    "butterworth/bpf02/complex/snr20/instruction03.json.gz": {
+      "size": 23394,
+      "sha256": "a57c52d20ca40d477a9b815288cc6e0e069dae136a0823baab644f9f8195cf86"
+    },
+    "butterworth/bpf02/complex/snr20/instruction04.json.gz": {
+      "size": 23757,
+      "sha256": "78f0251b554bb609256d5619c440ca40f7f5599881de38163b6ada2b96fdedd5"
+    },
+    "butterworth/bpf02/complex/snr20/instruction05.json.gz": {
+      "size": 23634,
+      "sha256": "246c2719ac618d7d6936c2d2dcd84d4f85b46f02336cff186e1f38f64f1dbad7"
+    },
+    "butterworth/bpf02/complex/snr20/instruction06.json.gz": {
+      "size": 23786,
+      "sha256": "3f9b697cbf27c380bb7dbf4c8d59324346a256e13cc47637edec9c18f08a4cb7"
+    },
+    "butterworth/bpf02/complex/snr20/warning01.json.gz": {
+      "size": 23331,
+      "sha256": "b4b309ae608dd20ff2d49a8a3a0d8a62ad7799d4b72cdaf8992336da80f37e4e"
+    },
+    "butterworth/bpf02/complex/snr20/warning02.json.gz": {
+      "size": 23309,
+      "sha256": "195bebe3fcdc3c28e03835771b2f336e012c5fe9bf80f5848ffcd91c01ebd375"
+    },
+    "butterworth/bpf02/complex/snr20/warning03.json.gz": {
+      "size": 23680,
+      "sha256": "9d6126795fd31f44ec1590e6b4f5a33d65833f9f75391a98bc29047a3f1c6af5"
+    },
+    "butterworth/bpf02/complex/snr20/warning04.json.gz": {
+      "size": 23422,
+      "sha256": "b410deb969daad4fb5f08e0796da291bc3c6adf66cee91be6b2c6faa87ff3015"
+    },
+    "butterworth/bpf02/complex/snr20/warning05.json.gz": {
+      "size": 23528,
+      "sha256": "dc5f4a95c3f7f3949a540e08349eebf065148c1e36a484358551ac854ce84715"
+    },
+    "butterworth/bpf02/complex/snr20/warning06.json.gz": {
+      "size": 23334,
+      "sha256": "9230be8f18d0482d09e57a3aee62f476465b5c81ebbf33b566cdd5d5568a221c"
+    },
+    "butterworth/bpf02/single/snr00/instruction01.json.gz": {
+      "size": 23599,
+      "sha256": "fb26360749021025e8cd0179f23cffdcdfcc2a3dc5815851347778cae3b2cdfe"
+    },
+    "butterworth/bpf02/single/snr00/instruction02.json.gz": {
+      "size": 23627,
+      "sha256": "1cd752151987d9bcb26eaf1ec8384c07ac7bca34b62399e1dcf1e4f7041ce53b"
+    },
+    "butterworth/bpf02/single/snr00/instruction03.json.gz": {
+      "size": 23593,
+      "sha256": "7ce0c5fde6e0492d11b0d9e4af845ac125c434e028958c6734bf4baac5465578"
+    },
+    "butterworth/bpf02/single/snr00/instruction04.json.gz": {
+      "size": 23774,
+      "sha256": "a148fd7d984fcd8d1a3f6e1707fe190d19995015f03b94c2b84154cd97b364f7"
+    },
+    "butterworth/bpf02/single/snr00/instruction05.json.gz": {
+      "size": 23666,
+      "sha256": "172f280f04235edba7678f55bf9acf09cf420cc5ca3027c18267a79e9fc8ff9f"
+    },
+    "butterworth/bpf02/single/snr00/instruction06.json.gz": {
+      "size": 23883,
+      "sha256": "1527860a4d2517372111c07c8cd4865c25b424e83f10ab7a9ce679ee19d58ff0"
+    },
+    "butterworth/bpf02/single/snr00/warning01.json.gz": {
+      "size": 23394,
+      "sha256": "8175bfeef1963dd501e21db04526a9be70176146c606068476a0ec03a46c3e2b"
+    },
+    "butterworth/bpf02/single/snr00/warning02.json.gz": {
+      "size": 23339,
+      "sha256": "d39980ef3fe8219169f712174bded538d77eeb0b453868e11b585ee4ede831e2"
+    },
+    "butterworth/bpf02/single/snr00/warning03.json.gz": {
+      "size": 23763,
+      "sha256": "43ef2368dd011b9c9b2a1018e39d6c92c859e4432ce4effad863ba0e35cff23b"
+    },
+    "butterworth/bpf02/single/snr00/warning04.json.gz": {
+      "size": 23478,
+      "sha256": "a05d8ebd45c3cd49fcb3afb0ed3c8543a026ed6650d3fe56bcd92ae9f38680a4"
+    },
+    "butterworth/bpf02/single/snr00/warning05.json.gz": {
+      "size": 23566,
+      "sha256": "02a37a4e170b70e920168daa6a245aa039447449c56e7c5c48cfed50db2ae37b"
+    },
+    "butterworth/bpf02/single/snr00/warning06.json.gz": {
+      "size": 23432,
+      "sha256": "0ed7dcbe9ca9a2f2146a8305088809c5594df8f091a20df901af4d33839420cb"
+    },
+    "butterworth/bpf02/single/snr05/instruction01.json.gz": {
+      "size": 23564,
+      "sha256": "b5c2cde0df5162e57d3cecca64b02ee9532743054df18f95df4d52da8f9c24ed"
+    },
+    "butterworth/bpf02/single/snr05/instruction02.json.gz": {
+      "size": 23621,
+      "sha256": "4f9a66b2f67c31c76305e992aa80afd94c5fcefaabaa63860ab380b4f9bbf670"
+    },
+    "butterworth/bpf02/single/snr05/instruction03.json.gz": {
+      "size": 23466,
+      "sha256": "0fbeadaa9a817410f194a7288357d49696a3fd8bd43431913ec95ea5991c46d6"
+    },
+    "butterworth/bpf02/single/snr05/instruction04.json.gz": {
+      "size": 23877,
+      "sha256": "ba748f3fb24e4f4eb7e1737baa3155f34fc5eb90572f4c651e798136d88d9c31"
+    },
+    "butterworth/bpf02/single/snr05/instruction05.json.gz": {
+      "size": 23700,
+      "sha256": "08cbf3f8074763b9d8319d00851c2a5a0713163c06a2ced78343415da4378c9a"
+    },
+    "butterworth/bpf02/single/snr05/instruction06.json.gz": {
+      "size": 23828,
+      "sha256": "bd70d994b5993058a52b6d680d135763791aae64cb2cc3a35071d429946db6d6"
+    },
+    "butterworth/bpf02/single/snr05/warning01.json.gz": {
+      "size": 23406,
+      "sha256": "296b4624a15312bf96e0ca4e4ab14bcaef2a247bb71d5fbc96775904e6705977"
+    },
+    "butterworth/bpf02/single/snr05/warning02.json.gz": {
+      "size": 23333,
+      "sha256": "7f7f2691121cb715618f42b388bd98d325e00eeafc3e85f591552f922d47b3a8"
+    },
+    "butterworth/bpf02/single/snr05/warning03.json.gz": {
+      "size": 23772,
+      "sha256": "d729f20b01b0f87bef3fb78236cdc27d59231e29f2d53971de9cf87a6b1ed4d2"
+    },
+    "butterworth/bpf02/single/snr05/warning04.json.gz": {
+      "size": 23384,
+      "sha256": "6c6622aaabd6fb4a5d5071d0c59183bb33795e3975f81fb8de9220b4eeab3b75"
+    },
+    "butterworth/bpf02/single/snr05/warning05.json.gz": {
+      "size": 23577,
+      "sha256": "c25e7634da7cecaddcd241686a69f5d66a9f70d4403a222783a944a032c1ac6b"
+    },
+    "butterworth/bpf02/single/snr05/warning06.json.gz": {
+      "size": 23352,
+      "sha256": "4a2e85bda11eee8e321ce4399e609bb6dbbd877527e824ccfd4ddd69cb2ce0af"
+    },
+    "butterworth/bpf02/single/snr10/instruction01.json.gz": {
+      "size": 23582,
+      "sha256": "4d2ef137a7510738d4b135fde4da53d80c4d9a3ea9d9bfb15b997d7a6bc12766"
+    },
+    "butterworth/bpf02/single/snr10/instruction02.json.gz": {
+      "size": 23590,
+      "sha256": "b1d78b614ac7186e9b08b2e065f118b0ec6fa9aa22acd8b5f02e77ed96af0dae"
+    },
+    "butterworth/bpf02/single/snr10/instruction03.json.gz": {
+      "size": 23499,
+      "sha256": "65c15bdc94bd8a81b5e67b5eef675c63ef1f7f5270d27df356cd51be620cce93"
+    },
+    "butterworth/bpf02/single/snr10/instruction04.json.gz": {
+      "size": 23811,
+      "sha256": "42d91c7c24e3cd08992d7eb3d4701a5f9e85673e8f678e9843e1a7d0f737b2ca"
+    },
+    "butterworth/bpf02/single/snr10/instruction05.json.gz": {
+      "size": 23683,
+      "sha256": "321b22d2154d9bc4450c619a6a7b740c98da6952ff17f830330c9ece453d0393"
+    },
+    "butterworth/bpf02/single/snr10/instruction06.json.gz": {
+      "size": 23877,
+      "sha256": "0d602cebd4e1c468b98d11875ff0e110abb0fa27329ff9a63450a3e335cf51b2"
+    },
+    "butterworth/bpf02/single/snr10/warning01.json.gz": {
+      "size": 23410,
+      "sha256": "b07612d2f7f0b5319434dbe49d92d2df06aabc35ca9871088f3bbe4ef22ded7d"
+    },
+    "butterworth/bpf02/single/snr10/warning02.json.gz": {
+      "size": 23328,
+      "sha256": "5bda3ea153915403221fc48eaa86c0a1a4e1ca0a7c86e0edfc2910021e813293"
+    },
+    "butterworth/bpf02/single/snr10/warning03.json.gz": {
+      "size": 23712,
+      "sha256": "4923d08140de68ebb433a84c8144c29f076c95a00c8c186bc1e676dc2fc85472"
+    },
+    "butterworth/bpf02/single/snr10/warning04.json.gz": {
+      "size": 23456,
+      "sha256": "437a441e16a35b3f36939750abb9d64cd632d5c1a06bd1b91092fb91abfb614d"
+    },
+    "butterworth/bpf02/single/snr10/warning05.json.gz": {
+      "size": 23602,
+      "sha256": "a767eb27029003e713e8998b0c302b226f508475b732efe61d3a61e5e07d6c1f"
+    },
+    "butterworth/bpf02/single/snr10/warning06.json.gz": {
+      "size": 23385,
+      "sha256": "9c232c0cc1d6c9cdcea969711a87c21e8881331d8b50f299407bc0c167b877a9"
+    },
+    "butterworth/bpf02/single/snr20/instruction01.json.gz": {
+      "size": 23553,
+      "sha256": "89a3fe1ab9e860380cf46adcde6740ae19fff0525d98933e3acd716d2ad4956e"
+    },
+    "butterworth/bpf02/single/snr20/instruction02.json.gz": {
+      "size": 23565,
+      "sha256": "ddac5acb685b8984656aa183b184d04d10fbb9e7dce4e7a6b1865cc41069017b"
+    },
+    "butterworth/bpf02/single/snr20/instruction03.json.gz": {
+      "size": 23486,
+      "sha256": "648fba4b7270f2f12cb9bf2400cc4755e7dc79b039cf3937bb5e74162a560d83"
+    },
+    "butterworth/bpf02/single/snr20/instruction04.json.gz": {
+      "size": 23786,
+      "sha256": "4c07f2106381a93050e6644728da38892deb2bb028effa6e9502b414af4900e4"
+    },
+    "butterworth/bpf02/single/snr20/instruction05.json.gz": {
+      "size": 23662,
+      "sha256": "89860d287f282fc94fe4a95eb3b6f205a454caa6bad904eb4c15ce0b696c01a7"
+    },
+    "butterworth/bpf02/single/snr20/instruction06.json.gz": {
+      "size": 23816,
+      "sha256": "11548ba15db042c4daf08c81a9a7a8b542bab1bbaa7e72c840c5ded35a3a0727"
+    },
+    "butterworth/bpf02/single/snr20/warning01.json.gz": {
+      "size": 23304,
+      "sha256": "18d2299cf680d0b4f75d2f6b21d602fb218860b3348ee3e64a18f9dedc409e54"
+    },
+    "butterworth/bpf02/single/snr20/warning02.json.gz": {
+      "size": 23296,
+      "sha256": "987b44ed9e3cf841d4a0628d7739cc0d38638aa6986ea945af7dd57f7ba47e2b"
+    },
+    "butterworth/bpf02/single/snr20/warning03.json.gz": {
+      "size": 23741,
+      "sha256": "30b633c260a519a5161d9c72500046592d40c145d6ccd4a29e39fc29b208930c"
+    },
+    "butterworth/bpf02/single/snr20/warning04.json.gz": {
+      "size": 23443,
+      "sha256": "7628e32c77d3f2d7051c28bf82f35e61923204dbd1544923e715bb74d56452cc"
+    },
+    "butterworth/bpf02/single/snr20/warning05.json.gz": {
+      "size": 23536,
+      "sha256": "be5bbf5b8f584d27e5b3104adf75e17b83e5e235c98f36a51cad4b07fa935b91"
+    },
+    "butterworth/bpf02/single/snr20/warning06.json.gz": {
+      "size": 23360,
+      "sha256": "18dd743a0147fdb70fd6ae71454a0bb496bd03f32e9f460c38e35c6a5079a5f2"
+    },
+    "code/analysis/mkgraphs/butterworth_diagnostics.c": {
+      "size": 15222,
+      "sha256": "9d28a0f4e002361595666a20d53decf7e33ed86d4e5cc21eafb8d0ca931bd598"
+    },
+    "code/analysis/mkgraphs/plot_butterworth_diagnostics.py": {
+      "size": 7849,
+      "sha256": "1a98e80e7953a75f43d8be04785220849b1f5b514c798962562e5c10a471bc2b"
+    },
+    "code/analysis/mkgraphs/run_butterworth_diagnostics.py": {
+      "size": 17583,
+      "sha256": "464acd17b548938b2aeab44033847ee6a61f342acaac506621dffc6404e392be"
+    },
+    "code/analysis/mkgraphs/run_research.py": {
+      "size": 19801,
+      "sha256": "0e3de02d56ec720387568279b8f191b21e0bd812f0fe3a5e4c8ce98dcb3d85be"
+    },
+    "code/code/pre/butterworth1/butterworth1.c": {
+      "size": 7014,
+      "sha256": "0896d687a07081aa43e881e3b6351c82fda08b4530f94ad1679b724130adf509"
+    },
+    "code/code/pre/butterworth2/butterworth2.c": {
+      "size": 7743,
+      "sha256": "47e04984b7fa351aaebe1cff0a31aceccb531ad3e68be308d2cdf2d3eb8927b2"
+    },
+    "graphs/BPF_E1.png": {
+      "size": 281234,
+      "sha256": "a6bf91bc991924d8448007bfa948ca5f5c832f5d7382438153cae71913f757ba"
+    },
+    "graphs/BPF_M2.png": {
+      "size": 426916,
+      "sha256": "cfcd9fe692c610ab3c756e063cac09ba2f0711cdf43d4d79dcd17316cadee09a"
+    },
+    "graphs/BPF_M3.png": {
+      "size": 128037,
+      "sha256": "92f0f6a5d7461da88d5adcf9634adfeb92edf1d2894401a9cd2751236033a773"
+    },
+    "tables/conditions.csv": {
+      "size": 145788,
+      "sha256": "0c33701307d986e20990ed9787ea0848dfb2709982620201be7018f0e29aa89c"
+    },
+    "tables/group_spectra.csv": {
+      "size": 2220658,
+      "sha256": "2b57f5ed47ed215da6e332ec8d435e3d738362c56e00a2d6310079d4247ea1b6"
+    },
+    "tables/group_summary.csv": {
+      "size": 8757,
+      "sha256": "7c9796f93320dc929afb41477f689c398b0831770b5c5285d1c7ad03232e6fa7"
+    }
+  },
+  "graphs": [
+    {
+      "id": "BPF_E1",
+      "path": "graphs/BPF_E1.png",
+      "title": "E1: initial noise estimate error",
+      "explanation": "24 SS-prefix frames compared with actual filtered added noise over registered speech; Changing phase values are in the CSV.",
+      "size": 281234,
+      "sha256": "a6bf91bc991924d8448007bfa948ca5f5c832f5d7382438153cae71913f757ba"
+    },
+    {
+      "id": "BPF_M2",
+      "path": "graphs/BPF_M2.png",
+      "title": "M2: frequency-resolved SNR",
+      "explanation": "Ratio of 12-statement mean speech and added-noise linear PSD, with display-only percentile limits.",
+      "size": 426916,
+      "sha256": "cfcd9fe692c610ab3c756e063cac09ba2f0711cdf43d4d79dcd17316cadee09a"
+    },
+    {
+      "id": "BPF_M3",
+      "path": "graphs/BPF_M3.png",
+      "title": "M3: short-time SNR",
+      "explanation": "Mean and range of 12 paired statement median 32 ms frame SNR values, with individual values shown.",
+      "size": 128037,
+      "sha256": "92f0f6a5d7461da88d5adcf9634adfeb92edf1d2894401a9cd2751236033a773"
+    }
+  ],
+  "selection_evaluation_split": null,
+  "interpretation": "The same 12 statements and 144 mixture conditions were used for filter selection; these are paired diagnostic measurements, not independent final performance evidence."
+}

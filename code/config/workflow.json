@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "id": "cnr-20261123",
+  "status": "preparing",
+  "input_registry": "data/metadata/inputs.json",
+  "mixture_metadata": "data/preparation/tables/mixtures.csv",
+  "candidate_scope": "common_across_all_noises_and_snrs",
+  "candidates": {
+    "butterworth": {
+      "ids": [
+        "bpf01",
+        "bpf02"
+      ],
+      "parameters": {
+        "bpf01": {
+          "type": "butterworth_bandpass",
+          "sample_rate_hz": 16000,
+          "lower_hz": 75,
+          "upper_hz": 7900,
+          "prototype_order": 4,
+          "digital_order": 8,
+          "processing": "causal_single_pass_df2_transposed_zero_state_per_wav",
+          "output_gain_db": -1.7,
+          "selection_status": "user_selected",
+          "source_evidence": "user-provided-parameter-table"
+        },
+        "bpf02": {
+          "type": "butterworth_bandpass",
+          "sample_rate_hz": 16000,
+          "lower_hz": 109,
+          "upper_hz": 6000,
+          "prototype_order": 16,
+          "digital_order": 32,
+          "processing": "causal_single_pass_df2_transposed_zero_state_per_wav",
+          "output_gain_db": -1.7,
+          "selection_status": "user_selected",
+          "source_evidence": "user-provided-parameter-table"
+        }
+      }
+    },
+    "ss_fixed": {
+      "ids": [
+        "ss01",
+        "ss02"
+      ],
+      "parameters": {
+        "ss01": {
+          "domain": "power",
+          "sample_rate_hz": 16000,
+          "frame_samples": 512,
+          "hop_samples": 256,
+          "window": "hann_periodic",
+          "noise_interval_samples": [
+            800,
+            7200
+          ],
+          "noise_frames": 24,
+          "noise_update": false,
+          "beta": 0.02,
+          "denominator_floor": 1e-30,
+          "amplitude_gain_cap": 1.0,
+          "frequency_gain_smoothing": [
+            0.25,
+            0.5,
+            0.25
+          ],
+          "frequency_edge": "nearest",
+          "temporal_previous_weight": 0.6,
+          "temporal_current_weight": 0.4,
+          "first_frame": "unchanged",
+          "boundary": "zeros_centered",
+          "padded": true,
+          "output_length": "same_as_input",
+          "quantization": "PCM16_round_halves_away_from_zero",
+          "extra_output_gain_db": 0,
+          "volume_normalization": false,
+          "parameter_status": "team_reference_reproduction",
+          "alpha": 1
+        },
+        "ss02": {
+          "domain": "power",
+          "sample_rate_hz": 16000,
+          "frame_samples": 512,
+          "hop_samples": 256,
+          "window": "hann_periodic",
+          "noise_interval_samples": [
+            800,
+            7200
+          ],
+          "noise_frames": 24,
+          "noise_update": false,
+          "beta": 0.02,
+          "denominator_floor": 1e-30,
+          "amplitude_gain_cap": 1.0,
+          "frequency_gain_smoothing": [
+            0.25,
+            0.5,
+            0.25
+          ],
+          "frequency_edge": "nearest",
+          "temporal_previous_weight": 0.6,
+          "temporal_current_weight": 0.4,
+          "first_frame": "unchanged",
+          "boundary": "zeros_centered",
+          "padded": true,
+          "output_length": "same_as_input",
+          "quantization": "PCM16_round_halves_away_from_zero",
+          "extra_output_gain_db": 0,
+          "volume_normalization": false,
+          "parameter_status": "team_reference_reproduction",
+          "alpha": 5
+        }
+      }
+    },
+    "wiener": {
+      "ids": [
+        "wiener01",
+        "wiener02"
+      ],
+      "parameters": {
+        "wiener01": {
+          "domain": "power",
+          "sample_rate_hz": 16000,
+          "frame_samples": 512,
+          "hop_samples": 256,
+          "window": "hann_periodic",
+          "noise_interval_samples": [800, 7200],
+          "noise_frames": 24,
+          "noise_update": false,
+          "noise_weight": 1.0,
+          "prior_snr_smoothing": 0.98,
+          "minimum_amplitude_gain": 0.05,
+          "initial_prior_snr": "positive_part_of_posterior_minus_one",
+          "prior_snr_method": "decision_directed_previous_floored_gain_squared_times_previous_noisy_power",
+          "denominator_floor": 1e-30,
+          "boundary": "zeros_centered",
+          "padded": true,
+          "output_length": "same_as_input",
+          "quantization": "PCM16_round_halves_away_from_zero",
+          "extra_output_gain_db": 0,
+          "volume_normalization": false,
+          "parameter_status": "user_selected"
+        },
+        "wiener02": {
+          "domain": "power",
+          "sample_rate_hz": 16000,
+          "frame_samples": 512,
+          "hop_samples": 256,
+          "window": "hann_periodic",
+          "noise_interval_samples": [800, 7200],
+          "noise_frames": 24,
+          "noise_update": false,
+          "noise_weight": 1.5,
+          "prior_snr_smoothing": 0.98,
+          "minimum_amplitude_gain": 0.05,
+          "initial_prior_snr": "positive_part_of_posterior_minus_one",
+          "prior_snr_method": "decision_directed_previous_floored_gain_squared_times_previous_noisy_power",
+          "denominator_floor": 1e-30,
+          "boundary": "zeros_centered",
+          "padded": true,
+          "output_length": "same_as_input",
+          "quantization": "PCM16_round_halves_away_from_zero",
+          "extra_output_gain_db": 0,
+          "volume_normalization": false,
+          "parameter_status": "user_selected"
+        }
+      }
+    },
+    "logmmse": {
+      "ids": [
+        "logmmse01",
+        "logmmse02"
+      ],
+      "parameters": null
+    }
+  },
+  "processing": {
+    "prefilter": "butterworth",
+    "algorithms": [
+      "ss_fixed",
+      "wiener",
+      "logmmse"
+    ],
+    "combination_policy": "all_prefilter_and_algorithm_candidates",
+    "mixture_conditions": 144
+  },
+  "analysis_settings": {
+    "version": 1,
+    "sample_rate_hz": 16000,
+    "window": "hann_periodic",
+    "detrend": "constant_per_frame",
+    "profiles": {
+      "spectral": {
+        "nperseg": 2048,
+        "hop": 1024
+      },
+      "temporal": {
+        "nperseg": 512,
+        "hop": 256
+      }
+    },
+    "primary_interval": "registered_speech_start_end_including_internal_pauses",
+    "frame_policy": "global_zero_origin_grid_fully_inside_interval_no_padding",
+    "normalization": "same_reference_interval_rms_gain_for_all_components",
+    "averaging": "equal_recording_weight_linear_psd_before_db",
+    "noise_information_source": "mixture_only",
+    "initial_diagnostic": "cumulative_complete_frames_before_common_registered_start",
+    "candidate_selection": "balanced_top_two_common_settings_pending_numeric_criteria",
+    "planned_graphs": 24
+  },
+  "selection_evaluation_split": null,
+  "listening_selection": null,
+  "output_roots": {
+    "analysis": "experiment/analysis",
+    "candidates": "experiment/candidates",
+    "audio": "experiment/post",
+    "metrics": "experiment/evaluation",
+    "listening": "experiment/listening",
+    "report": "experiment/report",
+    "pre": "experiment/pre"
+  }
+}
