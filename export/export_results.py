@@ -629,6 +629,16 @@ def main():
     group.add_argument("--collection-only", action="store_true", help="Add the twelve clean recordings to the verified existing web snapshot.")
     args = parser.parse_args()
     try:
+        if not args.collection_only and not args.noise_analysis_only and (args.root / 'code/config/final_results.json').is_file():
+            import os
+            import subprocess
+            node_dir = args.root / '.tools/node-v22.23.4-win-x64'
+            node = node_dir / 'node.exe'
+            environment = dict(os.environ)
+            environment['PATH'] = str(node_dir) + os.pathsep + environment.get('PATH', '')
+            subprocess.run([str(node), str(args.root / 'export/final_results.mjs')], cwd=args.root,
+                           env=environment, check=True)
+            return 0
         operation = export_collection_only if args.collection_only else export_analysis_only if args.noise_analysis_only else export_results
         print(json.dumps(operation(args.root), ensure_ascii=False))
         return 0

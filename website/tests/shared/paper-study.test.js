@@ -10,7 +10,7 @@ import {
 } from '../../shared/research/paper-study-data.js';
 
 test('논문 스냅샷의 전처리·후처리 평균과 조건 필터링이 정확히 계산된다', async () => {
-  const raw = JSON.parse(await readFile(new URL('../../public/dataset/paper_study/data.json', import.meta.url), 'utf8'));
+  const raw = JSON.parse(await readFile(new URL('../fixtures/legacy-paper-study.json', import.meta.url), 'utf8'));
   const study = normalizePaperStudy(raw);
   assert.equal(study.graphs.length, 30);
   assert.equal(study.post_evaluation.conditions.length, 1152);

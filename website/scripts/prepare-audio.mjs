@@ -49,6 +49,10 @@ export async function prepareAudio(siteRoot = defaultSiteRoot) {
     if (!catalog.files.some(file => file.path === trial.audio_path && file.sha256 === trial.sha256)) throw Error('청취평가 선정 음원 지문이 다릅니다.');
     selected.add(trial.audio_path);
   }
+  let finalMode=false;
+  try { await readFile(path.join(root,'public/dataset/final-results.json')); finalMode=true; }
+  catch(error){if(error.code!=='ENOENT')throw error;}
+  if(finalMode)return {...catalog,files:catalog.files.filter(file=>selected.has(file.path))};
   return { ...catalog, files: catalog.files.filter(file => !archived.has(file.path) && (!/^outputs\/bpf0[12]\//.test(file.path) || selected.has(file.path))) };
 }
 

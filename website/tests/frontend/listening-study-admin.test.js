@@ -10,7 +10,7 @@ class Element {
   replaceChildren(...nodes){this.children=nodes;}
   addEventListener(name,listener){this.listeners[name]=listener;}
 }
-const assignment=JSON.parse(await readFile(new URL('../../public/dataset/listening_study/assignment.json',import.meta.url),'utf8'));
+const assignment=JSON.parse(await readFile(new URL('../../public/dataset/listening_study/history.json',import.meta.url),'utf8')).find(s=>s.study_id==='fixed-groups-20261129-v1');
 const cells=row=>row.children.map(cell=>cell.textContent);
 const rows=host=>host.children[0].children[1].children.map(cells);
 const headers=host=>cells(host.children[0].children[0].children[0]);

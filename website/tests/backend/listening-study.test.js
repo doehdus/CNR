@@ -5,12 +5,44 @@ import { sqliteD1 } from '../helpers/sqlite-d1.mjs';
 import { listeningStudyRequest } from '../../backend/surveys/listening-study.ts';
 import { PREFILTER_QUESTIONS } from '../../backend/surveys/prefilter-questions.ts';
 import { prefilterQuestions } from '../../backend/surveys/prefilter.ts';
-const assignment=JSON.parse(readFileSync(new URL('../../public/dataset/listening_study/assignment.json',import.meta.url),'utf8'));
+import { createHash } from 'node:crypto';
 const history=JSON.parse(readFileSync(new URL('../../public/dataset/listening_study/history.json',import.meta.url),'utf8'));
-const available=async()=>new Map([assignment,...history].flatMap(a=>a.groups.flatMap(g=>g.trials)).map(r=>[r.audio_path,{sha256:r.sha256,size:r.size}]));
+const assignment=history.find(s=>s.study_id==='fixed-groups-20261129-v1');
+const finalAssignment=JSON.parse(readFileSync(new URL('../../public/dataset/listening_study/assignment.json',import.meta.url),'utf8'));
+const available=async()=>new Map([finalAssignment,assignment,...history].flatMap(a=>a.groups.flatMap(g=>g.trials)).map(r=>[r.audio_path,{sha256:r.sha256,size:r.size}]));
 function setup(t,provided=assignment){const store=sqliteD1();t.after(store.close);const assetPaths=[];const assets={async fetch(request){assetPaths.push(new URL(request.url).pathname);return new Response('RIFFtestWAVEaudio');}};
  const call=(path,method='GET',body,token='a'.repeat(64),user)=>listeningStudyRequest(new Request('https://test.local/api/listening-study/'+path,{method,headers:{Authorization:'Bearer '+token,...(user?{'oai-authenticated-user-id':user}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),store.DB,assets,available,provided);
  return {...store,call,assetPaths};}
+
+test('신규 최종 8개 실제 WAV·고정 순서·반복 청취·응답 저장·집계와 이전 회차 보존',async t=>{
+ const {DB,call:oldCall}=setup(t,assignment);
+ await oldCall('groups/1/join','POST',{token:'b'.repeat(64)},'b'.repeat(64));
+ const old=await DB.prepare('SELECT * FROM listening_participants WHERE study_id=?').bind(assignment.study_id).first();
+ const assets={async fetch(request){const pathname=new URL(request.url).pathname;assert(pathname.startsWith('/dataset/audio/'));return new Response(readFileSync(new URL('../../public'+pathname,import.meta.url)),{headers:{'Content-Type':'audio/wav'}});}};
+ const call=(action,method='GET',body)=>listeningStudyRequest(new Request('https://test.local/api/listening-study/'+action,{method,headers:{Authorization:'Bearer '+'a'.repeat(64),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),DB,assets,available,finalAssignment);
+ assert.equal(finalAssignment.study_id,'final-eight-20261203-v1');
+ const expected=[['instruction05','complex',0,'D'],['warning01','changing',5,'A'],['instruction02','single',5,'F'],['warning02','changing',0,'O'],['instruction03','complex',0,'A'],['warning04','complex',5,'D'],['instruction04','changing',5,'O'],['warning03','single',0,'F']];
+ assert.deepEqual(finalAssignment.groups[0].trials.map(r=>[r.sentence_id,r.noise_type,r.snr,r.processing_id]),expected);
+ let state=await(await call('groups/1/join','POST',{token:'a'.repeat(64)})).json();assert.equal(state.total,8);
+ const person=await DB.prepare('SELECT * FROM listening_participants WHERE study_id=?').bind(finalAssignment.study_id).first();
+ assert.deepEqual(JSON.parse(person.order_json),[0,1,2,3,4,5,6,7]);
+ for(let index=0;index<8;index++){
+  const response=await call(state.audio_url.replace('/api/listening-study/',''));assert.equal(response.status,200);
+  assert.equal(createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex'),finalAssignment.groups[0].trials[index].sha256);
+  for(let play=0;play<2;play++){
+   if(play)await call('groups/1/start','POST',{trial_index:index});
+   await DB.prepare('UPDATE listening_plays SET started_at=? WHERE participant_id=? AND trial_index=?').bind('2020-01-01T00:00:00.000Z',person.id,index).run();
+   state=await(await call('groups/1/finish','POST',{trial_index:index,event_id:String(index)+String(play)+'e'.repeat(30)})).json();
+  }
+  assert.equal(state.playback_count,2);
+  state=await(await call('groups/1/response','POST',{trial_index:index,answers:Object.fromEntries(state.questions.map(q=>[q.id,q.options[0].id])),naturalness_score:4,noise_score:3})).json();
+ }
+ assert.equal(state.completed,true);assert.equal(state.total,8);
+ const summary=await(await call('summary')).json();assert.equal(summary.study.groups.length,1);assert.equal(summary.analysis.participants,1);assert.equal(summary.analysis.completed,1);assert.equal(summary.analysis.included_responses,8);
+ assert.deepEqual(summary.analysis.methods.map(m=>m.response_count),[2,2,2,2]);
+ assert.deepEqual(await DB.prepare('SELECT * FROM listening_participants WHERE id=?').bind(old.id).first(),old);
+ assert.equal((await(await oldCall('summary')).json()).analysis.participants,1);
+});
 
 test('홈페이지 공개 현황은 집계만 제공하고 원응답 관리는 인증을 유지한다',async t=>{
  const {call}=setup(t);

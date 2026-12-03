@@ -79,3 +79,4 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
   .survey-header { margin-bottom: 25px; }
   .survey-question legend { font-size: 15px; }
 }
+.embedded-study main{max-width:none!important;padding:8px!important}.embedded-study main>header,.embedded-study main>p:has(a){display:none}.embedded-study .panel{margin-bottom:14px}

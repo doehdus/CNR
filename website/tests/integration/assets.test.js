@@ -5,7 +5,7 @@ import { researchRequest } from '../../backend/api/research.ts';
 
 test('화면과 공용 모듈이 기존 URL에 연결되고 서버 소스는 정적 자산에서 제외된다', async () => {
   for (const [file, source] of [
-    ['index.html', 'collection/index.html'], ['survey.html', 'listening-test/survey.html'],
+    ['index.html', 'collection/final-results.html'], ['survey.html', 'listening-test/survey.html'],
     ['survey-admin.html', 'listening-test/survey-admin.html'], ['js/audio-comparison.js', 'comparison/audio-comparison.js'],
     ['js/files.js', 'collection/files.js'], ['css/style.css', 'collection/style.css'],
     ['js/clean-library.js', 'collection/clean-library.js'],

@@ -48,6 +48,11 @@ export function waveMetadata(bytes) {
 
 export async function prepareLocalDataset(root = projectRoot) {
   root = await realpath(root);
+  try {
+    await readFile(path.join(root, 'code/config/final_results.json'));
+    const { exportFinalResults } = await import('./final_results.mjs');
+    return await exportFinalResults(root);
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const definition = await json(inside(root, 'data/metadata/collection.json'));
   const manifest = await json(inside(root, 'data/metadata/dataset.json'));
   const inputFiles = new Map(), recordings = [];

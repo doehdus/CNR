@@ -81,3 +81,11 @@ return {load};
 }
 const standalone=document.querySelector('[data-listening-study-admin]');
 if(standalone)createListeningStudyDashboard(standalone).load();
+if(new URL(location.href).searchParams.get('embedded')==='1'){
+ document.body.classList.add('embedded-study');
+ for(const link of document.querySelectorAll('a'))link.target='_top';
+ for(const details of document.querySelectorAll('details'))if(details.querySelector('summary')?.textContent==='연구자 관리')details.hidden=true;
+ const notify=()=>{if(window.parent!==window)window.parent.postMessage({type:'cnr-study-height',height:document.documentElement.scrollHeight},location.origin);};
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(notify).observe(document.body);
+ notify();
+}

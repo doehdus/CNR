@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateStudy, analyzeStudy, studyMetadata } from '../../shared/research/listening-study.js';
-const assignment=JSON.parse(readFileSync(new URL('../../public/dataset/listening_study/assignment.json',import.meta.url),'utf8'));
+const assignment=JSON.parse(readFileSync(new URL('../../public/dataset/listening_study/history.json',import.meta.url),'utf8')).find(s=>s.study_id==='fixed-groups-20261129-v1');
 const [legacy]=JSON.parse(readFileSync(new URL('../../public/dataset/listening_study/history.json',import.meta.url),'utf8'));
 
 test('후속 회차의 추가 처리 방식과 그룹·문항 수를 설정에서 읽는다',()=>{

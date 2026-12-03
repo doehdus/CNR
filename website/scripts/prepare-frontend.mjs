@@ -7,7 +7,9 @@ import { prepareAudio } from './prepare-audio.mjs';
 const siteRoot = fileURLToPath(new URL('../', import.meta.url));
 const sharedModules = ['dataset.js', 'evaluation.js', 'metrics.js', 'correlation.js', 'report.js', 'study-tables.js', 'noise-analysis-data.js', 'peak-analysis-data.js', 'mixture-summary-data.js', 'prefilter-data.js', 'prefilter-fixed-data.js', 'prefilter-bpf-data.js', 'prefilter-metrics-data.js', 'prefilter-listening-data.js', 'collection-data.js', 'paper-study-data.js', 'listening-study.js'];
 export const frontendAssets = [
-  ['collection/index.html', 'website/index.html'],
+  ['collection/final-results.html', 'website/index.html'],
+  ['collection/final-results.css', 'website/css/final-results.css'],
+  ['comparison/final-results.js', 'website/js/final-results.js'],
   ['collection/style.css', 'website/css/style.css'],
   ['collection/files.js', 'website/js/files.js'],
   ['collection/clean-library.js', 'website/js/clean-library.js'],
@@ -63,6 +65,7 @@ export async function prepareFrontend({ development = false } = {}) {
     for (const name of sharedModules) {
       await cp(path.join(siteRoot, 'shared/research', name), path.join(stage, 'website/js', name));
     }
+    await cp(path.join(siteRoot,'shared/research/final-results.js'),path.join(stage,'website/js/final-results-data.js'));
     for (const name of ['dataset']) {
       try {
         await cp(path.join(siteRoot, 'public', name), path.join(stage, name), { recursive: true,

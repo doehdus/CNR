@@ -53,7 +53,7 @@ scripts/                         Git 업로드 검사
 .tools/ · .venv/ · .cache/        프로젝트 도구·의존성·캐시
 ```
 
-고정형 SS 감산 1·5는 각각 `ss01.c`·`ss02.c`에서 감산 강도를 고정한다. 공통 FFT·소음 추정·복원 코드는 `common/ss_fixed_engine.h`를 사용하며 실행 시 감산 강도를 덮어쓰지 않는다. Wiener 01·02도 각각 `wiener01.c`·`wiener02.c`와 `wiener_fixed/common/wiener_engine.h`에서 고정 설정으로 처리한다. Log-MMSE는 아직 미구현이다. SS·Wiener의 처리식·설정·완료 수량은 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)를 따른다.
+고정형 SS 감산 1·5는 각각 `ss01.c`·`ss02.c`에서 감산 강도를 고정한다. 공통 FFT·소음 추정·복원 코드는 `common/ss_fixed_engine.h`를 사용하며 실행 시 감산 강도를 덮어쓰지 않는다. Wiener 01·02도 각각 `wiener01.c`·`wiener02.c`와 `wiener_fixed/common/wiener_engine.h`에서 고정 설정으로 처리한다. Log01·FastEnhancer01은 제공 압축파일의 완료 결과를 가져왔다. 처리식·설정·완료 수량과 가져온 자료의 관계는 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)를 따른다.
 
 Butterworth SOS 계수는 각 C 파일에 고정하며 실행 시 계수 덮어쓰기를 받지 않는다. 사용자가 확정한 공통 출력 감쇠 −1.7dB도 각 C 파일에 고정한다. 입력·출력 경로와 측정 전용 옵션만 받으며 파일별 음량 보정은 하지 않는다. −3dB 차단 주파수는 통과대역 기준이고, 공통 출력 감쇠를 포함한 절대 차단점 이득은 약 −4.7103dB다. Python은 컴파일·실행·독립 검증·기록을 담당하고 실행파일은 `.cache/noise_analysis/`에 둔다.
 
@@ -108,19 +108,23 @@ Wiener 실행기도 전체 576조건의 헤드룸을 먼저 검사하고, C 출�
 & .\.venv\Scripts\python.exe code/evaluation/calculate_metrics.py --post-candidates --ss-run-id 20261126T085030Z-3eb9b0b1 --wiener-run-id 20261126T101826Z-36bd5774
 ```
 
-결과는 `experiment/evaluation/post_candidates/<평가 회차>/`의 조건별 `conditions.csv`, 12문장 그룹 평균 `group_summary.csv`, 수량·입력 지문·방법을 기록한 `result.json`과 계산 코드 사본으로 저장한다. 같은 Butterworth·소음·SNR·문장에 속한 네 후보는 동일한 Clean 구간과 지연을 사용한다. 현재 완료 회차와 자료 관계는 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md#2026-11-26-sswiener-stoiestoi-재측정)에 기록한다. 이전 Wiener 전용 계산은 `--wiener-fixed --wiener-run-id <회차>`로 재현할 수 있고 원래 계산 코드는 해당 평가 회차에 보존했다. Log-MMSE 지표 연결은 별도 작업이며 질문표·척도·응답 원점수 버전은 유지한다.
+결과는 `experiment/evaluation/post_candidates/<평가 회차>/`의 조건별 `conditions.csv`, 12문장 그룹 평균 `group_summary.csv`, 수량·입력 지문·방법을 기록한 `result.json`과 계산 코드 사본으로 저장한다. 같은 Butterworth·소음·SNR·문장에 속한 네 후보는 동일한 Clean 구간과 지연을 사용한다. 현재 완료 회차와 자료 관계는 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md#2026-11-26-sswiener-stoiestoi-재측정)에 기록한다. 이전 Wiener 전용 계산은 `--wiener-fixed --wiener-run-id <회차>`로 재현할 수 있고 원래 계산 코드는 해당 평가 회차에 보존했다. 제공받은 Log-MMSE 지표는 아래 최종 전달 경로에서 연결하며 질문표·척도·응답 원점수 버전은 유지한다.
 
 ## 전달·웹·공유
 
 OM-LSA+IMCRA의 저자 MATLAB 처리·평가 실행법은 [아래 전용 실행 안내](#om-lsa--imcra-저자-matlab-비교)를 따른다.
 
-새 청취평가의 확정 배정·순서는 [그룹별 10개 고정 배정 기록](PROJECT_CONTEXT.md#2026-11-29-그룹별-10개-고정-배정순서-확정)을 따른다. 배정 원본은 `code/config/listening_study.json`이다. `.venv/Scripts/python.exe code/evaluation/select_listening_study.py`는 표의 WAV 존재·크기·SHA-256·형식을 검사한다. `--write`를 추가하면 해당 회차의 고정 `assignment.json`·`listening_test_manifest.csv`를 저장하며 기존 스냅샷과 다르면 중단한다. 음원·기존 계산 결과를 변경하거나 객관 점수를 연결하지 않는다. 배정 검증은 `.venv/Scripts/python.exe -m unittest discover -s code/tests/evaluation -p test_listening_study.py -v`로 실행한다.
+현재 홈페이지의 확정 기준은 [최종 결과 홈페이지와 8개 청취평가](PROJECT_CONTEXT.md#2026-12-03-최종-결과-홈페이지와-8개-청취평가)를 따른다. 비교 CSV·열·후보·WAV 경로는 `code/config/final_results.json`, 신규 고정 배정은 `code/config/final_listening_study.json`에서 관리한다. `export/export_results.py`는 이 설정이 있으면 프로젝트 Node.js로 `export/final_results.mjs`를 실행한다. CSV 지문·144조건 대응·선택 WAV를 검증하고 신규 고정 배정표와 `website/public/dataset/`을 준비한다. 기존 고정 배정표와 바이트가 다르면 중단한다. 원점수를 재계산하지 않는다. 생성된 웹 복사본 교체는 `.cache/`에 이전 복사본을 보관한 뒤 진행한다.
 
-`export_results.py`는 활성 설정의 회차를 서버 전용 스냅샷으로 전달하며 빌드는 이를 소비한다. 참가자는 `/website/listening-study.html?group=1`부터 `group=5`까지의 주소에서 이름·ID 입력이나 로그인 없이 시작한다. 서버는 그룹 표의 순서를 그대로 저장하고 같은 브라우저의 회차별 토큰으로 이어간다. 홈페이지 `/website/#listening-test`에서 그룹 번호·URL·QR과 현황·결과를 확인한다. 그룹 번호를 누르면 해당 청취평가 페이지로 이동한다. 같은 섹터의 ‘연구자 관리’에서 로그인한 뒤 최초 ‘이 계정으로 평가 관리 시작’을 누르며 계정과 브라우저 관리 키를 유지한다. 고정 배정표·QR·현황·원응답·수동 검토·분석 필터·CSV/JSON 백업을 확인할 수 있다. 기존 `/website/listening-study-admin.html`은 링크 호환용으로 남긴다. 후속 회차의 처리 방식·그룹·문항 수 확장은 [통합 섹터와 후속 회차 규격](PROJECT_CONTEXT.md#2026-11-29-청취평가-섹터-통합과-후속-회차-확장)을 따른다. 이전 회차는 관리 화면의 ‘이전 12개 평가 기록’ 링크 또는 `study=five-methods-20261128-v2` 쿼리로 접근하고 기존 관리 키·참가자 순서·원응답을 재사용한다. 이전 평가 도중이던 참가자를 새 회차로 자동 이관하지 않는다.
+압축파일 재검증·가져오기는 `.venv/Scripts/python.exe code/prepare/import_final_archives.py --archive-directory <ZIP들이_있는_폴더>`다. 이미 보존한 CSV·검증 영수증·필요 WAV가 있으면 일반 내보내기에 ZIP이 필요하지 않다. 원본 압축파일의 전체 음원·코드·모델을 웹이나 저장소로 복사하지 않는다.
+
+신규 회차 참여 URL은 `/website/listening-study.html?group=1&study=final-eight-20261203-v1`이며 이름·ID 입력이나 로그인 없이 시작한다. 홈페이지 상단에 신규 현황·결과·관리를, 접힌 ‘기존 청취평가 기록’에 기존 두 회차를 표시한다. `study`를 생략한 과거 그룹 URL은 기존 회차를 유지한다. 서버는 고정 순서를 저장하고 같은 브라우저의 회차별 토큰으로 이어간다. 관리 로그인·기존 관리 키·QR·원응답·수동 검토·필터·CSV/JSON 백업은 유지한다. 이전 참가자를 신규 회차로 이관하거나 여러 회차를 통합 집계하지 않는다.
+
+기존 그룹별 10개 평가의 배정 원본 `code/config/listening_study.json`과 `select_listening_study.py`는 [기존 확정 배정](PROJECT_CONTEXT.md#2026-11-29-그룹별-10개-고정-배정순서-확정)의 검증용으로 보존한다. 해당 스크립트는 최종 8개 배정 생성기가 아니다. 이전 12개 회차도 `study=five-methods-20261128-v2`로 계속 이용한다. 후속 회차 규격은 [통합 섹터와 후속 회차 규격](PROJECT_CONTEXT.md#2026-11-29-청취평가-섹터-통합과-후속-회차-확장)을 따른다.
 
 문항 표시 시점·배치와 다음 음원으로 넘어갈 때의 화면 이동은 [청취 응답 표시와 스크롤 수정](PROJECT_CONTEXT.md#2026-11-29-청취-응답-표시와-다음-음원-스크롤-수정)을 따른다. 반복 청취와 기존 클릭형 문항·평점은 유지한다. 완료자 판정은 해당 그룹의 전체 제출 수로 계산하며, 새로고침 후에는 서버에 저장된 완료 횟수와 제출 상태를 복원한다. 미제출 초안은 새로고침 복원 대상이 아니다. 새 회차는 기존 `backend/migrations/0006_five_method_listening.sql`·`0007_listening_repeat_plays.sql`의 테이블에서 회차 ID로 분리하므로 운영 DB 초기화·응답 삭제·새 마이그레이션은 필요하지 않다. 원음·처리 결과·기존 배정표와 응답은 보존한다.
 
-`export/export_results.py`는 `export/paths.json`의 실제 저장 경로와 완료 지표·WAV 지문을 검증해 `website/public/dataset/`에 전달한다. 공개 경로 `data/clean`·`data/noise`·`data/mixed`·`outputs`는 유지한다. 이번 분석 그래프를 웹에 새로 연결하지 않는다.
+`export/paths.json` 기반 이전 내보내기는 호환·테스트용으로 보존한다. 현재 최종 화면은 `final-results.json`과 회차별 서버 전용 스냅샷을 읽는다. 정답표와 고정 배정 스냅샷 등 서버 전용 파일은 공개 경로로 배포하지 않는다.
 
 ```powershell
 & .\.venv\Scripts\python.exe export/export_results.py
@@ -128,11 +132,11 @@ $env:PATH = "$PWD\.tools\node-v22.23.4-win-x64;$env:PATH"
 & .\.tools\node-v22.23.4-win-x64\node.exe .\.tools\node-v22.23.4-win-x64\node_modules\npm\bin\npm-cli.js --prefix website run build
 ```
 
-웹 검증·빌드는 `website/package.json`의 `npm run build`로 통일한다. 빌드는 내보낸 스냅샷만 사용하며 Python·연구 DSP를 호출하지 않는다. 배포에는 입력 171개와 SS·Wiener 후처리 1,152개, 신규·보존 청취평가용 BPF 35개, 총 1,358개 WAV를 포함한다. Butterworth 중간 음원 288개 전체는 로컬 결과와 내보낸 스냅샷에 보존하고 두 회차 모두에서 사용하지 않는 253개만 배포용 복사본에서 제외한다. 전처리 분석 그래프와 후처리 음원의 원래 바이트·SHA-256은 유지한다.
+웹 검증·빌드는 `website/package.json`의 `npm run build`로 통일한다. 빌드는 내보낸 스냅샷만 사용하며 Python·연구 DSP를 호출하지 않는다. `prepare-audio.mjs`는 신규·기존 배정표가 참조하는 고유 WAV만 지문 검증 후 배포한다. 실제 배포 수량과 검증 결과는 위 확정 기록을 따른다. 나머지 연구 음원·그래프는 저장소에서 보존한다.
 
-홈페이지 연구 흐름은 [collection/index.html](website/src/collection/index.html)의 15개 섹터로 구성한다: 실험자료, 원음·소음·합성음 분석, 전처리 설계·출력, SS·Wiener·Log-MMSE 후보별 설계·출력, STOI·ESTOI, 청취평가, 종합비교·결론. 미구현된 Log-MMSE는 결과를 만들지 않고 대기 상태로 표시한다.
+실제 홈페이지 소스는 [collection/final-results.html](website/src/collection/final-results.html)이며 `prepare-frontend.mjs`가 배포 `website/index.html`로 연결한다. 기존 `collection/index.html`의 15개 섹터 소스는 보존한다. 현재 집계 로직은 `website/shared/research/final-results.js`, 화면 로직은 `website/src/comparison/final-results.js`다.
 
-macOS는 Node.js 22.23.4 준비 후 `website/`에서 `npm ci`, `npm run dev`를 실행한다. 별도 설치기나 실행 래퍼를 추가하지 않는다. 주소는 `http://localhost:5173/website/`다.
+macOS는 Node.js 22.23.4 준비 후 `website/`에서 `npm ci`, `npm run dev`를 실행한다. `prepare_local_dataset.mjs`도 같은 최종 내보내기를 사용한다. 별도 설치기나 실행 래퍼를 추가하지 않는다. 주소는 `http://localhost:5173/website/`다.
 
 기존 응답 DB, `website/wrangler.local.json`, `.wrangler/local-collab/`, `.wrangler/state/`, `website/.openai/hosting.json`의 프로젝트 ID·D1·R2 연결을 유지한다. 배포는 별도 작업이다.
 

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "study_id": "final-eight-20261203-v1",
+  "history": ["five-methods-20261128-v2", "fixed-groups-20261129-v1"],
+  "methods": [
+    {"id":"bpf01","label":"BPF01","source":"experiment/evaluation/omlsa_imcra/20261202T095605Z-2cdccb4f/conditions.csv","stoi":"baseline_stoi","estoi":"baseline_estoi"},
+    {"id":"ss01","label":"BPF01 + SS01","source":"experiment/evaluation/post_candidates/20261126T125101Z-a13a2f59/conditions.csv","filter":{"prefilter":"bpf01","algorithm":"ss_fixed","candidate":"ss01"}},
+    {"id":"wiener01","label":"BPF01 + Wiener01","source":"experiment/evaluation/post_candidates/20261126T125101Z-a13a2f59/conditions.csv","filter":{"prefilter":"bpf01","algorithm":"wiener_fixed","candidate":"wiener01"}},
+    {"id":"log01","label":"BPF01 + Log01","source":"experiment/imports/final-20261203/logmmse/conditions.csv","candidate_prefix":"Log01_"},
+    {"id":"fastenhancer01","label":"BPF01 + FastEnhancer01","source":"experiment/imports/final-20261203/fastenhancer/conditions.csv","candidate_prefix":"Fast01_"},
+    {"id":"omlsa_imcra02","label":"BPF01 + OM-LSA + IMCRA02","source":"experiment/evaluation/omlsa_imcra/comparison/20261203T014601Z-b043abde/conditions.csv","stoi":"stoi02","estoi":"estoi02"}
+  ],
+  "representatives": ["ss01","fastenhancer01","omlsa_imcra02"],
+  "sources": {
+    "bpf01":"experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9",
+    "bpf02":"experiment/pre/butterworth2result/20261124T143946Z-c6588e16",
+    "ss01":"experiment/post/ss_fixed/ss01/bpf01/20261126T085030Z-3eb9b0b1",
+    "ss02":"experiment/post/ss_fixed/ss02/bpf01/20261126T085030Z-3eb9b0b1",
+    "wiener01":"experiment/post/wiener_fixed/wiener01/bpf01/20261126T101826Z-36bd5774",
+    "wiener02":"experiment/post/wiener_fixed/wiener02/bpf01/20261126T101826Z-36bd5774",
+    "fastenhancer01":"experiment/imports/final-20261203/fastenhancer01",
+    "omlsa_imcra02":"experiment/post/omlsa_imcra/OM_LSA_IMCRA02/bpf01/20261203T014242Z-655a662a"
+  }
+}

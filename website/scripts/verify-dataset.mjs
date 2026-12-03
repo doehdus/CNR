@@ -13,6 +13,7 @@ import { normalizeCleanCollection, collectionMatches } from '../shared/research/
 import { normalizeListeningAssignment } from '../shared/research/prefilter-listening-data.js';
 import { normalizePaperStudy } from '../shared/research/paper-study-data.js';
 import { validateStudy } from '../shared/research/listening-study.js';
+import { validateFinalResults } from '../shared/research/final-results.js';
 
 const manifest = JSON.parse(await readFile(new URL('../public/dataset/manifest.json', import.meta.url), 'utf8'));
 const rows = validateMetricResults(JSON.parse(await readFile(new URL('../public/dataset/results.json', import.meta.url), 'utf8')), { allowEmpty: manifest.samples.every(sample => sample.kind === 'clean') });
@@ -23,6 +24,10 @@ for (const row of rows) {
   if (!metricMatchesInputs(row, paths, fingerprints)) throw new Error(`${row.sample_id}: 내보낸 음원과 지표가 일치하지 않습니다.`);
 }
 console.log(`Verified exported dataset: ${catalog.files.length} WAV files, ${rows.length} metric rows.`);
+try{
+ const final=validateFinalResults(JSON.parse(await readFile(new URL('../public/dataset/final-results.json',import.meta.url),'utf8')));
+ console.log(`Verified final comparison: ${final.methods.length} methods, ${final.rows.length} unchanged CSV scores.`);
+}catch(error){if(error.code!=='ENOENT')throw error;}
 
 let collection = null;
 try { collection = JSON.parse(await readFile(new URL('../public/dataset/collection.json', import.meta.url), 'utf8')); }

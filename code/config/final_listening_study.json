@@ -1,0 +1,31 @@
+{
+  "version":3,
+  "study_id":"final-eight-20261203-v1",
+  "title":"최종 청취평가",
+  "assignment_version":3,
+  "questionnaire_version":"five-methods-mc-v1",
+  "scale_version":"positive-likert-1-5-v1",
+  "playback_order":"group-fixed-v1",
+  "metrics_policy":"not-linked",
+  "methods":{
+    "A":{"label":"Mixture","prefilter_id":null,"postfilter_id":null,"audio_prefix":"data/mixed"},
+    "D":{"label":"BPF01 + SS01","prefilter_id":"bpf01","postfilter_id":"ss01","audio_prefix":"outputs/bpf01_ss01"},
+    "F":{"label":"BPF01 + FastEnhancer01","prefilter_id":"bpf01","postfilter_id":"fastenhancer01","audio_prefix":"outputs/bpf01_fastenhancer01"},
+    "O":{"label":"BPF01 + OM-LSA + IMCRA02","prefilter_id":"bpf01","postfilter_id":"omlsa_imcra02","audio_prefix":"outputs/bpf01_omlsa_imcra02"}
+  },
+  "groups":[{"id":"1","trials":[
+    ["instruction05","complex",0,"D"],
+    ["warning01","changing",5,"A"],
+    ["instruction02","single",5,"F"],
+    ["warning02","changing",0,"O"],
+    ["instruction03","complex",0,"A"],
+    ["warning04","complex",5,"D"],
+    ["instruction04","changing",5,"O"],
+    ["warning03","single",0,"F"]
+  ]}],
+  "limitations":[
+    "참가자당 8개를 동일한 고정 순서로 듣고 반복 청취할 수 있다. 참여 인원은 미정이다.",
+    "처리 방식별 2개 음원은 문장·소음·SNR이 서로 달라 독립적인 알고리즘 효과나 통계적 우위를 단정하지 않는다.",
+    "기존 회차와 분리 집계하며 완료 전 전체 연구 결론을 확정하지 않는다."
+  ]
+}

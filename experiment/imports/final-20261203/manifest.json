@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "status": "completed",
+  "import_id": "final-20261203",
+  "archives": {
+    "logmmse": {
+      "filename": "LogMMSE_소음전력0.5배와1배_전체음원과평가결과.zip",
+      "sha256": "cb38fd20b1a47901f250b648b1a743588f9ce4e95e4bf5e44ca588bf41ab63f6",
+      "size": 39680762,
+      "archive_root": "LogMMSE_소음전력0.5배와1배_전체음원과평가결과",
+      "input_archive_preserved": true,
+      "archive_declared_bpf_manifest_sha256": "1315b0d625b6525c215435665a4fb0f28b69d83c4d34bf742de5da8f2c19f181"
+    },
+    "fastenhancer": {
+      "filename": "FastEnhancer_B_학습형2종_전체음원과평가결과.zip",
+      "sha256": "d668fb4bcfc22299558b512538a0d48b1dc0090659f39709cd706a38c99c1b11",
+      "size": 32437425,
+      "archive_root": "FastEnhancer_B_학습형2종_전체음원과평가결과",
+      "input_archive_preserved": true,
+      "archive_declared_bpf_manifest_sha256": "1315b0d625b6525c215435665a4fb0f28b69d83c4d34bf742de5da8f2c19f181"
+    }
+  },
+  "methods": {
+    "Log01": {
+      "archive": "logmmse",
+      "original_candidate": "Log01_소음전력0.5배",
+      "csv": "experiment/imports/final-20261203/logmmse/conditions.csv",
+      "csv_sha256": "b8f33e97de75e07d1026fab84d51eacef196d28c4065a80d57d4874be77d2bb9",
+      "validation": "experiment/imports/final-20261203/logmmse/validation.json",
+      "validation_sha256": "e54e26b0dfbe8f0e676f0838583617a5a74db4d1fdb8b81e75edb4c24c2270b5",
+      "raw_csv_rows": 288,
+      "selected_conditions": 144,
+      "score_columns": {
+        "stoi": "stoi",
+        "estoi": "estoi"
+      },
+      "condition_columns": {
+        "noise": "noise",
+        "snr_db": "snr_db",
+        "statement": "statement"
+      },
+      "prefilter": "bpf01",
+      "validation_counts": {
+        "input_fingerprints": 144,
+        "output_wav_hashes": 144,
+        "shared_alignments": 144,
+        "recorded_reference_gains": 144,
+        "clipped_samples": 0
+      },
+      "reference_gain_policy": "Archive gains match recorded mixture common_gain_for_utterance exactly; preserved in raw validation JSON."
+    },
+    "FastEnhancer01": {
+      "archive": "fastenhancer",
+      "original_candidate": "Fast01_DNS학습형",
+      "csv": "experiment/imports/final-20261203/fastenhancer/conditions.csv",
+      "csv_sha256": "5febcbed9559b43203ed9fe9eeea7803e0e0d0ea2ad91eca9c265c3afda61213",
+      "validation": "experiment/imports/final-20261203/fastenhancer/validation.json",
+      "validation_sha256": "8f0c86e82e6227408835e5a50a77fdffdca39059ab7a3847b83606b274c8e7ed",
+      "raw_csv_rows": 288,
+      "selected_conditions": 144,
+      "score_columns": {
+        "stoi": "stoi",
+        "estoi": "estoi"
+      },
+      "condition_columns": {
+        "noise": "noise",
+        "snr_db": "snr_db",
+        "statement": "statement"
+      },
+      "prefilter": "bpf01",
+      "validation_counts": {
+        "input_fingerprints": 144,
+        "output_wav_hashes": 144,
+        "shared_alignments": 144,
+        "recorded_reference_gains": 144,
+        "clipped_samples": 0
+      },
+      "reference_gain_policy": "Archive gains match recorded mixture common_gain_for_utterance exactly; preserved in raw validation JSON."
+    }
+  },
+  "local_inputs": {
+    "bpf_manifest": {
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/result.json",
+      "sha256": "1315b0d625b6525c215435665a4fb0f28b69d83c4d34bf742de5da8f2c19f181"
+    },
+    "alignment_csv": {
+      "source": "experiment/evaluation/post_candidates/20261126T125101Z-a13a2f59/conditions.csv",
+      "sha256": "769605dd6e477e48ef845915626fc5fcfb67d3850e0ff0d50222806211891e9a"
+    },
+    "input_registry": {
+      "source": "data/metadata/inputs.json",
+      "sha256": "bea4702868d5aa9c42169ee21b2fafac8bc52fbd669af9cecf594a386f1c35b8"
+    },
+    "mixture_metadata": {
+      "source": "data/preparation/tables/mixtures.csv",
+      "sha256": "54d582c2d4ace69315aea86919682d8a5060ffac232d3afd161114b4850cc3e1"
+    }
+  },
+  "candidate_mapping": {
+    "Log01_소음전력0.5배": "Log01",
+    "Fast01_DNS학습형": "FastEnhancer01"
+  },
+  "source_files": [
+    {
+      "archive": "fastenhancer",
+      "source_entry": "FastEnhancer_B_학습형2종_전체음원과평가결과/평가결과/전체288개_명료도.csv",
+      "destination": "experiment/imports/final-20261203/fastenhancer/conditions.csv",
+      "size": 110505,
+      "sha256": "5febcbed9559b43203ed9fe9eeea7803e0e0d0ea2ad91eca9c265c3afda61213"
+    },
+    {
+      "archive": "fastenhancer",
+      "source_entry": "FastEnhancer_B_학습형2종_전체음원과평가결과/먼저읽어주세요.txt",
+      "destination": "experiment/imports/final-20261203/fastenhancer/readme.txt",
+      "size": 2888,
+      "sha256": "8e0d9e90c565a73933343cd1ccdd88e957b71ad4f8d0c89f66c0fec7436f5163"
+    },
+    {
+      "archive": "fastenhancer",
+      "source_entry": "FastEnhancer_B_학습형2종_전체음원과평가결과/평가결과/실험설정과검증.json",
+      "destination": "experiment/imports/final-20261203/fastenhancer/validation.json",
+      "size": 67691,
+      "sha256": "8f0c86e82e6227408835e5a50a77fdffdca39059ab7a3847b83606b274c8e7ed"
+    },
+    {
+      "archive": "fastenhancer",
+      "source_entry": "FastEnhancer_B_학습형2종_전체음원과평가결과/음원/Fast01_DNS학습형/단일소음/SNR_0dB/위험경고03_유채원.wav",
+      "destination": "experiment/imports/final-20261203/fastenhancer01/single/snr00/warning03.wav",
+      "size": 179542,
+      "sha256": "7153cc2f40b8ecf3a2873ea004aa138e4be02d10cf39e744ffc9e8cd92c471c5"
+    },
+    {
+      "archive": "fastenhancer",
+      "source_entry": "FastEnhancer_B_학습형2종_전체음원과평가결과/음원/Fast01_DNS학습형/단일소음/SNR_5dB/작업지시02_유채원.wav",
+      "destination": "experiment/imports/final-20261203/fastenhancer01/single/snr05/instruction02.wav",
+      "size": 154284,
+      "sha256": "3d1bb144be8ac215148f09f2b43f5fc48c23e903fa5b025f8cf51e15a3b7bcee"
+    },
+    {
+      "archive": "logmmse",
+      "source_entry": "LogMMSE_소음전력0.5배와1배_전체음원과평가결과/평가결과/전체288개_명료도.csv",
+      "destination": "experiment/imports/final-20261203/logmmse/conditions.csv",
+      "size": 113914,
+      "sha256": "b8f33e97de75e07d1026fab84d51eacef196d28c4065a80d57d4874be77d2bb9"
+    },
+    {
+      "archive": "logmmse",
+      "source_entry": "LogMMSE_소음전력0.5배와1배_전체음원과평가결과/먼저읽어주세요.txt",
+      "destination": "experiment/imports/final-20261203/logmmse/readme.txt",
+      "size": 2200,
+      "sha256": "514006d2a443fd5aa7a2c508f3bf00c968617bd77e7a378e29c6a274584c2ac5"
+    },
+    {
+      "archive": "logmmse",
+      "source_entry": "LogMMSE_소음전력0.5배와1배_전체음원과평가결과/평가결과/실험설정과검증.json",
+      "destination": "experiment/imports/final-20261203/logmmse/validation.json",
+      "size": 122151,
+      "sha256": "e54e26b0dfbe8f0e676f0838583617a5a74db4d1fdb8b81e75edb4c24c2270b5"
+    }
+  ],
+  "selected_audio": [
+    {
+      "method": "FastEnhancer01",
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "warning03",
+      "source": "experiment/imports/final-20261203/fastenhancer01/single/snr00/warning03.wav",
+      "source_entry": "FastEnhancer_B_학습형2종_전체음원과평가결과/음원/Fast01_DNS학습형/단일소음/SNR_0dB/위험경고03_유채원.wav",
+      "sha256": "7153cc2f40b8ecf3a2873ea004aa138e4be02d10cf39e744ffc9e8cd92c471c5",
+      "size": 179542,
+      "sample_count": 89749
+    },
+    {
+      "method": "FastEnhancer01",
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "instruction02",
+      "source": "experiment/imports/final-20261203/fastenhancer01/single/snr05/instruction02.wav",
+      "source_entry": "FastEnhancer_B_학습형2종_전체음원과평가결과/음원/Fast01_DNS학습형/단일소음/SNR_5dB/작업지시02_유채원.wav",
+      "sha256": "3d1bb144be8ac215148f09f2b43f5fc48c23e903fa5b025f8cf51e15a3b7bcee",
+      "size": 154284,
+      "sample_count": 77120
+    }
+  ],
+  "preservation": {
+    "raw_full_csvs": true,
+    "raw_validation_json": true,
+    "archive_code_executed": false,
+    "scores_recalculated": false,
+    "models_loaded": false,
+    "models_imported": false,
+    "unrelated_wavs_imported": false
+  },
+  "input_identity_note": "Archived whole-manifest paths and hashes differ from local layout; all 144 individual BPF, mixture and reference fingerprints and shared score intervals match the local completed results."
+}
