@@ -1,0 +1,2981 @@
+{
+  "version": 1,
+  "status": "completed",
+  "algorithm": "omlsa_imcra",
+  "prefilter": "bpf01",
+  "run_id": "20261202T095055Z-aff6ed5e",
+  "planned_count": 144,
+  "actual_count": 144,
+  "input_run": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9",
+  "input_result_sha256": "1315b0d625b6525c215435665a4fb0f28b69d83c4d34bf742de5da8f2c19f181",
+  "author_source_sha256": "947b8a662fc303c6935cc64a42d96f70d43f0f77ae517378562109e58757495c",
+  "provenance": {
+    "reference": "[17] I. Cohen, OM-LSA and IMCRA MATLAB software.",
+    "landing_page": "https://israelcohen.com/software/",
+    "author_download_page": "https://webee.technion.ac.il/Sites/People/IsraelCohen/Info/Software.html",
+    "source_url": "https://webee.technion.ac.il/Sites/People/IsraelCohen/Download/omlsa.m",
+    "retrieved_date_kst": "2026-12-02",
+    "source_sha256": "947b8a662fc303c6935cc64a42d96f70d43f0f77ae517378562109e58757495c",
+    "copyright": "Copyright (c) 2003. Prof Israel Cohen. All rights reserved.",
+    "algorithm_changes": [],
+    "compatibility": [
+      "Append file-local wavread compatibility using audioinfo/audioread.",
+      "Append file-local no-op waitbar/close for unattended execution.",
+      "Append file-local fwrite observer using builtin fwrite unchanged; reject PCM16 overflow before conversion.",
+      "Signal Processing Toolbox is absent. Reproduce legacy symmetric hamming and legacy nonzero-endpoint hanning by their cosine equations, mirrored by half; independently verify coefficients against SciPy hamming(512) and hann(n+2)[1:-1].",
+      "Use canonical 44-byte PCM16 input headers in cache, with samples unchanged.",
+      "Rebuild output RIFF lengths from the author's actual written PCM bytes; do not pad the unprocessed tail."
+    ],
+    "window_references": [
+      "https://www.mathworks.com/help/signal/ref/sigwin.hamming-class.html",
+      "https://barry.ece.gatech.edu/2026/handouts/Chap67_DFT.pdf"
+    ],
+    "parameters": "All algorithm parameters remain those of the downloaded author source. Legacy window equations replace unavailable toolbox functions; this is recorded as a compatibility adaptation, not validation against an installed Signal Processing Toolbox."
+  },
+  "matlab_version": "26.2.0.3433840 (R2026b) Update 1",
+  "matlab_executable": "C:\\Program Files\\MATLAB\\R2026b\\bin\\matlab.exe",
+  "matlab_executable_sha256": "0685c5bcf12b661975b7632aea1e2dd49e075b8e1010b8690f1dd1ead8a7e928",
+  "window_verification": {
+    "reference": "SciPy symmetric Hamming and interior Hann(n+2)",
+    "maximum_absolute_errors": {
+      "hamming512": 4.440892098500626e-16,
+      "hanning3": 5.551115123125783e-17,
+      "hanning31": 3.3306690738754696e-16
+    },
+    "installed_matlab_toolbox_comparison": false
+  },
+  "settings": {
+    "parameter_source": "unchanged author defaults",
+    "frame_samples": 512,
+    "overlap_samples": 384,
+    "hop_samples": 128,
+    "window": "author normalized symmetric Hamming",
+    "nonstat": "medium",
+    "broad_flag": 1,
+    "tone_flag": 1,
+    "noise_estimator": "author IMCRA adaptive updates",
+    "extra_output_gain_db": 0,
+    "volume_normalization": false,
+    "framing": "author complete frames; no padding of unprocessed final 0..127 samples",
+    "output_container": "corrected RIFF lengths; original fwrite int16 PCM bytes unchanged"
+  },
+  "headroom": {
+    "checked_conditions": 144,
+    "overflow_samples": 0,
+    "max_output_peak": 0.9370009627289867
+  },
+  "conditions": [
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/instruction01.wav",
+      "source_sha256": "162a4ec76b0a089a8583bbc486bf46d92ad954348fdebcc8466cfaf44e8a22f9",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr00/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "2b179ed9b04e819ab56d0ce899bafb18abe7ef9cf04c0ae401c1eda8931cff94",
+      "output_peak": 0.14468547075887742,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/instruction01.wav",
+      "source_sha256": "1cb96ff6d48271cc36d2fd738d33b28da2cdea03bc976bd3e5eb95c979013177",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr05/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "23cfbc29bdf950897eb6d79883c826171d20144c74e29330e137e17cb3590d0f",
+      "output_peak": 0.1461807895852209,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/instruction01.wav",
+      "source_sha256": "5028993a3682649d3033e28c79a99440d76d656e5bf4a2493cd9f02ef6a4a700",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr10/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "98532de580bb516f3560a508c121435ec1319452bb82f089bd91f9b20163d540",
+      "output_peak": 0.194417611817772,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/instruction01.wav",
+      "source_sha256": "a595139431bacbbeef118a82bff6f5a02d8f843a9cc3001ef4ea2255c9b48d81",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr20/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "67db32f66e8391517fcf646bc6a3f2819b29de07dc03c40752910b26b4a07c05",
+      "output_peak": 0.19383829170890657,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/instruction01.wav",
+      "source_sha256": "f016ab6225789b774bc27e36fb7e1a1e0dd247e70006358b76a03f5f007346c1",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr00/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "85b317bac1e5ebb9fc412f41596e08af6dd9a15e39e47b214a191cde14ef90ab",
+      "output_peak": 0.1192855683440801,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/instruction01.wav",
+      "source_sha256": "bf510f6d21196e35de47eefdf3363cbe49a5e77b0b94b6be832d605dd0defd0c",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr05/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "8b399b7db305ffc978af3de63756863b2868e4eaca29eacde5466898be8b7b7c",
+      "output_peak": 0.18021282500717042,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/instruction01.wav",
+      "source_sha256": "ab6415a58ca2ee0b44c661e43a56f4cdd357d1591b97920197e47d872fdee988",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr10/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "fff658c0224366f0ac429ff20b6c11881e96a53211e4d512f2162a4f781f445a",
+      "output_peak": 0.18084089237321263,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/instruction01.wav",
+      "source_sha256": "2d3de3052c7cca9e728ba0ca29111832c2df041edc10d5b0386798665fe01652",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr20/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "d0c767b5fb0c35cc2e8552470c4af4ed8228af6cd673dc9e6359607d54ae3bf5",
+      "output_peak": 0.1807600416894444,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/instruction01.wav",
+      "source_sha256": "8fefa389175df469d42d6fc37b459fc87624b51709cd58cfd3829613ed020fbf",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr00/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "51e2d15855748a6233e072e0f44b84b11772d9d936cba424825ba7ff3cba7ab3",
+      "output_peak": 0.2411539378365725,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/instruction01.wav",
+      "source_sha256": "3569af9170059e7733804e2f88cc40517bc1beae77b2495ab240b8868b56de01",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr05/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "da4d95ddb57732e96de5dbde604884349f2f6fb22d5d7fbb75568282882d5561",
+      "output_peak": 0.2149194970404484,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/instruction01.wav",
+      "source_sha256": "bb0dc30418914b9e6c2bf1a6da17cd5fd6b9d0dcd1e30843ea1fe3ca8c40fdb2",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr10/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "eaf34091f54aa8cf0feaf75bcbd668fd114c5d4843391a70dd375129363b8e79",
+      "output_peak": 0.20040168612121692,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "instruction01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/instruction01.wav",
+      "source_sha256": "df2f7a2e7d86f5a207fe20820be6f33ba89a0336702057d5de22080896019089",
+      "input_sample_count": 79851,
+      "sample_count": 79744,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr20/instruction01.wav",
+      "size": 159532,
+      "output_sha256": "0a93d2b4c25d107d296b33704ad6cb0a3f70a7004f3e244b75062b2ecc08caf1",
+      "output_peak": 0.19387349930261888,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/instruction02.wav",
+      "source_sha256": "de0fc709417feb9a54c1285721d174290d907b27e9b90046598042490d3fcdb6",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "single/snr00/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "35f16fce2dbdaf3b0bdc8c8b69f74501e9a6c13c805c4ddae8047f9111396969",
+      "output_peak": 0.21492744448897771,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/instruction02.wav",
+      "source_sha256": "946066323a5da1a2acffed624270e31b2d180634b32ede4578ff8ca7b7c7b27e",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "single/snr05/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "b512a385a03fc05923bb25d25c37f25f103835179afb66a7cf594e2beb8b35e6",
+      "output_peak": 0.20231301321424497,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/instruction02.wav",
+      "source_sha256": "be242510285d11022b0ea01dcba454eefeced32d12ec6607c4f9fef3f963c220",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "single/snr10/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "5a6bd77a4477345185ffd4364bd09809224e923f993de48ab4af0c4d9d4beb71",
+      "output_peak": 0.21069196561490186,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/instruction02.wav",
+      "source_sha256": "1deb881b1dcf94fdc2474f96fd0b8a92f76ae0ecfbe2134233b444e0829681c1",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "single/snr20/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "08626c11c40a188e4e73e46500bded3eba683e0b9f3fb7b8d64539efe6b550bf",
+      "output_peak": 0.2183821334064263,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/instruction02.wav",
+      "source_sha256": "982d2b14b6e040706e294e5156e829ce2e3999ad61905c0e9127b6e001609ce9",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "complex/snr00/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "9cd9ad375931c67537daa8b2f9e2a5e0eecc1364c574768396c26a52aab23ed5",
+      "output_peak": 0.20858506301158453,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/instruction02.wav",
+      "source_sha256": "31970425b4cc7bc6fb1be467bc888baed36d224b9d34b4301ab3a84e4d33a073",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "complex/snr05/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "c44c0c75b7afa723370116a159d99477fe650b5178e71873d3fcd97c77cd3a1a",
+      "output_peak": 0.20986906169336003,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/instruction02.wav",
+      "source_sha256": "5d0401e4e334481b4dcaeaa781f9cac3636939b3626aa4912b457fa585cb0d61",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "complex/snr10/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "f51635e189e8bd1070cccf98f719a532478aa85db237bea7b7a8cc318c7e6245",
+      "output_peak": 0.20772011774112414,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/instruction02.wav",
+      "source_sha256": "0f2755428e5a0857b6e327002c15dee13fb1573ceb244e07ebfde00b3526fbbc",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "complex/snr20/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "8cbcdb7f8f5ad317227a86a81b72a1e92b56fae7f4844086b3f1771d1c6eebce",
+      "output_peak": 0.20995093356507902,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/instruction02.wav",
+      "source_sha256": "1b085157d489b606f662ddbfb7f13da50505f1c8e00f0f5c1c59233dc82fb59c",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "changing/snr00/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "29762ba2a74f0683cbcd8ead740335683d2ca11c5688f1af20851978a3e9acbc",
+      "output_peak": 0.2783780194358634,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/instruction02.wav",
+      "source_sha256": "9d49863eaea55bb15f5e44d530f370c475ae853d9b86406cda309286604644d0",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "changing/snr05/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "0ae06865926c6eec32e8d1e17b468552c405590ce7c3eda997a601cb5e916288",
+      "output_peak": 0.23355640603988917,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/instruction02.wav",
+      "source_sha256": "995ccb71d4762286b67bd89fcd0f941e3a40636421e28ea1de5043e66b5f9e9d",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "changing/snr10/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "b2a15c303e45cf4a8d781be4654ebf2bf618cceef44aac0812c875d74c106efc",
+      "output_peak": 0.21185840618278032,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "instruction02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/instruction02.wav",
+      "source_sha256": "575e05521b6637db7ddf3cb22db02658b76a182e788926d2b62664bfab554c52",
+      "input_sample_count": 77120,
+      "sample_count": 77056,
+      "unprocessed_tail_samples": 64,
+      "output": "changing/snr20/instruction02.wav",
+      "size": 154156,
+      "output_sha256": "9dbf7518ec930f7de0ba98c67b1b455bcefeb48b4dc9ad2a5aa5992c6fd919b5",
+      "output_peak": 0.2187914783173928,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/instruction03.wav",
+      "source_sha256": "c7b1e44f4eaa8b8a56cdee61045bbe00d4ac7936d7f831fa3a6110944bdd908b",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "single/snr00/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "7501f5302495383ee0ea1ba5a338920d4c086405cab0cb9403b369acead979af",
+      "output_peak": 0.20376957484397792,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/instruction03.wav",
+      "source_sha256": "4819f3963b5a3a9896c2177bca21588689c90faf903d98a50fde37ed6e879ea2",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "single/snr05/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "7299edf10b87f42a56fcab197a9dd23f9b61aa78398b8b7902779721a00afdf2",
+      "output_peak": 0.19641558897991765,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/instruction03.wav",
+      "source_sha256": "0e3ea91d18d19c1e8fd3f1fc666cf5189fcdefe25243af97e7577b35a7feab0c",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "single/snr10/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "aa4d0817cb9a1afc90473300e569ee6db331c0390be33605009a1ff4395fe1ca",
+      "output_peak": 0.1902492896960602,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/instruction03.wav",
+      "source_sha256": "fa2ecb9a6addc782c091435d70decf64c59f88488f9ce62dd543e7d787ba3326",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "single/snr20/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "b34fb3650ecde1b762618e292da5dbc2126fa4af1a599fc310ce24810b89e7b6",
+      "output_peak": 0.19230082232013532,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/instruction03.wav",
+      "source_sha256": "b505a05da5b1c5c517ab80ecc41fb17d92517fe80befcd82f6df5f521247be2a",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "complex/snr00/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "a0df2b01d7044fbe4a401855221eb48a9f3a0d89d4220117783284d3f4484368",
+      "output_peak": 0.2043520872319975,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/instruction03.wav",
+      "source_sha256": "9ffca065938a08dcf727a6cdb2e5eee65f3be0a7a0676dc38ebe326252becac7",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "complex/snr05/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "d99468d54ae076ce1914bb5d980c8120460b27ff02aeb658ad345f02f38378be",
+      "output_peak": 0.20123105090989152,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/instruction03.wav",
+      "source_sha256": "b8670b5bdd01b8aa29e105d2dbd9181ae749f5a819bcc9688a024d99311b62ac",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "complex/snr10/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "9cfabba172d7e5a88fd4e1cf03fe157e6ccd901912e6c9dc8dc18a549236d8a8",
+      "output_peak": 0.1929796593605501,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/instruction03.wav",
+      "source_sha256": "01673485490e3f26751ccc4644d6811631401f96c4a3b93654fb1a3648500742",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "complex/snr20/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "06d99181b602ddfe6a8ac9a6e7014695a22b9bca9593f8ef6762d6464a310f56",
+      "output_peak": 0.19407582310900529,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/instruction03.wav",
+      "source_sha256": "ec13dba8c81e577866ea96cd83ddc0fbee218f115c10dff71242f125d8f84b4a",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "changing/snr00/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "6376c0cbf6e76f945c1e26db208ec755c0acfcdda5631d2e0bdf519ec37be833",
+      "output_peak": 0.20041571450046117,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/instruction03.wav",
+      "source_sha256": "68a73d5be58cf7b34847cae0ecff42bfe1b8434bc9767437bb24e8b5d833a097",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "changing/snr05/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "9aabafe56a4bc773ad7f335373d946bfc95a7465cf4a8ae74a121bb344e367dc",
+      "output_peak": 0.19453286742573053,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/instruction03.wav",
+      "source_sha256": "af90eed82b4faf4966c8fcca2c29704e4ae4cb9423b6364d2f97b0341c21227d",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "changing/snr10/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "51c938f20dd7ed7c01d0b49d1b6df47949ae519a010be2b022a1e71468ce3bc4",
+      "output_peak": 0.1902169083484009,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "instruction03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/instruction03.wav",
+      "source_sha256": "8b804886e1797996f079746fc3837121830e58c9a3238ebfeb86826b7be5ed8a",
+      "input_sample_count": 76437,
+      "sample_count": 76416,
+      "unprocessed_tail_samples": 21,
+      "output": "changing/snr20/instruction03.wav",
+      "size": 152876,
+      "output_sha256": "773cef26c4bc7490c2da4de01aaebccc655eec9568be6c3b7de1792d75c9d42b",
+      "output_peak": 0.1929492334037206,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/instruction04.wav",
+      "source_sha256": "8a2b8fe67b94b6e7fd8744275a11a337db0d1bf8b2d6acd1d4c93dc90883fb73",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "single/snr00/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "4632d57242d0c2fd11e0be389721a9499237bd768bdec4990947e9ff8bae4eb5",
+      "output_peak": 0.5250191220209791,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/instruction04.wav",
+      "source_sha256": "f481889fff49daec332b11016144eadd500de8035fbbd3ce6b2f2e1fc9ae648d",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "single/snr05/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "af228ceeda26fe075f5a46d73af93819c5236ac447299db0548b52917acf14a2",
+      "output_peak": 0.5398146833891875,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/instruction04.wav",
+      "source_sha256": "808e3915d5663fe4b46683b973b04478f295f2c898da2d467625185d3cae7953",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "single/snr10/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "4a3e0bdc26f8c40231b8c9371383e0ad0df911fe82ca6df10959cea0845092ce",
+      "output_peak": 0.5429916526181048,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/instruction04.wav",
+      "source_sha256": "925618564beb87afc530dd4b081eb6dd2fdc30247c4aea266069c08d516a5cbc",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "single/snr20/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "0a9aa91520c494432d987f11ac652d9f106112a05cfefe7458adaa68914c66b3",
+      "output_peak": 0.5601830588024438,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/instruction04.wav",
+      "source_sha256": "2d549cd2a18fcca917ecb8cff32578b6b5610db0371b2886c58c9d0d2d597573",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "complex/snr00/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "762f7d6da04b95f167ab0a1bee22e4ff2de7080ae31b891f0785929f0d57ca25",
+      "output_peak": 0.4602206547019576,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/instruction04.wav",
+      "source_sha256": "069f0a4c0b73bfbb6a3c6fa89be26eb586fb33ea427227a660018a908b544822",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "complex/snr05/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "1d007e909908abdb70135935fdcb03cf581b5ac4aeb30406ae474c3965cca0da",
+      "output_peak": 0.5031983377307128,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/instruction04.wav",
+      "source_sha256": "e3687e9c3c9397095cd2939ddba7545344f2ad00ae2b78e2d64da77c485d321e",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "complex/snr10/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "ec54bfdf2880f5bd6e0ed903cec761e80dbca58f9532f460164e2a6a71e2a230",
+      "output_peak": 0.553922261566352,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/instruction04.wav",
+      "source_sha256": "422d051c564dad4cad7f42fbe5b8b8819d48602bd4cc8f25f4bd8204dd7de6f0",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "complex/snr20/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "8beeedd1d7d2b49e7e668f801096041db3cb01043bbdf8924e61325d21d5bb9d",
+      "output_peak": 0.5577546019824701,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/instruction04.wav",
+      "source_sha256": "1c8ed16be7897d2108b582f36e9b32318fb34c533237cab990dc9d3f5dd43291",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "changing/snr00/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "60954fe0b732356ddfe1480d3ece914027a3a1c465795a972e868a84fa6d16e9",
+      "output_peak": 0.5949173776887923,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/instruction04.wav",
+      "source_sha256": "3722e7c75cd2aae228f74ba4c899ac1a4bc3b7c2cfea9be7cae2369db47de6a6",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "changing/snr05/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "f6071bb52ee7e27b529345f83e2a773349eb7ac59c1680d2fe7a61a8addcf63c",
+      "output_peak": 0.5814790610455324,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/instruction04.wav",
+      "source_sha256": "357bdd9efaed17877268eb1e38d9d04680e091a5066b9d08a82ad1babc49579b",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "changing/snr10/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "4e77a9fcc46fbab92a9b0ac57e5c5eeddb7686c9be7131e307d26d3e488a9cf6",
+      "output_peak": 0.5732342419595401,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "instruction04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/instruction04.wav",
+      "source_sha256": "b607c2a9cde7f5479ad9fef48341dacf66943af99093b3512c3a179f6962d754",
+      "input_sample_count": 91819,
+      "sample_count": 91776,
+      "unprocessed_tail_samples": 43,
+      "output": "changing/snr20/instruction04.wav",
+      "size": 183596,
+      "output_sha256": "b2b6947e895546e6bdc10853d32bdc39ff585cfde33784c0f5b93fa083cdb806",
+      "output_peak": 0.5621141734003343,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/instruction05.wav",
+      "source_sha256": "89b8a6914d665cdbb7bedab2b880b27cb3b0a2698b6f46bee1578114daf8c24f",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "single/snr00/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "91beba1acb5d607e76e4ee2857f3530adb2e916a47f4be1a78ba61c135c1f5a2",
+      "output_peak": 0.5779250711963033,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/instruction05.wav",
+      "source_sha256": "0255e71ac9fe56a1d24cf48636ace16fc120e6984d4b319163e1766de464ed41",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "single/snr05/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "6154f9fc1313ebabe21524264b4b7d819a6fa5eaf50f164d604008cd7da618e1",
+      "output_peak": 0.6363368539683225,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/instruction05.wav",
+      "source_sha256": "b9f889815b3b29793f92ee7db28071f4bcca90caa9add20223c3474e14f8e021",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "single/snr10/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "984f020ad0e675326bf33a80354f73d4973271c8aa35f20a8bf87f936fa52d49",
+      "output_peak": 0.7210525862922823,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/instruction05.wav",
+      "source_sha256": "d5887319b9a9d28fed9693451f646c9e078ebce40b9572c20597c1867943d1c3",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "single/snr20/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "975d74410b35f328e00baf1e7ce2ff899b4e77024fc3e7958cd797a64c6e8c54",
+      "output_peak": 0.7613344139210351,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/instruction05.wav",
+      "source_sha256": "eb3d496a9dc2643c25b33fb5da06c3e7ca7d0987d23ddff935ac27cbfdee2a64",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "complex/snr00/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "a310fa6fa0c1369e117eab36c67ebca9de234924e51e9ee66f4de43072bd88bf",
+      "output_peak": 0.5492146272017253,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/instruction05.wav",
+      "source_sha256": "138c02bfba8ef616ed752a43b09afa72ce46982dd26567ee9157865f944f82d2",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "complex/snr05/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "ae540da4219b3d53818bf77e1fb94f5513459caac43c7d39d918dd53d9992bce",
+      "output_peak": 0.6374202118597649,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/instruction05.wav",
+      "source_sha256": "03ba85427f683717c4bfb7371fa86c7bd95dfaea765ba4033ad76ba1a472fa95",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "complex/snr10/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "8f153d857223d642cbdc1551c2c757d959c0f63ed187d8276c45bb9b227640c1",
+      "output_peak": 0.701259386139417,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/instruction05.wav",
+      "source_sha256": "408edc0034e8d4eadb1656a710e9bb1993eb846e2f2830892e6e8126b106b335",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "complex/snr20/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "b70f64048efb507439a8a4ae3eb96a448e38accff0df00669b2d14793f8c9f36",
+      "output_peak": 0.7617280894860181,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/instruction05.wav",
+      "source_sha256": "3727b597476dca9216432a508d62feb7eabc87ede6e8670b05cb2a0dc6d0467e",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "changing/snr00/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "7936cfc37976dd88639c86bc22087383ad4222ae85052301981eb67c90a16d70",
+      "output_peak": 0.6286721055828897,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/instruction05.wav",
+      "source_sha256": "dc4d357857d53bfbbed27b61915a5c64d3777a6bafa8dcee77206b9cf638b84c",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "changing/snr05/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "b544b469cdf0207ab6a4e284ac47af8bdb3b569e993f30dce002fc50608f982b",
+      "output_peak": 0.6837217644818915,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/instruction05.wav",
+      "source_sha256": "1f3a94129c664866ae417f223ce141e0f0d8fc7cec5f92927e9c3935207bab8b",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "changing/snr10/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "688336c10e986bd8fc571c2acb26ad8d2b7880b6dd5630709cb642a671adc2ad",
+      "output_peak": 0.7405864477517023,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "instruction05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/instruction05.wav",
+      "source_sha256": "d88c501558169acc95649215325bf3fd1b05d65d867f53dece644fa748956d78",
+      "input_sample_count": 87040,
+      "sample_count": 87040,
+      "unprocessed_tail_samples": 0,
+      "output": "changing/snr20/instruction05.wav",
+      "size": 174124,
+      "output_sha256": "5ff0b6913435971466145e4cf0e1967f48b4b22c4a3db9e8c8b1b89df18ace7f",
+      "output_peak": 0.7663928548792868,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/instruction06.wav",
+      "source_sha256": "aacf7f82de78007fcda9804d759f2eb055feb23b47496b536863af904a747b83",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "single/snr00/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "b02c30da29fc54b67ea4b40d273516924b0708b64b675e2205536178197bf332",
+      "output_peak": 0.8228966536926702,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/instruction06.wav",
+      "source_sha256": "c176bdd44a9dc8bace361dc8d1395be555fe6cf1d628e9e80779f3f0611af3f4",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "single/snr05/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "be65b90595816628ef516ea6a734bdd370ab1f71dd0061c10b56dd986c112c32",
+      "output_peak": 0.8862969422627944,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/instruction06.wav",
+      "source_sha256": "f0b55ae14650cb1f4024c165e3fb8d1850d21c4df82bce7254837a04a9c7014a",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "single/snr10/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "5cf67a0a42f48d329da98a8f0a36cc48f598f6e19f52131c5b7d9733b3ca6f72",
+      "output_peak": 0.930724863546472,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/instruction06.wav",
+      "source_sha256": "15bcadde1ace5b1ecd9ab0d45749d547b003bc0f3f10732f3df7532d9a4f3538",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "single/snr20/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "850e9e2f6eedbd33f7eed98166def6d3f2b42e47bd32c6e296e41928894636eb",
+      "output_peak": 0.9370009627289867,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/instruction06.wav",
+      "source_sha256": "2fe6cb9f29d73d0777087364647da06ab92a21d41997f9e003c612622afe4edc",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "complex/snr00/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "b2a927c0b3f0a4883de6022ca0ac180c58a36e17a594a49db812ea0746fecd64",
+      "output_peak": 0.7819630887209772,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/instruction06.wav",
+      "source_sha256": "b455623d6fb9ca6db881b60498a1cd5713baefda97eccca63acb3fd3190d90ca",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "complex/snr05/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "e212d9dabe32a836d03dc81103824619486f76a8be795cc4f01de40e4f279b1f",
+      "output_peak": 0.8532639953376162,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/instruction06.wav",
+      "source_sha256": "34c3f691c6b5c113a20de87bcc67d0bf3a12975317d8f28db9871782de799cea",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "complex/snr10/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "eb9a029397f20f00d56046b132dd3e97d7715f57b05bd588d1d5ca1844241366",
+      "output_peak": 0.9037392105293471,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/instruction06.wav",
+      "source_sha256": "b2553dc178910c39683bb5708858da7b0ecf81334c52d1ce7e5ba66933083a16",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "complex/snr20/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "1f456281ec7f4d045eaaebfd2ee47cefb38761da74deded329224cfb0cf4ceb6",
+      "output_peak": 0.9305068809303736,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/instruction06.wav",
+      "source_sha256": "f5dca319d9e23ac0e575e7d2788a72b28914b3fadf2b43ea543293dbda711f0f",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "changing/snr00/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "9a03437500f3e6cd9cdc3ffde85bc35e61b53cee64a75ae034e7cddba397fa76",
+      "output_peak": 0.8590196372645225,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/instruction06.wav",
+      "source_sha256": "b22645b9e61f73cd7a8bc4b96a23c7ebfe68260d31fd5e828df56f731af6e9f9",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "changing/snr05/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "04741314eef0a15977569940b712a128aebac2d8b2ee355150ceb1f86a06fea3",
+      "output_peak": 0.9135673881642878,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/instruction06.wav",
+      "source_sha256": "4c8c00ec7d0c0cbba8719b485c9900621aef5d4fec3b4bede9cee0f840d73b06",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "changing/snr10/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "16e7aef289d078eda7647449c51647ee0d5c1b04da102822e12bc0bd8ef9fb75",
+      "output_peak": 0.9364166847966707,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "instruction06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/instruction06.wav",
+      "source_sha256": "3c0b92c74d107ed9043abd15b8fc92f8aedae22044c88ba56d5508ad7c467a28",
+      "input_sample_count": 88064,
+      "sample_count": 88064,
+      "unprocessed_tail_samples": 0,
+      "output": "changing/snr20/instruction06.wav",
+      "size": 176172,
+      "output_sha256": "24e4293693031fb54b867f5f8eaff9a081773959ed905c8710c5db1d47475e47",
+      "output_peak": 0.9356995803817861,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/warning01.wav",
+      "source_sha256": "aa566d20b62d23e2dafc7d60d1e5ac79037d05e7f897f88056eae9e53d52d282",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr00/warning01.wav",
+      "size": 143148,
+      "output_sha256": "68c762fc8b110ea17123ae5688d42f146a6f54185e621d7ca87a2bf0a1e8e545",
+      "output_peak": 0.25776560849821784,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/warning01.wav",
+      "source_sha256": "c0599f1fd023b366640a860a6cbf0cfa60c736cb31b4ea8c14a402d50804c900",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr05/warning01.wav",
+      "size": 143148,
+      "output_sha256": "e67954f4a36c43ef4ed81ff6537a8486e5ae538971954d64a79ad1eb4738c2f3",
+      "output_peak": 0.32613027529481475,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/warning01.wav",
+      "source_sha256": "18801eca3a71f3deb6bb0b3fcc62bee21deb5bfe409c75becf3ed39d06a4379a",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr10/warning01.wav",
+      "size": 143148,
+      "output_sha256": "1947511db35113b0b258f07f7d7acd1e262e4fd9249e4704cca328fd0c6d47c5",
+      "output_peak": 0.32559291778215327,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/warning01.wav",
+      "source_sha256": "2c41f8bbdf80227b89acd2fa881c40c0115eb373573c8a65524fc2213145d941",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr20/warning01.wav",
+      "size": 143148,
+      "output_sha256": "64a5a09993385d637546a672500fcfca30b42a9a6bcad6e9db98bab4ec1295a6",
+      "output_peak": 0.32144983451025394,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/warning01.wav",
+      "source_sha256": "ca21010edcc76b58629f98de5d7d4e5d07a51b260fc6540c386e46317a21961b",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr00/warning01.wav",
+      "size": 143148,
+      "output_sha256": "f04f60f0951625cb3af92741b8bf866e8242288093d6e2b71842b782df80ce74",
+      "output_peak": 0.22965933276086176,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/warning01.wav",
+      "source_sha256": "e87cafbe1bf7f2e608a73c50b705c72713844b274313e00cf6ec1c703107b602",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr05/warning01.wav",
+      "size": 143148,
+      "output_sha256": "eed767c86c1d752a3c08e7883789f4d1ae23dfc4f75f6c773768a3646c52bd6d",
+      "output_peak": 0.3095420474508291,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/warning01.wav",
+      "source_sha256": "6c26bb0d86c88eabfe4d5acb8ff11eace8b273ec37b3ae9108ed586e34a659b0",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr10/warning01.wav",
+      "size": 143148,
+      "output_sha256": "499e69bd365e2887e1fc536bde33b9067dc509ac957ece7aecd1fd87f490d7eb",
+      "output_peak": 0.30490133898954846,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/warning01.wav",
+      "source_sha256": "894c34bf47e818487e11032b4aba106bfe513574d9a5d22007361b6b9fe783b0",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr20/warning01.wav",
+      "size": 143148,
+      "output_sha256": "16406eaa29856f984ee94204d2adf2ab89ba550fa525721a52aacdf20f6dc59c",
+      "output_peak": 0.32123476628988473,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/warning01.wav",
+      "source_sha256": "9e6f5dbbf4b2e14488cca540e12dbcfb011a216b6e594f6434cd943f56288d4a",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr00/warning01.wav",
+      "size": 143148,
+      "output_sha256": "4dde9d16069b8630a18a231c38e7b8e4977d687d729767ec9798c3cc0b683d3e",
+      "output_peak": 0.30899830376661874,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/warning01.wav",
+      "source_sha256": "d166dfd387aa8a7ffd1b43d5f25a079ce0b28314ebee01d5c71cfdb415dfcdb9",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr05/warning01.wav",
+      "size": 143148,
+      "output_sha256": "750da04624c9cc32f7e7da8e7a874c3f90690d24f02e7e6bdb6265330881c1cb",
+      "output_peak": 0.326314672938634,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/warning01.wav",
+      "source_sha256": "dc31f892d5c40ae5e4cbeb0d3fc93128126de9ca59130fe75a24e7c8d60804b8",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr10/warning01.wav",
+      "size": 143148,
+      "output_sha256": "f0624e8a9fb1c267c411d83d6d862aec1b2aadade741724f3182e6a860823f51",
+      "output_peak": 0.3246527441746955,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "warning01",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/warning01.wav",
+      "source_sha256": "f7170b4ca011fd18b535c526e10186d7ec31f5d917d8059a86813b4c88d3effd",
+      "input_sample_count": 71659,
+      "sample_count": 71552,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr20/warning01.wav",
+      "size": 143148,
+      "output_sha256": "578711769db34801cca3083bdf84ebaa5af8d7c840e3138b446fb09d60efec36",
+      "output_peak": 0.3214980359885867,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/warning02.wav",
+      "source_sha256": "1037368f5b2b0814ebd66addb38ce1b04c3b10a339ddd6d62250c56910c27d16",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr00/warning02.wav",
+      "size": 145196,
+      "output_sha256": "212183b2bb58e60761abf0f1ee0f05a81536326460b88c21fbad88723892d96b",
+      "output_peak": 0.22675495372260507,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/warning02.wav",
+      "source_sha256": "b019539b34e238a4982ec4b2332784f7ad29a9d534f893e76350e983054fc192",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr05/warning02.wav",
+      "size": 145196,
+      "output_sha256": "1cff9175c7c5f56edf20517c9d48443d54ada43becadbbb3e0b39e6a835d9e61",
+      "output_peak": 0.2357743056403883,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/warning02.wav",
+      "source_sha256": "c5940fa55bfd77281ac47578c74ea08209caa1d08b2a21f27813c3a2d743a3a2",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr10/warning02.wav",
+      "size": 145196,
+      "output_sha256": "f0255a010d12fdd13ec6007b5d5dd7b79d7597dadb8ad6c33453667ebd708945",
+      "output_peak": 0.23766890593948356,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/warning02.wav",
+      "source_sha256": "bb76c496884266f5ae3c290ddf0b9e9ae4dcdb8ade0b54c0bc525b60e84d7749",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "single/snr20/warning02.wav",
+      "size": 145196,
+      "output_sha256": "0ef2d67211836b782d02ad5e5eecc5fcae4eadb1891903536c75abf02d004010",
+      "output_peak": 0.24578375951488446,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/warning02.wav",
+      "source_sha256": "30ccf18a8a3dbc7ca4cbfbc9531e1e72f1093ab71aa8bcd82b966c7ec7ca1b0f",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr00/warning02.wav",
+      "size": 145196,
+      "output_sha256": "9b2b8b8104484144bfc72ea30437a8a35835d0a71e2a63334e7cf9a21f986416",
+      "output_peak": 0.22425288402770388,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/warning02.wav",
+      "source_sha256": "fd1f879468d61ca17555fa55ff04c171a608ff56cef68634e2af3ae23010289c",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr05/warning02.wav",
+      "size": 145196,
+      "output_sha256": "440f383381ff6903fdf099c5ee5641bebfff5e6eb87fb151b88eedd3673c39c7",
+      "output_peak": 0.2258517101855845,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/warning02.wav",
+      "source_sha256": "5dfb4b75e7382330c08fee30a6edc644b49fc27e5fac602cc5697e95cdf90d76",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr10/warning02.wav",
+      "size": 145196,
+      "output_sha256": "327c6f1265bd7f6a200182a3df104ed04cecb95489c7b0de0543d2da04fc28f9",
+      "output_peak": 0.2268182746295031,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/warning02.wav",
+      "source_sha256": "22907936eb77d6db51307ac321c94835d5a10cca2b2a4f5d7ebb7c911f43aa03",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "complex/snr20/warning02.wav",
+      "size": 145196,
+      "output_sha256": "68c816de1050db17c1c701e9fec3e7a2d0fad4ba705cf267636fe79af7c5a0b8",
+      "output_peak": 0.24606901791272295,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/warning02.wav",
+      "source_sha256": "97ac33153353789658f017da707a50d7e0f19826b2d2c0e136f31e8fda9bf2e8",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr00/warning02.wav",
+      "size": 145196,
+      "output_sha256": "11a6512566f78788bf26f428f37180ee5d58d67c244e51c732c97dff71a04364",
+      "output_peak": 0.2626118190988641,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/warning02.wav",
+      "source_sha256": "cd968dc8f724f4fc29a9495962c4e22aca798c4cbd124a3e47af6e470e48e7fe",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr05/warning02.wav",
+      "size": 145196,
+      "output_sha256": "189e675910b0105a09d2309d48b5ebd2eff825c783c15875de7ed0e73110fb1c",
+      "output_peak": 0.23377329109764575,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/warning02.wav",
+      "source_sha256": "bb5374efb555b479a205a26965c4762c61364a784e8f534249d6a07913782b4c",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr10/warning02.wav",
+      "size": 145196,
+      "output_sha256": "ec3a168fc160609133d31d29ee6897008fd2fb0d367079a3722643f63d0ca7e5",
+      "output_peak": 0.23952840997503036,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "warning02",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/warning02.wav",
+      "source_sha256": "7dfad2ea993a94d7d435e420c5f7583436086f45535ab0f76f7e857c4138bd8c",
+      "input_sample_count": 72683,
+      "sample_count": 72576,
+      "unprocessed_tail_samples": 107,
+      "output": "changing/snr20/warning02.wav",
+      "size": 145196,
+      "output_sha256": "6feb701f45a85d54453610ea2dcce5f577f690fc19b088a02f59ede8e3b4527c",
+      "output_peak": 0.24682064107239735,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/warning03.wav",
+      "source_sha256": "2235e008c582e9f683f4ac53a4f5b5bd4ee5f71582d24e4eac22285da16172bd",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "single/snr00/warning03.wav",
+      "size": 179500,
+      "output_sha256": "a63a02e53fbd7a688bd3e0d287ef4d41e68bbfc3687d876795c008cb7d3ef52e",
+      "output_peak": 0.26373778644482604,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/warning03.wav",
+      "source_sha256": "520540adc51d9372b170dc84c58486607624ec6b925dbc8388747d8e6f68b11d",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "single/snr05/warning03.wav",
+      "size": 179500,
+      "output_sha256": "129a82493301fce4755da9172a7299ed5ae90ff06657d3f2e60a9ab410934a1f",
+      "output_peak": 0.2614183344135113,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/warning03.wav",
+      "source_sha256": "0327931c3108932e041eef214c4cbe423e3547f77119a5894349410af117d908",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "single/snr10/warning03.wav",
+      "size": 179500,
+      "output_sha256": "1f087e1739cf306b31c83d8c7a246a889f961e2ce985655ab9d11109870ad869",
+      "output_peak": 0.2636553904749136,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/warning03.wav",
+      "source_sha256": "f17a44ab93b9f795436d50593c0f41626c78c4e7685912e40d0fc3428133165a",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "single/snr20/warning03.wav",
+      "size": 179500,
+      "output_sha256": "c6d1c01c6e32de86cf99b5202bf7b7fd22d3cf3dfc541d8bfd9e1378cf1c8cdc",
+      "output_peak": 0.2646155463806686,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/warning03.wav",
+      "source_sha256": "df5b474615b88b1e94bcfd7a965cf1425ff6154cdcfcfc25479f5d54897edaae",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "complex/snr00/warning03.wav",
+      "size": 179500,
+      "output_sha256": "7abd03ff6a3cc16ec7ef06a68fbf04866808afd8c017988039b56d6a6c1b67c0",
+      "output_peak": 0.20999383062570462,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/warning03.wav",
+      "source_sha256": "ba09627ece2b996adafd767d40c34366e887b1d113730ac4d3d6b01ce3adf777",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "complex/snr05/warning03.wav",
+      "size": 179500,
+      "output_sha256": "ccea59de2a6a022c5801bfbf29d70ee527c80484c0e2cb2d1546d5a2f3f70a5b",
+      "output_peak": 0.2391880812598401,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/warning03.wav",
+      "source_sha256": "6a85a747b151c7b8dc77855a8eb3fa4a94c31174672c630aeef4a2b3918d98dd",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "complex/snr10/warning03.wav",
+      "size": 179500,
+      "output_sha256": "bd80ce3b288de3e61394edcd482697b85397651ca20c48f2e99e2c4911657903",
+      "output_peak": 0.24559409687268172,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/warning03.wav",
+      "source_sha256": "7ce62034a4ca7ae8b319b0aa6cec7eded5e2071feef0e59dd2f6969bc8c121c8",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "complex/snr20/warning03.wav",
+      "size": 179500,
+      "output_sha256": "77a4d93ae78f7e5d245d9e3cfcf3376e5c227f27852773308e6711f993699c99",
+      "output_peak": 0.2610528629099398,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/warning03.wav",
+      "source_sha256": "74d8b53b75ce6a1e193b84ae7fda2a54361947fa0480fa6a3c51d38fed5d937b",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "changing/snr00/warning03.wav",
+      "size": 179500,
+      "output_sha256": "c2216cd5a87c5ae8e4ab879bb27e13bb574bc4e5c3e2baedd7567b655bbf919d",
+      "output_peak": 0.31386230702862966,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/warning03.wav",
+      "source_sha256": "65e39a6e58ebd23db772cb1f6f2c0d217696a4b08111645e4637783dc5a3b2f7",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "changing/snr05/warning03.wav",
+      "size": 179500,
+      "output_sha256": "cf5b83b69fe8c699205c5d31ed9c61d4985fe4f797c7f8b0a46ce66bd9696414",
+      "output_peak": 0.27231814008328403,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/warning03.wav",
+      "source_sha256": "47a83f00f2b285c52a55bf64b74262b950d9b48fa2c52e26a16d38eea86817db",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "changing/snr10/warning03.wav",
+      "size": 179500,
+      "output_sha256": "f233beec6e159c964d16fd34e9b03eb0f2b2d8f865c314e385bca9cac6d28ed4",
+      "output_peak": 0.26368926956259175,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "warning03",
+      "speaker": "유채원",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/warning03.wav",
+      "source_sha256": "ed96fb0919e956fb6d1304bcfbb0a9cd569b815c5ddd9c8f13e83b3d943ec710",
+      "input_sample_count": 89749,
+      "sample_count": 89728,
+      "unprocessed_tail_samples": 21,
+      "output": "changing/snr20/warning03.wav",
+      "size": 179500,
+      "output_sha256": "7d9ecd51ed6b1b1f71a029d6c1ddfc7b14a93ccaf93d82009d3eb0a054cd4026",
+      "output_peak": 0.2646589307511353,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/warning04.wav",
+      "source_sha256": "eaf8003310d279cc473fd2d6b57b6b100d8e108a7d607f0ac82b526d7a185bbf",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "single/snr00/warning04.wav",
+      "size": 171308,
+      "output_sha256": "11cddfcd5c7434b9989edf95a2663d42bab5326162f8f52873eb694d9ad02af1",
+      "output_peak": 0.5414166034033145,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/warning04.wav",
+      "source_sha256": "d67bb8e78b7335a88790d12071f816011c37a204bcdf09b1cf4509dfd06d7fcf",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "single/snr05/warning04.wav",
+      "size": 171308,
+      "output_sha256": "6b2298465f05a7472dc7ec6e048384e609dfd2067c4b62a49897a86b140bef0b",
+      "output_peak": 0.6259593121822103,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/warning04.wav",
+      "source_sha256": "944bcbda1346f8cb25670df190a819cfa5eb455113d77a5e6ccb06d11a35a5af",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "single/snr10/warning04.wav",
+      "size": 171308,
+      "output_sha256": "cf619dcb8a9de0f0baacb09b53cfc8d7127664b250798fb306405f348f9cadd0",
+      "output_peak": 0.6581825985891429,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/warning04.wav",
+      "source_sha256": "a30a2a27f3414d783fa11b711a515ea6eacdc8bb74bb34c7852ac3823e89d458",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "single/snr20/warning04.wav",
+      "size": 171308,
+      "output_sha256": "7025245b3acde39d49011c025889527acd114fe0993ba6a1a6debe0855f8400f",
+      "output_peak": 0.6876533063460057,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/warning04.wav",
+      "source_sha256": "58c53826ea4343d7e8389a45b006e5f81f3ec8069c05a4c70ea150d3e9643751",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "complex/snr00/warning04.wav",
+      "size": 171308,
+      "output_sha256": "458c30620134912955a276b662de11724797e92cca76b5c9b8b44c0dc1bec544",
+      "output_peak": 0.5035490243513236,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/warning04.wav",
+      "source_sha256": "de54fa3c243ef49af3f58e99668f6169dc2285c3ec8ae2e2b3c7d5f357120b0c",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "complex/snr05/warning04.wav",
+      "size": 171308,
+      "output_sha256": "c6249ab8719499dc63c4dc239e90e3cc60d7ed8db324585694945a600b0a4242",
+      "output_peak": 0.6024504847861136,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/warning04.wav",
+      "source_sha256": "511bca068a428a82dfc12cc7bbf8d62db963af5961157f2950ff9b21cb5f865d",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "complex/snr10/warning04.wav",
+      "size": 171308,
+      "output_sha256": "6bd9425cf17d7cd4432c0843143536de06b4f317cd6532415d653b28fdf13e39",
+      "output_peak": 0.648430445620124,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/warning04.wav",
+      "source_sha256": "4b0b4c460778d6cdc88037512af18a1851feeef9fe5b0d13630788260b5ef9cd",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "complex/snr20/warning04.wav",
+      "size": 171308,
+      "output_sha256": "9ec370a19bb74b521469e01ce9cca285b0fb43bd736ca12724e942643aa4fd56",
+      "output_peak": 0.6846520120755158,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/warning04.wav",
+      "source_sha256": "45817182a623a7a03d01bd7208b6e034e7017f3f0664aa7ac6acde5621758b94",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "changing/snr00/warning04.wav",
+      "size": 171308,
+      "output_sha256": "ce6206c8d0ece8f8a1394f391b860e99f89d3148d54051f4f2ea76d5e88fc375",
+      "output_peak": 0.6099632419609952,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/warning04.wav",
+      "source_sha256": "50993d84b7dc35bfec687592234e6fb9f7d4e05476fda96ef7381b1d9ce77d02",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "changing/snr05/warning04.wav",
+      "size": 171308,
+      "output_sha256": "ac191f6d906c84e8c940c5cc08d3233ec9c9af6d87c33aed71525e5f39c57f73",
+      "output_peak": 0.6415646044562128,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/warning04.wav",
+      "source_sha256": "fab5316bf51158ef159d6462a6342177905e90608e7df4c97ad126e71c703a80",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "changing/snr10/warning04.wav",
+      "size": 171308,
+      "output_sha256": "f4d137f3fe2fd3e9b566d875218270b6ee884c334fc98fca871e74fce2d07c04",
+      "output_peak": 0.6679043541827788,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "warning04",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/warning04.wav",
+      "source_sha256": "233e9961d973c101e47fa2539473fffc6f7a0a0a10059076880e359ebb2fec7b",
+      "input_sample_count": 85675,
+      "sample_count": 85632,
+      "unprocessed_tail_samples": 43,
+      "output": "changing/snr20/warning04.wav",
+      "size": 171308,
+      "output_sha256": "d7585530269253f540d99f382635552476d1b521fa2fa7513b200537193a2410",
+      "output_peak": 0.6881944778832946,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/warning05.wav",
+      "source_sha256": "7de918953721e48d381bb954f7ebbc08e639e5303e95f0a6178ce6cb68b23915",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "single/snr00/warning05.wav",
+      "size": 166444,
+      "output_sha256": "0253573639ece221aec07452a2c8f88c879ca15abac7c3666e901f0d8c664e5a",
+      "output_peak": 0.6465286889749964,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/warning05.wav",
+      "source_sha256": "5526a34c4fe15da286f4711bfe0b5a685411b247610035e477a6a7dd57c3fb76",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "single/snr05/warning05.wav",
+      "size": 166444,
+      "output_sha256": "20986f8615133a15e70fdaa6b45fbe951eb029050b42a2a61602c72b52f01694",
+      "output_peak": 0.6798514116857957,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/warning05.wav",
+      "source_sha256": "b158ef30cf7bee041fdf1bd285ea56dbd4fe53b8be83dd22c99c3b3967b74254",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "single/snr10/warning05.wav",
+      "size": 166444,
+      "output_sha256": "457e41b573f8b914c80ef8c6907537c37814df8d5464bc9585be85db89d828b3",
+      "output_peak": 0.6964952010097918,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/warning05.wav",
+      "source_sha256": "1dce943fee3c3ded3ab1ebbd3dac38c2af35456e36358c83eaf798529d332c08",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "single/snr20/warning05.wav",
+      "size": 166444,
+      "output_sha256": "306c390c05d50e6e45cd7dab4bcaa4562df0f9b5d4b334e7575cd5f113cc9c60",
+      "output_peak": 0.733897803676835,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/warning05.wav",
+      "source_sha256": "f87560a77328f0518fbbdf4e3469139ccd53f112f646d0da9cdf81e6486a3b22",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "complex/snr00/warning05.wav",
+      "size": 166444,
+      "output_sha256": "1fe9d9e607c5c6be1dbb93e27414e148c031b3cbd7b78f742ed4bd19b54713d3",
+      "output_peak": 0.6579224350989348,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/warning05.wav",
+      "source_sha256": "fd468b0d9b890e4fb300a4ee38a2e073942392cea00dadccf5d8b5cd9381cf2d",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "complex/snr05/warning05.wav",
+      "size": 166444,
+      "output_sha256": "fd1603f40d1c7ebb94a71b728f9f62a8c28c4c5dde548437d4244e0144862f36",
+      "output_peak": 0.6441340285999161,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/warning05.wav",
+      "source_sha256": "dc7d6895d873518b8be8213ce18761201543851dedb88fca8d141aa0c28f0726",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "complex/snr10/warning05.wav",
+      "size": 166444,
+      "output_sha256": "37be18f3786198e6fcd42fc7381c9587ac93de13f122cf03ba7e41c51de93dd7",
+      "output_peak": 0.6743087910200767,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/warning05.wav",
+      "source_sha256": "08efd0c2998ed7108d0044985ced796662326ca7cac3363bdc0ae05e9e75f463",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "complex/snr20/warning05.wav",
+      "size": 166444,
+      "output_sha256": "e6a6df7b63bc6cdb4e32c1d4648a175799a714d38222a5b5604284e4e0cc9794",
+      "output_peak": 0.7294590536195982,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/warning05.wav",
+      "source_sha256": "0919d95334caddf9a1f90b7e4b4483a2e0324f0d74f7be95995673f698de16e2",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "changing/snr00/warning05.wav",
+      "size": 166444,
+      "output_sha256": "44ad11beb643ff41a52ef171f1a16706ba7c3d4189d57641bbabdcf54a2abdc8",
+      "output_peak": 0.6760053223880278,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/warning05.wav",
+      "source_sha256": "02d2e1f90fd1720a7c96a2f8efdc7abd0a9cfd3f1c8692a88413e1bdf0947ba3",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "changing/snr05/warning05.wav",
+      "size": 166444,
+      "output_sha256": "c67496af216411a1290a2f3bfb3820be0d23adc432c4aefea9f62c5e279be1bd",
+      "output_peak": 0.6839626497684397,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/warning05.wav",
+      "source_sha256": "5b238698b40010aef0077607cce52bcfa24d0c3635105a9477516b8b1b6ab927",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "changing/snr10/warning05.wav",
+      "size": 166444,
+      "output_sha256": "5e9e50bcad0609905b0b1a170431b75cdd909b731254ba0e2115405115b8dd50",
+      "output_peak": 0.7080128728887444,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "warning05",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/warning05.wav",
+      "source_sha256": "8afa14a136ff3e662161dd0500791306b5fe781a44dc55f4123c887b795c0895",
+      "input_sample_count": 83286,
+      "sample_count": 83200,
+      "unprocessed_tail_samples": 86,
+      "output": "changing/snr20/warning05.wav",
+      "size": 166444,
+      "output_sha256": "a9204a497a17c28b14722ac99c0c02eb2add0514441f70eb463a8160b14ae60d",
+      "output_peak": 0.7358196187573185,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 0,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr00/warning06.wav",
+      "source_sha256": "30704cf96c55806ff2e4159c5d1876363abf2a1139fd4a0e9640a5954d0f82bb",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "single/snr00/warning06.wav",
+      "size": 145964,
+      "output_sha256": "0354288fe2f44b5f0e918e6638322733bda0c273ef353f343ab435ffa28e07ff",
+      "output_peak": 0.499154411267635,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 5,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr05/warning06.wav",
+      "source_sha256": "5a289d74f825c417428d65754ec226b2e9d0da4b8dd01b9f4555e6dd52328771",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "single/snr05/warning06.wav",
+      "size": 145964,
+      "output_sha256": "6cf851088a62a6578dbf9eae3b2d8bf99fd0fec533d63401c74b56c7a33eb683",
+      "output_peak": 0.5440919224435518,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 10,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr10/warning06.wav",
+      "source_sha256": "0db48b7dc2e8c098f4eaab253e997bbac0cce50863c549c3e221eacf366f0901",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "single/snr10/warning06.wav",
+      "size": 145964,
+      "output_sha256": "b12f4d8f1c46eb0add906bc3d4bbbb96066d6ae00f84fb6cad1663be37c4f884",
+      "output_peak": 0.5790798637300117,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "single",
+      "snr_db": 20,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/single/snr20/warning06.wav",
+      "source_sha256": "2ba93fab08babae4b9729978d945faa55dd816d4b18be628e98abfac897868f4",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "single/snr20/warning06.wav",
+      "size": 145964,
+      "output_sha256": "a164c27aca7efe212c5d87991257092f94935c5fae3e4ef4b8a6f94c8e374f2e",
+      "output_peak": 0.6119222370131824,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 0,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr00/warning06.wav",
+      "source_sha256": "b653b27755ff14a47aeef6ff388c520393dc63c20cee827019afd561a3e79568",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "complex/snr00/warning06.wav",
+      "size": 145964,
+      "output_sha256": "7e19e2af066e3792f80f0470b90778ef126387634fb46cb423395f657b400361",
+      "output_peak": 0.5078549694851813,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 5,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr05/warning06.wav",
+      "source_sha256": "82870740e9982ab9495e7b069515ac75da18bc1e552e1c9ed074471a3253143a",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "complex/snr05/warning06.wav",
+      "size": 145964,
+      "output_sha256": "a9c26f634b56c77cbaa005794cc5af5a9690c7fc1bfec03b98665e1035d6bd09",
+      "output_peak": 0.5596216870317539,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 10,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr10/warning06.wav",
+      "source_sha256": "c60e9be8f34c6ab2a68255d74a34aa29340ace5f9dd7e330447952fd634fe10e",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "complex/snr10/warning06.wav",
+      "size": 145964,
+      "output_sha256": "5734b6cad7976a7978cfb869a88be5f3449a56f4cef107751251eec943633c61",
+      "output_peak": 0.5841325207301975,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "complex",
+      "snr_db": 20,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/complex/snr20/warning06.wav",
+      "source_sha256": "14e2b10aeeea3c737e87908c21c0c503fe4724f8eff1b2e497a2e3ff7d62eddc",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "complex/snr20/warning06.wav",
+      "size": 145964,
+      "output_sha256": "f89e20cb1fbff9c88dca12a10dbc8ecb6dfa96b6e57d46682c1533d911b8969e",
+      "output_peak": 0.6260492035060322,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 0,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr00/warning06.wav",
+      "source_sha256": "4101edf3aebd388a07ab514beda72501b1b3fb679a4a6900f91ecc60db80e500",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "changing/snr00/warning06.wav",
+      "size": 145964,
+      "output_sha256": "a50ddba154548f47db0e0054107adf0620bea16c5ac53ab944f5b7791114c499",
+      "output_peak": 0.5593353988091733,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 5,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr05/warning06.wav",
+      "source_sha256": "81c452f8c5e8bcefb2475ffc9398550019c6f17e1a750764800ca769f22f52e0",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "changing/snr05/warning06.wav",
+      "size": 145964,
+      "output_sha256": "1f0f47b4df010cc3edf817144f8256b7cb70566ddc29da21f22e553fa9d3693f",
+      "output_peak": 0.5933486706784193,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 10,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr10/warning06.wav",
+      "source_sha256": "8f5d46f90b45bc007daf0a3e839720ee3835a85753c810da2c3b8611d658cd92",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "changing/snr10/warning06.wav",
+      "size": 145964,
+      "output_sha256": "2cfd6aa5a08cb558dcabaf25da35c8bd26e28e1f7b1ee1c0b1b9211bb23eb1ca",
+      "output_peak": 0.6127470677196265,
+      "overflow_samples": 0
+    },
+    {
+      "noise": "changing",
+      "snr_db": 20,
+      "statement": "warning06",
+      "speaker": "김도연",
+      "source": "experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9/changing/snr20/warning06.wav",
+      "source_sha256": "58ce3cfb4a3e60a296167981f4cc814800f61093f6756123c27eb83cb8e03c40",
+      "input_sample_count": 73046,
+      "sample_count": 72960,
+      "unprocessed_tail_samples": 86,
+      "output": "changing/snr20/warning06.wav",
+      "size": 145964,
+      "output_sha256": "20992e0a6c7fe38f200c944d8c3bab80658b1dd339018d1f2ba0af78f40bc03b",
+      "output_peak": 0.6301829804953639,
+      "overflow_samples": 0
+    }
+  ],
+  "artifacts": {
+    "changing/snr00/instruction01.wav": {
+      "size": 159532,
+      "sha256": "51e2d15855748a6233e072e0f44b84b11772d9d936cba424825ba7ff3cba7ab3"
+    },
+    "changing/snr00/instruction02.wav": {
+      "size": 154156,
+      "sha256": "29762ba2a74f0683cbcd8ead740335683d2ca11c5688f1af20851978a3e9acbc"
+    },
+    "changing/snr00/instruction03.wav": {
+      "size": 152876,
+      "sha256": "6376c0cbf6e76f945c1e26db208ec755c0acfcdda5631d2e0bdf519ec37be833"
+    },
+    "changing/snr00/instruction04.wav": {
+      "size": 183596,
+      "sha256": "60954fe0b732356ddfe1480d3ece914027a3a1c465795a972e868a84fa6d16e9"
+    },
+    "changing/snr00/instruction05.wav": {
+      "size": 174124,
+      "sha256": "7936cfc37976dd88639c86bc22087383ad4222ae85052301981eb67c90a16d70"
+    },
+    "changing/snr00/instruction06.wav": {
+      "size": 176172,
+      "sha256": "9a03437500f3e6cd9cdc3ffde85bc35e61b53cee64a75ae034e7cddba397fa76"
+    },
+    "changing/snr00/warning01.wav": {
+      "size": 143148,
+      "sha256": "4dde9d16069b8630a18a231c38e7b8e4977d687d729767ec9798c3cc0b683d3e"
+    },
+    "changing/snr00/warning02.wav": {
+      "size": 145196,
+      "sha256": "11a6512566f78788bf26f428f37180ee5d58d67c244e51c732c97dff71a04364"
+    },
+    "changing/snr00/warning03.wav": {
+      "size": 179500,
+      "sha256": "c2216cd5a87c5ae8e4ab879bb27e13bb574bc4e5c3e2baedd7567b655bbf919d"
+    },
+    "changing/snr00/warning04.wav": {
+      "size": 171308,
+      "sha256": "ce6206c8d0ece8f8a1394f391b860e99f89d3148d54051f4f2ea76d5e88fc375"
+    },
+    "changing/snr00/warning05.wav": {
+      "size": 166444,
+      "sha256": "44ad11beb643ff41a52ef171f1a16706ba7c3d4189d57641bbabdcf54a2abdc8"
+    },
+    "changing/snr00/warning06.wav": {
+      "size": 145964,
+      "sha256": "a50ddba154548f47db0e0054107adf0620bea16c5ac53ab944f5b7791114c499"
+    },
+    "changing/snr05/instruction01.wav": {
+      "size": 159532,
+      "sha256": "da4d95ddb57732e96de5dbde604884349f2f6fb22d5d7fbb75568282882d5561"
+    },
+    "changing/snr05/instruction02.wav": {
+      "size": 154156,
+      "sha256": "0ae06865926c6eec32e8d1e17b468552c405590ce7c3eda997a601cb5e916288"
+    },
+    "changing/snr05/instruction03.wav": {
+      "size": 152876,
+      "sha256": "9aabafe56a4bc773ad7f335373d946bfc95a7465cf4a8ae74a121bb344e367dc"
+    },
+    "changing/snr05/instruction04.wav": {
+      "size": 183596,
+      "sha256": "f6071bb52ee7e27b529345f83e2a773349eb7ac59c1680d2fe7a61a8addcf63c"
+    },
+    "changing/snr05/instruction05.wav": {
+      "size": 174124,
+      "sha256": "b544b469cdf0207ab6a4e284ac47af8bdb3b569e993f30dce002fc50608f982b"
+    },
+    "changing/snr05/instruction06.wav": {
+      "size": 176172,
+      "sha256": "04741314eef0a15977569940b712a128aebac2d8b2ee355150ceb1f86a06fea3"
+    },
+    "changing/snr05/warning01.wav": {
+      "size": 143148,
+      "sha256": "750da04624c9cc32f7e7da8e7a874c3f90690d24f02e7e6bdb6265330881c1cb"
+    },
+    "changing/snr05/warning02.wav": {
+      "size": 145196,
+      "sha256": "189e675910b0105a09d2309d48b5ebd2eff825c783c15875de7ed0e73110fb1c"
+    },
+    "changing/snr05/warning03.wav": {
+      "size": 179500,
+      "sha256": "cf5b83b69fe8c699205c5d31ed9c61d4985fe4f797c7f8b0a46ce66bd9696414"
+    },
+    "changing/snr05/warning04.wav": {
+      "size": 171308,
+      "sha256": "ac191f6d906c84e8c940c5cc08d3233ec9c9af6d87c33aed71525e5f39c57f73"
+    },
+    "changing/snr05/warning05.wav": {
+      "size": 166444,
+      "sha256": "c67496af216411a1290a2f3bfb3820be0d23adc432c4aefea9f62c5e279be1bd"
+    },
+    "changing/snr05/warning06.wav": {
+      "size": 145964,
+      "sha256": "1f0f47b4df010cc3edf817144f8256b7cb70566ddc29da21f22e553fa9d3693f"
+    },
+    "changing/snr10/instruction01.wav": {
+      "size": 159532,
+      "sha256": "eaf34091f54aa8cf0feaf75bcbd668fd114c5d4843391a70dd375129363b8e79"
+    },
+    "changing/snr10/instruction02.wav": {
+      "size": 154156,
+      "sha256": "b2a15c303e45cf4a8d781be4654ebf2bf618cceef44aac0812c875d74c106efc"
+    },
+    "changing/snr10/instruction03.wav": {
+      "size": 152876,
+      "sha256": "51c938f20dd7ed7c01d0b49d1b6df47949ae519a010be2b022a1e71468ce3bc4"
+    },
+    "changing/snr10/instruction04.wav": {
+      "size": 183596,
+      "sha256": "4e77a9fcc46fbab92a9b0ac57e5c5eeddb7686c9be7131e307d26d3e488a9cf6"
+    },
+    "changing/snr10/instruction05.wav": {
+      "size": 174124,
+      "sha256": "688336c10e986bd8fc571c2acb26ad8d2b7880b6dd5630709cb642a671adc2ad"
+    },
+    "changing/snr10/instruction06.wav": {
+      "size": 176172,
+      "sha256": "16e7aef289d078eda7647449c51647ee0d5c1b04da102822e12bc0bd8ef9fb75"
+    },
+    "changing/snr10/warning01.wav": {
+      "size": 143148,
+      "sha256": "f0624e8a9fb1c267c411d83d6d862aec1b2aadade741724f3182e6a860823f51"
+    },
+    "changing/snr10/warning02.wav": {
+      "size": 145196,
+      "sha256": "ec3a168fc160609133d31d29ee6897008fd2fb0d367079a3722643f63d0ca7e5"
+    },
+    "changing/snr10/warning03.wav": {
+      "size": 179500,
+      "sha256": "f233beec6e159c964d16fd34e9b03eb0f2b2d8f865c314e385bca9cac6d28ed4"
+    },
+    "changing/snr10/warning04.wav": {
+      "size": 171308,
+      "sha256": "f4d137f3fe2fd3e9b566d875218270b6ee884c334fc98fca871e74fce2d07c04"
+    },
+    "changing/snr10/warning05.wav": {
+      "size": 166444,
+      "sha256": "5e9e50bcad0609905b0b1a170431b75cdd909b731254ba0e2115405115b8dd50"
+    },
+    "changing/snr10/warning06.wav": {
+      "size": 145964,
+      "sha256": "2cfd6aa5a08cb558dcabaf25da35c8bd26e28e1f7b1ee1c0b1b9211bb23eb1ca"
+    },
+    "changing/snr20/instruction01.wav": {
+      "size": 159532,
+      "sha256": "0a93d2b4c25d107d296b33704ad6cb0a3f70a7004f3e244b75062b2ecc08caf1"
+    },
+    "changing/snr20/instruction02.wav": {
+      "size": 154156,
+      "sha256": "9dbf7518ec930f7de0ba98c67b1b455bcefeb48b4dc9ad2a5aa5992c6fd919b5"
+    },
+    "changing/snr20/instruction03.wav": {
+      "size": 152876,
+      "sha256": "773cef26c4bc7490c2da4de01aaebccc655eec9568be6c3b7de1792d75c9d42b"
+    },
+    "changing/snr20/instruction04.wav": {
+      "size": 183596,
+      "sha256": "b2b6947e895546e6bdc10853d32bdc39ff585cfde33784c0f5b93fa083cdb806"
+    },
+    "changing/snr20/instruction05.wav": {
+      "size": 174124,
+      "sha256": "5ff0b6913435971466145e4cf0e1967f48b4b22c4a3db9e8c8b1b89df18ace7f"
+    },
+    "changing/snr20/instruction06.wav": {
+      "size": 176172,
+      "sha256": "24e4293693031fb54b867f5f8eaff9a081773959ed905c8710c5db1d47475e47"
+    },
+    "changing/snr20/warning01.wav": {
+      "size": 143148,
+      "sha256": "578711769db34801cca3083bdf84ebaa5af8d7c840e3138b446fb09d60efec36"
+    },
+    "changing/snr20/warning02.wav": {
+      "size": 145196,
+      "sha256": "6feb701f45a85d54453610ea2dcce5f577f690fc19b088a02f59ede8e3b4527c"
+    },
+    "changing/snr20/warning03.wav": {
+      "size": 179500,
+      "sha256": "7d9ecd51ed6b1b1f71a029d6c1ddfc7b14a93ccaf93d82009d3eb0a054cd4026"
+    },
+    "changing/snr20/warning04.wav": {
+      "size": 171308,
+      "sha256": "d7585530269253f540d99f382635552476d1b521fa2fa7513b200537193a2410"
+    },
+    "changing/snr20/warning05.wav": {
+      "size": 166444,
+      "sha256": "a9204a497a17c28b14722ac99c0c02eb2add0514441f70eb463a8160b14ae60d"
+    },
+    "changing/snr20/warning06.wav": {
+      "size": 145964,
+      "sha256": "20992e0a6c7fe38f200c944d8c3bab80658b1dd339018d1f2ba0af78f40bc03b"
+    },
+    "code/post/run_research_omlsa.py": {
+      "size": 12605,
+      "sha256": "f91cad72d2509ff599fb57ef6bab0fc09140ddf307e2cd0a2e19e1ec92058f47"
+    },
+    "code/post/common/inputs.py": {
+      "size": 5250,
+      "sha256": "4af552d85c7064cd6e7864529205cd97b3ed6c381d2b32dfa92121596d84344e"
+    },
+    "code/post/omlsa_imcra/provenance.json": {
+      "size": 1701,
+      "sha256": "71a18c4df3eb28d23f0ab1cb54d8d3c990b3a001c0bc89afaa7c0d8ade6d3ee2"
+    },
+    "code/post/omlsa_imcra/compatible/omlsa.m": {
+      "size": 17272,
+      "sha256": "5de815cc2b9cb27e924231f33e90cac59e1cb43676f767c8b3622ac65bca4807"
+    },
+    "code/post/omlsa_imcra/matlab/legacy_io.m.txt": {
+      "size": 2096,
+      "sha256": "9c94288e52b29be5be0dc7e7f0a5e0918f004d8c23841f6346cc193e20dcee2b"
+    },
+    "code/post/omlsa_imcra/matlab/run_omlsa_batch.m": {
+      "size": 887,
+      "sha256": "f21f2bb5531ee4ddddecdad0762ee245ab393a7799023561676bc5b4ffc0743c"
+    },
+    "code/post/omlsa_imcra/reference/omlsa.m": {
+      "size": 15176,
+      "sha256": "947b8a662fc303c6935cc64a42d96f70d43f0f77ae517378562109e58757495c"
+    },
+    "complex/snr00/instruction01.wav": {
+      "size": 159532,
+      "sha256": "85b317bac1e5ebb9fc412f41596e08af6dd9a15e39e47b214a191cde14ef90ab"
+    },
+    "complex/snr00/instruction02.wav": {
+      "size": 154156,
+      "sha256": "9cd9ad375931c67537daa8b2f9e2a5e0eecc1364c574768396c26a52aab23ed5"
+    },
+    "complex/snr00/instruction03.wav": {
+      "size": 152876,
+      "sha256": "a0df2b01d7044fbe4a401855221eb48a9f3a0d89d4220117783284d3f4484368"
+    },
+    "complex/snr00/instruction04.wav": {
+      "size": 183596,
+      "sha256": "762f7d6da04b95f167ab0a1bee22e4ff2de7080ae31b891f0785929f0d57ca25"
+    },
+    "complex/snr00/instruction05.wav": {
+      "size": 174124,
+      "sha256": "a310fa6fa0c1369e117eab36c67ebca9de234924e51e9ee66f4de43072bd88bf"
+    },
+    "complex/snr00/instruction06.wav": {
+      "size": 176172,
+      "sha256": "b2a927c0b3f0a4883de6022ca0ac180c58a36e17a594a49db812ea0746fecd64"
+    },
+    "complex/snr00/warning01.wav": {
+      "size": 143148,
+      "sha256": "f04f60f0951625cb3af92741b8bf866e8242288093d6e2b71842b782df80ce74"
+    },
+    "complex/snr00/warning02.wav": {
+      "size": 145196,
+      "sha256": "9b2b8b8104484144bfc72ea30437a8a35835d0a71e2a63334e7cf9a21f986416"
+    },
+    "complex/snr00/warning03.wav": {
+      "size": 179500,
+      "sha256": "7abd03ff6a3cc16ec7ef06a68fbf04866808afd8c017988039b56d6a6c1b67c0"
+    },
+    "complex/snr00/warning04.wav": {
+      "size": 171308,
+      "sha256": "458c30620134912955a276b662de11724797e92cca76b5c9b8b44c0dc1bec544"
+    },
+    "complex/snr00/warning05.wav": {
+      "size": 166444,
+      "sha256": "1fe9d9e607c5c6be1dbb93e27414e148c031b3cbd7b78f742ed4bd19b54713d3"
+    },
+    "complex/snr00/warning06.wav": {
+      "size": 145964,
+      "sha256": "7e19e2af066e3792f80f0470b90778ef126387634fb46cb423395f657b400361"
+    },
+    "complex/snr05/instruction01.wav": {
+      "size": 159532,
+      "sha256": "8b399b7db305ffc978af3de63756863b2868e4eaca29eacde5466898be8b7b7c"
+    },
+    "complex/snr05/instruction02.wav": {
+      "size": 154156,
+      "sha256": "c44c0c75b7afa723370116a159d99477fe650b5178e71873d3fcd97c77cd3a1a"
+    },
+    "complex/snr05/instruction03.wav": {
+      "size": 152876,
+      "sha256": "d99468d54ae076ce1914bb5d980c8120460b27ff02aeb658ad345f02f38378be"
+    },
+    "complex/snr05/instruction04.wav": {
+      "size": 183596,
+      "sha256": "1d007e909908abdb70135935fdcb03cf581b5ac4aeb30406ae474c3965cca0da"
+    },
+    "complex/snr05/instruction05.wav": {
+      "size": 174124,
+      "sha256": "ae540da4219b3d53818bf77e1fb94f5513459caac43c7d39d918dd53d9992bce"
+    },
+    "complex/snr05/instruction06.wav": {
+      "size": 176172,
+      "sha256": "e212d9dabe32a836d03dc81103824619486f76a8be795cc4f01de40e4f279b1f"
+    },
+    "complex/snr05/warning01.wav": {
+      "size": 143148,
+      "sha256": "eed767c86c1d752a3c08e7883789f4d1ae23dfc4f75f6c773768a3646c52bd6d"
+    },
+    "complex/snr05/warning02.wav": {
+      "size": 145196,
+      "sha256": "440f383381ff6903fdf099c5ee5641bebfff5e6eb87fb151b88eedd3673c39c7"
+    },
+    "complex/snr05/warning03.wav": {
+      "size": 179500,
+      "sha256": "ccea59de2a6a022c5801bfbf29d70ee527c80484c0e2cb2d1546d5a2f3f70a5b"
+    },
+    "complex/snr05/warning04.wav": {
+      "size": 171308,
+      "sha256": "c6249ab8719499dc63c4dc239e90e3cc60d7ed8db324585694945a600b0a4242"
+    },
+    "complex/snr05/warning05.wav": {
+      "size": 166444,
+      "sha256": "fd1603f40d1c7ebb94a71b728f9f62a8c28c4c5dde548437d4244e0144862f36"
+    },
+    "complex/snr05/warning06.wav": {
+      "size": 145964,
+      "sha256": "a9c26f634b56c77cbaa005794cc5af5a9690c7fc1bfec03b98665e1035d6bd09"
+    },
+    "complex/snr10/instruction01.wav": {
+      "size": 159532,
+      "sha256": "fff658c0224366f0ac429ff20b6c11881e96a53211e4d512f2162a4f781f445a"
+    },
+    "complex/snr10/instruction02.wav": {
+      "size": 154156,
+      "sha256": "f51635e189e8bd1070cccf98f719a532478aa85db237bea7b7a8cc318c7e6245"
+    },
+    "complex/snr10/instruction03.wav": {
+      "size": 152876,
+      "sha256": "9cfabba172d7e5a88fd4e1cf03fe157e6ccd901912e6c9dc8dc18a549236d8a8"
+    },
+    "complex/snr10/instruction04.wav": {
+      "size": 183596,
+      "sha256": "ec54bfdf2880f5bd6e0ed903cec761e80dbca58f9532f460164e2a6a71e2a230"
+    },
+    "complex/snr10/instruction05.wav": {
+      "size": 174124,
+      "sha256": "8f153d857223d642cbdc1551c2c757d959c0f63ed187d8276c45bb9b227640c1"
+    },
+    "complex/snr10/instruction06.wav": {
+      "size": 176172,
+      "sha256": "eb9a029397f20f00d56046b132dd3e97d7715f57b05bd588d1d5ca1844241366"
+    },
+    "complex/snr10/warning01.wav": {
+      "size": 143148,
+      "sha256": "499e69bd365e2887e1fc536bde33b9067dc509ac957ece7aecd1fd87f490d7eb"
+    },
+    "complex/snr10/warning02.wav": {
+      "size": 145196,
+      "sha256": "327c6f1265bd7f6a200182a3df104ed04cecb95489c7b0de0543d2da04fc28f9"
+    },
+    "complex/snr10/warning03.wav": {
+      "size": 179500,
+      "sha256": "bd80ce3b288de3e61394edcd482697b85397651ca20c48f2e99e2c4911657903"
+    },
+    "complex/snr10/warning04.wav": {
+      "size": 171308,
+      "sha256": "6bd9425cf17d7cd4432c0843143536de06b4f317cd6532415d653b28fdf13e39"
+    },
+    "complex/snr10/warning05.wav": {
+      "size": 166444,
+      "sha256": "37be18f3786198e6fcd42fc7381c9587ac93de13f122cf03ba7e41c51de93dd7"
+    },
+    "complex/snr10/warning06.wav": {
+      "size": 145964,
+      "sha256": "5734b6cad7976a7978cfb869a88be5f3449a56f4cef107751251eec943633c61"
+    },
+    "complex/snr20/instruction01.wav": {
+      "size": 159532,
+      "sha256": "d0c767b5fb0c35cc2e8552470c4af4ed8228af6cd673dc9e6359607d54ae3bf5"
+    },
+    "complex/snr20/instruction02.wav": {
+      "size": 154156,
+      "sha256": "8cbcdb7f8f5ad317227a86a81b72a1e92b56fae7f4844086b3f1771d1c6eebce"
+    },
+    "complex/snr20/instruction03.wav": {
+      "size": 152876,
+      "sha256": "06d99181b602ddfe6a8ac9a6e7014695a22b9bca9593f8ef6762d6464a310f56"
+    },
+    "complex/snr20/instruction04.wav": {
+      "size": 183596,
+      "sha256": "8beeedd1d7d2b49e7e668f801096041db3cb01043bbdf8924e61325d21d5bb9d"
+    },
+    "complex/snr20/instruction05.wav": {
+      "size": 174124,
+      "sha256": "b70f64048efb507439a8a4ae3eb96a448e38accff0df00669b2d14793f8c9f36"
+    },
+    "complex/snr20/instruction06.wav": {
+      "size": 176172,
+      "sha256": "1f456281ec7f4d045eaaebfd2ee47cefb38761da74deded329224cfb0cf4ceb6"
+    },
+    "complex/snr20/warning01.wav": {
+      "size": 143148,
+      "sha256": "16406eaa29856f984ee94204d2adf2ab89ba550fa525721a52aacdf20f6dc59c"
+    },
+    "complex/snr20/warning02.wav": {
+      "size": 145196,
+      "sha256": "68c816de1050db17c1c701e9fec3e7a2d0fad4ba705cf267636fe79af7c5a0b8"
+    },
+    "complex/snr20/warning03.wav": {
+      "size": 179500,
+      "sha256": "77a4d93ae78f7e5d245d9e3cfcf3376e5c227f27852773308e6711f993699c99"
+    },
+    "complex/snr20/warning04.wav": {
+      "size": 171308,
+      "sha256": "9ec370a19bb74b521469e01ce9cca285b0fb43bd736ca12724e942643aa4fd56"
+    },
+    "complex/snr20/warning05.wav": {
+      "size": 166444,
+      "sha256": "e6a6df7b63bc6cdb4e32c1d4648a175799a714d38222a5b5604284e4e0cc9794"
+    },
+    "complex/snr20/warning06.wav": {
+      "size": 145964,
+      "sha256": "f89e20cb1fbff9c88dca12a10dbc8ecb6dfa96b6e57d46682c1533d911b8969e"
+    },
+    "single/snr00/instruction01.wav": {
+      "size": 159532,
+      "sha256": "2b179ed9b04e819ab56d0ce899bafb18abe7ef9cf04c0ae401c1eda8931cff94"
+    },
+    "single/snr00/instruction02.wav": {
+      "size": 154156,
+      "sha256": "35f16fce2dbdaf3b0bdc8c8b69f74501e9a6c13c805c4ddae8047f9111396969"
+    },
+    "single/snr00/instruction03.wav": {
+      "size": 152876,
+      "sha256": "7501f5302495383ee0ea1ba5a338920d4c086405cab0cb9403b369acead979af"
+    },
+    "single/snr00/instruction04.wav": {
+      "size": 183596,
+      "sha256": "4632d57242d0c2fd11e0be389721a9499237bd768bdec4990947e9ff8bae4eb5"
+    },
+    "single/snr00/instruction05.wav": {
+      "size": 174124,
+      "sha256": "91beba1acb5d607e76e4ee2857f3530adb2e916a47f4be1a78ba61c135c1f5a2"
+    },
+    "single/snr00/instruction06.wav": {
+      "size": 176172,
+      "sha256": "b02c30da29fc54b67ea4b40d273516924b0708b64b675e2205536178197bf332"
+    },
+    "single/snr00/warning01.wav": {
+      "size": 143148,
+      "sha256": "68c762fc8b110ea17123ae5688d42f146a6f54185e621d7ca87a2bf0a1e8e545"
+    },
+    "single/snr00/warning02.wav": {
+      "size": 145196,
+      "sha256": "212183b2bb58e60761abf0f1ee0f05a81536326460b88c21fbad88723892d96b"
+    },
+    "single/snr00/warning03.wav": {
+      "size": 179500,
+      "sha256": "a63a02e53fbd7a688bd3e0d287ef4d41e68bbfc3687d876795c008cb7d3ef52e"
+    },
+    "single/snr00/warning04.wav": {
+      "size": 171308,
+      "sha256": "11cddfcd5c7434b9989edf95a2663d42bab5326162f8f52873eb694d9ad02af1"
+    },
+    "single/snr00/warning05.wav": {
+      "size": 166444,
+      "sha256": "0253573639ece221aec07452a2c8f88c879ca15abac7c3666e901f0d8c664e5a"
+    },
+    "single/snr00/warning06.wav": {
+      "size": 145964,
+      "sha256": "0354288fe2f44b5f0e918e6638322733bda0c273ef353f343ab435ffa28e07ff"
+    },
+    "single/snr05/instruction01.wav": {
+      "size": 159532,
+      "sha256": "23cfbc29bdf950897eb6d79883c826171d20144c74e29330e137e17cb3590d0f"
+    },
+    "single/snr05/instruction02.wav": {
+      "size": 154156,
+      "sha256": "b512a385a03fc05923bb25d25c37f25f103835179afb66a7cf594e2beb8b35e6"
+    },
+    "single/snr05/instruction03.wav": {
+      "size": 152876,
+      "sha256": "7299edf10b87f42a56fcab197a9dd23f9b61aa78398b8b7902779721a00afdf2"
+    },
+    "single/snr05/instruction04.wav": {
+      "size": 183596,
+      "sha256": "af228ceeda26fe075f5a46d73af93819c5236ac447299db0548b52917acf14a2"
+    },
+    "single/snr05/instruction05.wav": {
+      "size": 174124,
+      "sha256": "6154f9fc1313ebabe21524264b4b7d819a6fa5eaf50f164d604008cd7da618e1"
+    },
+    "single/snr05/instruction06.wav": {
+      "size": 176172,
+      "sha256": "be65b90595816628ef516ea6a734bdd370ab1f71dd0061c10b56dd986c112c32"
+    },
+    "single/snr05/warning01.wav": {
+      "size": 143148,
+      "sha256": "e67954f4a36c43ef4ed81ff6537a8486e5ae538971954d64a79ad1eb4738c2f3"
+    },
+    "single/snr05/warning02.wav": {
+      "size": 145196,
+      "sha256": "1cff9175c7c5f56edf20517c9d48443d54ada43becadbbb3e0b39e6a835d9e61"
+    },
+    "single/snr05/warning03.wav": {
+      "size": 179500,
+      "sha256": "129a82493301fce4755da9172a7299ed5ae90ff06657d3f2e60a9ab410934a1f"
+    },
+    "single/snr05/warning04.wav": {
+      "size": 171308,
+      "sha256": "6b2298465f05a7472dc7ec6e048384e609dfd2067c4b62a49897a86b140bef0b"
+    },
+    "single/snr05/warning05.wav": {
+      "size": 166444,
+      "sha256": "20986f8615133a15e70fdaa6b45fbe951eb029050b42a2a61602c72b52f01694"
+    },
+    "single/snr05/warning06.wav": {
+      "size": 145964,
+      "sha256": "6cf851088a62a6578dbf9eae3b2d8bf99fd0fec533d63401c74b56c7a33eb683"
+    },
+    "single/snr10/instruction01.wav": {
+      "size": 159532,
+      "sha256": "98532de580bb516f3560a508c121435ec1319452bb82f089bd91f9b20163d540"
+    },
+    "single/snr10/instruction02.wav": {
+      "size": 154156,
+      "sha256": "5a6bd77a4477345185ffd4364bd09809224e923f993de48ab4af0c4d9d4beb71"
+    },
+    "single/snr10/instruction03.wav": {
+      "size": 152876,
+      "sha256": "aa4d0817cb9a1afc90473300e569ee6db331c0390be33605009a1ff4395fe1ca"
+    },
+    "single/snr10/instruction04.wav": {
+      "size": 183596,
+      "sha256": "4a3e0bdc26f8c40231b8c9371383e0ad0df911fe82ca6df10959cea0845092ce"
+    },
+    "single/snr10/instruction05.wav": {
+      "size": 174124,
+      "sha256": "984f020ad0e675326bf33a80354f73d4973271c8aa35f20a8bf87f936fa52d49"
+    },
+    "single/snr10/instruction06.wav": {
+      "size": 176172,
+      "sha256": "5cf67a0a42f48d329da98a8f0a36cc48f598f6e19f52131c5b7d9733b3ca6f72"
+    },
+    "single/snr10/warning01.wav": {
+      "size": 143148,
+      "sha256": "1947511db35113b0b258f07f7d7acd1e262e4fd9249e4704cca328fd0c6d47c5"
+    },
+    "single/snr10/warning02.wav": {
+      "size": 145196,
+      "sha256": "f0255a010d12fdd13ec6007b5d5dd7b79d7597dadb8ad6c33453667ebd708945"
+    },
+    "single/snr10/warning03.wav": {
+      "size": 179500,
+      "sha256": "1f087e1739cf306b31c83d8c7a246a889f961e2ce985655ab9d11109870ad869"
+    },
+    "single/snr10/warning04.wav": {
+      "size": 171308,
+      "sha256": "cf619dcb8a9de0f0baacb09b53cfc8d7127664b250798fb306405f348f9cadd0"
+    },
+    "single/snr10/warning05.wav": {
+      "size": 166444,
+      "sha256": "457e41b573f8b914c80ef8c6907537c37814df8d5464bc9585be85db89d828b3"
+    },
+    "single/snr10/warning06.wav": {
+      "size": 145964,
+      "sha256": "b12f4d8f1c46eb0add906bc3d4bbbb96066d6ae00f84fb6cad1663be37c4f884"
+    },
+    "single/snr20/instruction01.wav": {
+      "size": 159532,
+      "sha256": "67db32f66e8391517fcf646bc6a3f2819b29de07dc03c40752910b26b4a07c05"
+    },
+    "single/snr20/instruction02.wav": {
+      "size": 154156,
+      "sha256": "08626c11c40a188e4e73e46500bded3eba683e0b9f3fb7b8d64539efe6b550bf"
+    },
+    "single/snr20/instruction03.wav": {
+      "size": 152876,
+      "sha256": "b34fb3650ecde1b762618e292da5dbc2126fa4af1a599fc310ce24810b89e7b6"
+    },
+    "single/snr20/instruction04.wav": {
+      "size": 183596,
+      "sha256": "0a9aa91520c494432d987f11ac652d9f106112a05cfefe7458adaa68914c66b3"
+    },
+    "single/snr20/instruction05.wav": {
+      "size": 174124,
+      "sha256": "975d74410b35f328e00baf1e7ce2ff899b4e77024fc3e7958cd797a64c6e8c54"
+    },
+    "single/snr20/instruction06.wav": {
+      "size": 176172,
+      "sha256": "850e9e2f6eedbd33f7eed98166def6d3f2b42e47bd32c6e296e41928894636eb"
+    },
+    "single/snr20/warning01.wav": {
+      "size": 143148,
+      "sha256": "64a5a09993385d637546a672500fcfca30b42a9a6bcad6e9db98bab4ec1295a6"
+    },
+    "single/snr20/warning02.wav": {
+      "size": 145196,
+      "sha256": "0ef2d67211836b782d02ad5e5eecc5fcae4eadb1891903536c75abf02d004010"
+    },
+    "single/snr20/warning03.wav": {
+      "size": 179500,
+      "sha256": "c6d1c01c6e32de86cf99b5202bf7b7fd22d3cf3dfc541d8bfd9e1378cf1c8cdc"
+    },
+    "single/snr20/warning04.wav": {
+      "size": 171308,
+      "sha256": "7025245b3acde39d49011c025889527acd114fe0993ba6a1a6debe0855f8400f"
+    },
+    "single/snr20/warning05.wav": {
+      "size": 166444,
+      "sha256": "306c390c05d50e6e45cd7dab4bcaa4562df0f9b5d4b334e7575cd5f113cc9c60"
+    },
+    "single/snr20/warning06.wav": {
+      "size": 145964,
+      "sha256": "a164c27aca7efe212c5d87991257092f94935c5fae3e4ef4b8a6f94c8e374f2e"
+    }
+  },
+  "selection_evaluation_split": null,
+  "interpretation": "Same 12 statements and 144 mixture conditions used for BPF selection; not independent final evaluation."
+}

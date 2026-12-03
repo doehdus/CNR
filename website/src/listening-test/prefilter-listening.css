@@ -7,3 +7,16 @@
 .prefilter-participant{font-size:16px;line-height:1.8}.prefilter-participant h1{line-height:1.4}.prefilter-participant h2{font-size:1.2rem;line-height:1.6;margin:24px 0 14px}.prefilter-participant .survey-muted{font-size:.9375rem;line-height:1.8}.prefilter-participant .survey-options{gap:10px}.prefilter-participant .survey-option{padding:14px 16px;line-height:1.7}.prefilter-participant .survey-question{margin:24px 0 30px}.prefilter-participant .survey-question legend{font-size:1rem;line-height:1.7;margin-bottom:12px}.prefilter-participant progress{width:100%;height:8px;accent-color:#245d4e;margin:12px 0 8px}.prefilter-participant .survey-button{font-size:1rem;min-height:48px}.prefilter-participant .survey-brand,.prefilter-participant .participant-id{font-size:.875rem}.prefilter-participant .session-player{width:100%;margin:12px 0}
 .prefilter-participant .survey-answer-fields{border:0;padding:0;margin:0;min-width:0}
 @media(max-width:600px){.prefilter-group-links{grid-template-columns:1fr;gap:14px}.prefilter-group-card{padding:22px}.prefilter-qr-image{max-width:220px;margin:auto}.prefilter-participant{padding:20px 14px}.prefilter-participant .survey-card{padding:22px 18px}}
+
+/* Listening overview shares the homepage instead of opening a research dashboard. */
+#listening-study-dashboard {font-size:1rem;line-height:1.7}
+#listening-study-dashboard .panel {margin-block:20px}
+#listening-study-dashboard p, #listening-study-dashboard label, #listening-study-dashboard summary, #listening-study-dashboard button, #listening-study-dashboard a {font-size:1rem}
+#listening-study-dashboard .result-table th, #listening-study-dashboard .result-table td {font-size:1rem;padding:16px;line-height:1.65}
+#listening-study-dashboard .listening-results-summary table {width:100%;min-width:650px;table-layout:fixed}
+#listening-study-dashboard .listening-results-summary th:not(:first-child), #listening-study-dashboard .listening-results-summary td:not(:first-child) {text-align:right}
+#listening-study-dashboard #links article {padding:20px;border:1px solid #dbe4de;border-radius:12px;background:#fff;min-width:0}
+#listening-study-dashboard #links a {display:flex;justify-content:center}
+#listening-study-dashboard #links svg {display:block;width:100%;max-width:220px;margin:12px auto}
+#listening-study-dashboard #links input {width:100%;box-sizing:border-box;font-size:.875rem;margin-top:12px}
+#listening-study-dashboard [hidden] {display:none!important}

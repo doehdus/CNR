@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "status": "completed",
+  "evaluation_run_id": "20261203T014601Z-b043abde",
+  "candidates": {
+    "OM_LSA_IMCRA01": {
+      "processing_result": "experiment/post/omlsa_imcra/bpf01/20261202T095055Z-aff6ed5e/result.json",
+      "processing_result_sha256": "8df498ff0e2a2f75b86253c27ee74d7117b622856f4976e28647bebaddde4d5d",
+      "parameters": {
+        "w": 1,
+        "alpha_s_ref": 0.9,
+        "Nwin": 8,
+        "Vwin": 15,
+        "delta_s": 1.67,
+        "Bmin": 1.66,
+        "delta_y": 4.6,
+        "delta_yt": 3,
+        "alpha_d_ref": 0.85,
+        "alpha_d_long": 0.99,
+        "alpha_xi_ref": 0.7,
+        "w_xi_local": 1,
+        "w_xi_global": 15,
+        "f_u": 10000,
+        "f_l": 50,
+        "P_min": 0.005,
+        "xi_lu_dB": -5,
+        "xi_ll_dB": -10,
+        "xi_gu_dB": -5,
+        "xi_gl_dB": -10,
+        "xi_fu_dB": -5,
+        "xi_fl_dB": -10,
+        "xi_mu_dB": 10,
+        "xi_ml_dB": 0,
+        "q_max": 0.998,
+        "alpha_eta_ref": 0.95,
+        "eta_min_dB": -18,
+        "broad_flag": 1,
+        "tone_flag": 1,
+        "nonstat": "medium",
+        "zero_thres": 1e-10
+      }
+    },
+    "OM_LSA_IMCRA02": {
+      "processing_result": "experiment/post/omlsa_imcra/OM_LSA_IMCRA02/bpf01/20261203T014242Z-655a662a/result.json",
+      "processing_result_sha256": "82bc2ffb49031f41df2b6da168717feda6964e6d4f136e7655c4dd2c8cb502b6",
+      "parameters": {
+        "w": 1,
+        "alpha_s_ref": 0.85,
+        "Nwin": 8,
+        "Vwin": 8,
+        "delta_s": 1.67,
+        "Bmin": 1.66,
+        "delta_y": 4.6,
+        "delta_yt": 3,
+        "alpha_d_ref": 0.8,
+        "alpha_d_long": 0.99,
+        "alpha_xi_ref": 0.7,
+        "w_xi_local": 1,
+        "w_xi_global": 15,
+        "f_u": 7875,
+        "f_l": 93.75,
+        "P_min": 0.005,
+        "xi_lu_dB": -5,
+        "xi_ll_dB": -10,
+        "xi_gu_dB": -5,
+        "xi_gl_dB": -10,
+        "xi_fu_dB": -5,
+        "xi_fl_dB": -10,
+        "xi_mu_dB": 10,
+        "xi_ml_dB": 0,
+        "q_max": 0.998,
+        "alpha_eta_ref": 0.95,
+        "eta_min_dB": -18,
+        "broad_flag": 1,
+        "tone_flag": 1,
+        "nonstat": "medium",
+        "zero_thres": 1e-10
+      }
+    }
+  },
+  "planned_conditions": 144,
+  "actual_conditions": 144,
+  "planned_scored_wavs": 288,
+  "actual_scored_wavs": 288,
+  "planned_score_values": 576,
+  "actual_score_values": 576,
+  "planned_groups": 12,
+  "actual_groups": 12,
+  "tool_version": "pystoi/0.4.1; numpy/2.5.4; scipy/1.18.1; soundfile/0.13.1; cnr/2",
+  "overall": {
+    "stoi01_mean": 0.8023361816997945,
+    "estoi01_mean": 0.6292486584214566,
+    "stoi02_mean": 0.8050996330519458,
+    "estoi02_mean": 0.6355803310237031,
+    "delta_stoi_mean": 0.0027634513521513004,
+    "delta_estoi_mean": 0.00633167260224659,
+    "stoi_improved_conditions": 80,
+    "stoi_worsened_conditions": 64,
+    "stoi_unchanged_conditions": 0,
+    "estoi_improved_conditions": 93,
+    "estoi_worsened_conditions": 51,
+    "estoi_unchanged_conditions": 0
+  },
+  "by_noise": {
+    "single": {
+      "stoi01_mean": 0.8114898430667347,
+      "estoi01_mean": 0.6449379008501711,
+      "stoi02_mean": 0.8176152278955954,
+      "estoi02_mean": 0.6525285659233407,
+      "delta_stoi_mean": 0.006125384828860759,
+      "delta_estoi_mean": 0.007590665073169636,
+      "stoi_improved_conditions": 28,
+      "stoi_worsened_conditions": 20,
+      "stoi_unchanged_conditions": 0,
+      "estoi_improved_conditions": 32,
+      "estoi_worsened_conditions": 16,
+      "estoi_unchanged_conditions": 0
+    },
+    "complex": {
+      "stoi01_mean": 0.7922406131577748,
+      "estoi01_mean": 0.6175897695767335,
+      "stoi02_mean": 0.7967892694744267,
+      "estoi02_mean": 0.6265807161754973,
+      "delta_stoi_mean": 0.004548656316651931,
+      "delta_estoi_mean": 0.008990946598763717,
+      "stoi_improved_conditions": 32,
+      "stoi_worsened_conditions": 16,
+      "stoi_unchanged_conditions": 0,
+      "estoi_improved_conditions": 36,
+      "estoi_worsened_conditions": 12,
+      "estoi_unchanged_conditions": 0
+    },
+    "changing": {
+      "stoi01_mean": 0.803278088874874,
+      "estoi01_mean": 0.6252183048374652,
+      "stoi02_mean": 0.8008944017858153,
+      "estoi02_mean": 0.6276317109722716,
+      "delta_stoi_mean": -0.0023836870890587883,
+      "delta_estoi_mean": 0.002413406134806417,
+      "stoi_improved_conditions": 20,
+      "stoi_worsened_conditions": 28,
+      "stoi_unchanged_conditions": 0,
+      "estoi_improved_conditions": 25,
+      "estoi_worsened_conditions": 23,
+      "estoi_unchanged_conditions": 0
+    }
+  },
+  "method": {
+    "reference": "registered unfiltered Clean",
+    "sample_rate_hz": 16000,
+    "alignment": "one absolute cross-correlation delay from common BPF01 input, ±0.5 seconds",
+    "interval": "same Clean samples and target start for both candidates; no output padding or independent delay search",
+    "difference": "02 minus 01",
+    "score": "raw pystoi 0.4.1 STOI and ESTOI"
+  },
+  "data_relationship": {
+    "policy": "one analysis-led fixed profile; paired diagnostic comparison on the same 144 BPF01 conditions",
+    "independent_final_evaluation": false,
+    "score_based_parameter_search": false,
+    "authorization": "User selected existing-analysis setting and same-144-condition paired comparison."
+  },
+  "artifacts": {
+    "conditions.csv": {
+      "size": 109714,
+      "sha256": "cbf4dab3d8029ef2a4d3eadac27a8322844f4d5f8bfe8fb95c31b8961e7a22e8"
+    },
+    "group_summary.csv": {
+      "size": 2021,
+      "sha256": "d02bdb6754723786f9b1bea0fa9cfcdfe9a00decd5a47541296abd9cc477c1a7"
+    },
+    "code/config/omlsa_imcra.json": {
+      "size": 3362,
+      "sha256": "54a6de5e1282d4aadac5894c4f622f46af813e2cff4b56c22b255778e8f5e069"
+    },
+    "code/evaluation/calculate_metrics.py": {
+      "size": 34624,
+      "sha256": "5003f86d677ccd3fa485946e8bea0590f52950fcbbb0d8ce549517df7b55ab85"
+    },
+    "code/evaluation/omlsa_comparison.py": {
+      "size": 13377,
+      "sha256": "6e9651e9dbd55651f7f81811a815afac45e47b52f89de8ab4fb6234aa1dd7caa"
+    },
+    "code/evaluation/post_metrics.py": {
+      "size": 15832,
+      "sha256": "9c0f78bbcb878c4dab27a7d4876dd2ef7303e7e8de99ce4329556210cf4c26ee"
+    },
+    "code/post/omlsa_imcra/profiles.py": {
+      "size": 2827,
+      "sha256": "3475ec93c2a403491b294a7244430c228c8224e2ce357d85a0d323523b50aa3c"
+    }
+  },
+  "interpretation": "One analysis-led engineering candidate on reused research data; no claim of an optimum or independent final evaluation."
+}

@@ -42,7 +42,10 @@ export async function prepareAudio(siteRoot = defaultSiteRoot) {
   try { study = validateStudy(JSON.parse(await readFile(path.join(root, 'public/dataset/listening_study/assignment.json'), 'utf8'))); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   const selected = new Set();
-  for (const trial of study?.groups.flatMap(g => g.trials) || []) {
+  let history = [];
+  try { history = JSON.parse(await readFile(path.join(root, 'public/dataset/listening_study/history.json'), 'utf8')).map(validateStudy); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  for (const trial of [study,...history].filter(Boolean).flatMap(s => s.groups.flatMap(g => g.trials))) {
     if (!catalog.files.some(file => file.path === trial.audio_path && file.sha256 === trial.sha256)) throw Error('청취평가 선정 음원 지문이 다릅니다.');
     selected.add(trial.audio_path);
   }

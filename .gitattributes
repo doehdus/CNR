@@ -25,3 +25,7 @@ data/preparation/** -text whitespace=cr-at-eol
 # Processing records fingerprint the input registry byte-for-byte.
 data/metadata/inputs.json -text whitespace=cr-at-eol
 experiment/** -text whitespace=cr-at-eol
+# Preserve the author's original MATLAB bytes used by the fixed source SHA-256.
+code/post/omlsa_imcra/reference/omlsa.m -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+# Author whitespace is also part of the preserved algorithm snapshot bytes.
+experiment/post/omlsa_imcra/**/omlsa.m -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

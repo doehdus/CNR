@@ -481,20 +481,40 @@ def export_results(root=PROJECT_ROOT):
         export_fixed_prefilter(root, stage, files)
         export_fixed_prefilter(root, stage, files, bpf=True)
         write_json(stage / "audio/catalog.json", {"version": 1, "files": files})
-        listening_path = root / 'experiment/listening/five-methods-20261128-v2/assignment.json'
-        if listening_path.is_file():
+        listening_config_path = root / 'code/config/listening_study.json'
+        listening_config = load_json(listening_config_path) if listening_config_path.is_file() else None
+        listening_path = root / 'experiment/listening' / listening_config['study_id'] / 'assignment.json' if listening_config else None
+        if listening_path and listening_path.is_file():
             assignment = load_json(listening_path)
             selected = [trial for group in assignment['groups'] for trial in group['trials']]
             exported = {entry['path']: entry for entry in files}
-            if len(selected) != 60 or len({r['audio_id'] for r in selected}) != 60:
-                raise ValueError('Listening assignment requires sixty distinct selected audio files.')
+            fixed = assignment.get('playback_order') == 'group-fixed-v1'
+            if assignment.get('version') == 3:
+                unique = len({r['audio_id'] for r in selected})
+                if (not selected or any(not g['trials'] for g in assignment['groups'])
+                    or assignment['actual_assignment_count'] != len(selected) or assignment['planned_assignment_count'] != len(selected)
+                    or assignment['actual_audio_count'] != unique or assignment['planned_audio_count'] != unique):
+                    raise ValueError('Configured listening assignment counts differ.')
+            elif fixed:
+                if len(selected) != 50 or len({r['audio_id'] for r in selected}) != 48 or any(len(g['trials']) != 10 for g in assignment['groups']):
+                    raise ValueError('Fixed listening assignment requires fifty slots and forty-eight distinct WAVs.')
+            elif len(selected) != 60 or len({r['audio_id'] for r in selected}) != 60:
+                raise ValueError('Legacy listening assignment requires sixty distinct WAVs.')
             for trial in selected:
                 if exported.get(trial['audio_path'], {}).get('sha256') != trial['sha256']:
                     raise ValueError('Listening assignment audio fingerprint differs.')
-                if trial['processing_id'] in 'ABC' and (trial['stoi'] is not None or trial['estoi'] is not None):
+                if (fixed or trial['processing_id'] in 'ABC') and (trial['stoi'] is not None or trial['estoi'] is not None):
                     raise ValueError('Unmeasured listening scores must remain null.')
             (stage / 'listening_study').mkdir()
             write_json(stage / 'listening_study/assignment.json', assignment)
+            history = []
+            for study_id in listening_config.get('archived_study_ids', []):
+                archived = load_json(root / 'experiment/listening' / study_id / 'assignment.json')
+                for trial in [r for g in archived['groups'] for r in g['trials']]:
+                    if exported.get(trial['audio_path'], {}).get('sha256') != trial['sha256']:
+                        raise ValueError('Archived listening audio fingerprint differs.')
+                history.append(archived)
+            write_json(stage / 'listening_study/history.json', history)
         write_json(stage / "manifest.json", manifest)
         write_json(stage / "results.json", rows)
         write_json(stage / "export.json", {"version": 1, "exported_at": datetime.now(timezone.utc).isoformat(), "audio_files": len(files), "metric_rows": len(rows), "paper_study": paper_study})

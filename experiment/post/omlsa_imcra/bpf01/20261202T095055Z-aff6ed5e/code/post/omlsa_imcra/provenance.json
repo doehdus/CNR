@@ -1,0 +1,23 @@
+{
+  "reference": "[17] I. Cohen, OM-LSA and IMCRA MATLAB software.",
+  "landing_page": "https://israelcohen.com/software/",
+  "author_download_page": "https://webee.technion.ac.il/Sites/People/IsraelCohen/Info/Software.html",
+  "source_url": "https://webee.technion.ac.il/Sites/People/IsraelCohen/Download/omlsa.m",
+  "retrieved_date_kst": "2026-12-02",
+  "source_sha256": "947b8a662fc303c6935cc64a42d96f70d43f0f77ae517378562109e58757495c",
+  "copyright": "Copyright (c) 2003. Prof Israel Cohen. All rights reserved.",
+  "algorithm_changes": [],
+  "compatibility": [
+    "Append file-local wavread compatibility using audioinfo/audioread.",
+    "Append file-local no-op waitbar/close for unattended execution.",
+    "Append file-local fwrite observer using builtin fwrite unchanged; reject PCM16 overflow before conversion.",
+    "Signal Processing Toolbox is absent. Reproduce legacy symmetric hamming and legacy nonzero-endpoint hanning by their cosine equations, mirrored by half; independently verify coefficients against SciPy hamming(512) and hann(n+2)[1:-1].",
+    "Use canonical 44-byte PCM16 input headers in cache, with samples unchanged.",
+    "Rebuild output RIFF lengths from the author's actual written PCM bytes; do not pad the unprocessed tail."
+  ],
+  "window_references": [
+    "https://www.mathworks.com/help/signal/ref/sigwin.hamming-class.html",
+    "https://barry.ece.gatech.edu/2026/handouts/Chap67_DFT.pdf"
+  ],
+  "parameters": "All algorithm parameters remain those of the downloaded author source. Legacy window equations replace unavailable toolbox functions; this is recorded as a compatibility adaptation, not validation against an installed Signal Processing Toolbox."
+}

@@ -112,9 +112,13 @@ Wiener 실행기도 전체 576조건의 헤드룸을 먼저 검사하고, C 출�
 
 ## 전달·웹·공유
 
-새 다섯 처리 방식 청취평가의 확정 기준은 [2026-11-28 기록](PROJECT_CONTEXT.md#2026-11-28-다섯-처리-방식의-청취평가-구현-요청)을 따른다. `.venv/Scripts/python.exe code/evaluation/select_listening_study.py`는 기존 음원 60개와 배정 분포·지표 연결을 검사하고 36개 미측정 지표를 보고한다. `--write`를 추가하면 활성 회차 `experiment/listening/five-methods-20261128-v2/`에 고정 `assignment.json`·`listening_test_manifest.csv`를 저장한다. 기존 배정과 다르면 덮어쓰지 않고 중단한다. 음원이나 기존 계산 결과를 변경하지 않는다. 새 설문도 기존 객관식 4문항·4지선다+모르겠음과 평점 2항목을 모두 클릭으로 응답하며 주관식 입력을 받지 않는다. 배정 검증은 `.venv/Scripts/python.exe -m unittest discover -s code/tests/evaluation -p test_listening_study.py -v`로 실행한다.
+OM-LSA+IMCRA의 저자 MATLAB 처리·평가 실행법은 [아래 전용 실행 안내](#om-lsa--imcra-저자-matlab-비교)를 따른다.
 
-`export_results.py`는 선정 배정표를 전달하고 웹 빌드는 이를 서버 전용 스냅샷에 포함한다. 참가자는 `/website/listening-study.html?group=1`부터 `group=5`까지의 주소에서 이름·ID 입력이나 로그인 없이 평가 시작 버튼으로 참여한다. 같은 브라우저의 익명 토큰으로 순서·진행 상태를 이어간다. 평가 화면에 메인·분석 이동 링크를 두지 않으며 주소 수동 변경은 제한하지 않는다. `/website/listening-study-admin.html`에서 연구자로 로그인한 뒤 최초 `이 계정으로 평가 관리 시작`을 누른다. 관리 키는 그 브라우저에 보관하므로 같은 계정·브라우저를 유지한다. 이 화면에서 그룹별 QR·현황·원응답·수동 검토·분석 필터·CSV/JSON 다운로드를 사용한다. 반복 청취는 횟수 제한이 없고 응답 소요 시간은 첫 재생 완료부터 제출까지의 ms다. 새로고침해도 완료 횟수와 제출 상태를 유지한다. 참가자 화면은 기존 설문지의 카드형 선택지와 기본 오디오 플레이어를 재사용한다. 반복 완료 기록은 backend/migrations/0007_listening_repeat_plays.sql로 추가하며 이전 응답과 재생 기록을 보존한다. 새 응답의 playback_policy는 repeat-allowed-v1이고 이전 응답은 single-play-v1로 구분한다. 새 D1 테이블은 `backend/migrations/0006_five_method_listening.sql`로 추가하며 기존 응답 테이블을 변경하지 않는다.
+새 청취평가의 확정 배정·순서는 [그룹별 10개 고정 배정 기록](PROJECT_CONTEXT.md#2026-11-29-그룹별-10개-고정-배정순서-확정)을 따른다. 배정 원본은 `code/config/listening_study.json`이다. `.venv/Scripts/python.exe code/evaluation/select_listening_study.py`는 표의 WAV 존재·크기·SHA-256·형식을 검사한다. `--write`를 추가하면 해당 회차의 고정 `assignment.json`·`listening_test_manifest.csv`를 저장하며 기존 스냅샷과 다르면 중단한다. 음원·기존 계산 결과를 변경하거나 객관 점수를 연결하지 않는다. 배정 검증은 `.venv/Scripts/python.exe -m unittest discover -s code/tests/evaluation -p test_listening_study.py -v`로 실행한다.
+
+`export_results.py`는 활성 설정의 회차를 서버 전용 스냅샷으로 전달하며 빌드는 이를 소비한다. 참가자는 `/website/listening-study.html?group=1`부터 `group=5`까지의 주소에서 이름·ID 입력이나 로그인 없이 시작한다. 서버는 그룹 표의 순서를 그대로 저장하고 같은 브라우저의 회차별 토큰으로 이어간다. 홈페이지 `/website/#listening-test`에서 그룹 번호·URL·QR과 현황·결과를 확인한다. 그룹 번호를 누르면 해당 청취평가 페이지로 이동한다. 같은 섹터의 ‘연구자 관리’에서 로그인한 뒤 최초 ‘이 계정으로 평가 관리 시작’을 누르며 계정과 브라우저 관리 키를 유지한다. 고정 배정표·QR·현황·원응답·수동 검토·분석 필터·CSV/JSON 백업을 확인할 수 있다. 기존 `/website/listening-study-admin.html`은 링크 호환용으로 남긴다. 후속 회차의 처리 방식·그룹·문항 수 확장은 [통합 섹터와 후속 회차 규격](PROJECT_CONTEXT.md#2026-11-29-청취평가-섹터-통합과-후속-회차-확장)을 따른다. 이전 회차는 관리 화면의 ‘이전 12개 평가 기록’ 링크 또는 `study=five-methods-20261128-v2` 쿼리로 접근하고 기존 관리 키·참가자 순서·원응답을 재사용한다. 이전 평가 도중이던 참가자를 새 회차로 자동 이관하지 않는다.
+
+문항 표시 시점·배치와 다음 음원으로 넘어갈 때의 화면 이동은 [청취 응답 표시와 스크롤 수정](PROJECT_CONTEXT.md#2026-11-29-청취-응답-표시와-다음-음원-스크롤-수정)을 따른다. 반복 청취와 기존 클릭형 문항·평점은 유지한다. 완료자 판정은 해당 그룹의 전체 제출 수로 계산하며, 새로고침 후에는 서버에 저장된 완료 횟수와 제출 상태를 복원한다. 미제출 초안은 새로고침 복원 대상이 아니다. 새 회차는 기존 `backend/migrations/0006_five_method_listening.sql`·`0007_listening_repeat_plays.sql`의 테이블에서 회차 ID로 분리하므로 운영 DB 초기화·응답 삭제·새 마이그레이션은 필요하지 않다. 원음·처리 결과·기존 배정표와 응답은 보존한다.
 
 `export/export_results.py`는 `export/paths.json`의 실제 저장 경로와 완료 지표·WAV 지문을 검증해 `website/public/dataset/`에 전달한다. 공개 경로 `data/clean`·`data/noise`·`data/mixed`·`outputs`는 유지한다. 이번 분석 그래프를 웹에 새로 연결하지 않는다.
 
@@ -124,7 +128,7 @@ $env:PATH = "$PWD\.tools\node-v22.23.4-win-x64;$env:PATH"
 & .\.tools\node-v22.23.4-win-x64\node.exe .\.tools\node-v22.23.4-win-x64\node_modules\npm\bin\npm-cli.js --prefix website run build
 ```
 
-웹 검증·빌드는 `website/package.json`의 `npm run build`로 통일한다. 빌드는 내보낸 스냅샷만 사용하며 Python·연구 DSP를 호출하지 않는다. 배포에는 입력 171개와 SS·Wiener 후처리 1,152개, 청취평가용 BPF 24개, 총 1,347개 WAV를 포함한다. Butterworth 중간 음원 288개 전체는 로컬 결과와 내보낸 스냅샷에 보존하고 선정되지 않은 264개만 배포용 복사본에서 제외한다. 전처리 분석 그래프와 후처리 음원의 원래 바이트·SHA-256은 유지한다.
+웹 검증·빌드는 `website/package.json`의 `npm run build`로 통일한다. 빌드는 내보낸 스냅샷만 사용하며 Python·연구 DSP를 호출하지 않는다. 배포에는 입력 171개와 SS·Wiener 후처리 1,152개, 신규·보존 청취평가용 BPF 35개, 총 1,358개 WAV를 포함한다. Butterworth 중간 음원 288개 전체는 로컬 결과와 내보낸 스냅샷에 보존하고 두 회차 모두에서 사용하지 않는 253개만 배포용 복사본에서 제외한다. 전처리 분석 그래프와 후처리 음원의 원래 바이트·SHA-256은 유지한다.
 
 홈페이지 연구 흐름은 [collection/index.html](website/src/collection/index.html)의 15개 섹터로 구성한다: 실험자료, 원음·소음·합성음 분석, 전처리 설계·출력, SS·Wiener·Log-MMSE 후보별 설계·출력, STOI·ESTOI, 청취평가, 종합비교·결론. 미구현된 Log-MMSE는 결과를 만들지 않고 대기 상태로 표시한다.
 
@@ -149,3 +153,19 @@ C 계산기는 `analysis/mkgraphs/butterworth_diagnostics.c`, 실행·입력 지
 ```powershell
 & .\.venv\Scripts\python.exe -m unittest discover -s code/tests/analysis -p test_butterworth_diagnostics.py -v
 ```
+
+## OM-LSA + IMCRA 저자 MATLAB 비교
+
+Butterworth 01 완료 회차의 144조건을 저자 MATLAB 코드로 처리한다. 후보의 설정·이름·기존 기본값 결과 등록은 [omlsa_imcra.json](code/config/omlsa_imcra.json)에서 관리한다. `OM_LSA_IMCRA01`은 저자 기본값, `OM_LSA_IMCRA02`는 기존 분석을 근거로 정한 한 프로젝트용 설계 후보다. 저자 원본은 `code/post/omlsa_imcra/reference/omlsa.m`, 출처·SHA-256·기본값 실행의 호환 범위는 `provenance.json`에 보존한다. MATLAB 실행 경로는 명시적으로 전달한다. Python은 입력 검증·후보 대입문 구성·MATLAB 호출·WAV 컨테이너 정리·지표 기록을 담당한다.
+
+```powershell
+& .\.venv\Scripts\python.exe code/post/run_research_omlsa.py --candidate OM_LSA_IMCRA02 --bpf1 experiment/pre/butterworth1result/20261124T143914Z-5b54dbe9 --matlab 'C:\Program Files\MATLAB\R2026b\bin\matlab.exe'
+& .\.venv\Scripts\python.exe code/evaluation/calculate_metrics.py --omlsa-compare --omlsa01-result experiment/post/omlsa_imcra/bpf01/20261202T095055Z-aff6ed5e/result.json --omlsa02-result experiment/post/omlsa_imcra/OM_LSA_IMCRA02/bpf01/20261203T014242Z-655a662a/result.json
+& .\.venv\Scripts\python.exe -m unittest discover -s code/tests -t code -p test_omlsa_reference.py -v
+```
+
+실행기는 저자 원본 SHA-256과 기본 대입문을 확인하고 02에서 선언한 5개 대입문만 바꾼 뒤 파일 내부 전용 호환 함수를 붙인다. 01의 본문은 그대로다. `parameters`·`parameter_edits`와 전체 설정·실제 실행용 MATLAB 소스를 회차에 보존한다. 매 WAV의 첫 출력에서 실제 MATLAB 변수 31개를 설정과 대조하고 불일치하면 중단한다. 제거된 `wavread`, GUI 진행 표시와 부재한 Signal Processing Toolbox의 기존 창 함수를 대체하고, `fwrite`는 범위 초과를 관찰한 뒤 MATLAB 내장 함수로 그대로 전달한다. Hamming은 기존 대칭 수식, Hanning은 양 끝이 0이 아닌 기존 `hanning(n)` 수식이다. 창 계수는 SciPy의 대칭 Hamming 및 `hann(n+2)[1:-1]`과 검산하며 설치된 Toolbox와의 실행 대조는 하지 않았음을 기록한다.
+
+입력은 PCM 샘플이 같은 44바이트 헤더 사본으로 캐시에 둔다. 저자 코드가 실제 쓴 PCM 바이트를 그대로 보존하고 RIFF 길이만 정정한다. 마지막 미처리 0~127샘플을 채우지 않는다. 전체 144조건의 양자화 전 범위를 확인한 후에만 `experiment/post/omlsa_imcra/<후보>/bpf01/<회차>/`를 완료 저장한다. 최초 01의 기존 `omlsa_imcra/bpf01/<회차>/` 경로는 등록된 기존 결과로 보존한다. 자동 이득 변경·정규화·클리핑은 하지 않는다.
+
+대응 비교는 두 처리 회차와 원본 소스·선언한 파라미터 변경·모든 산출물의 지문을 검증한다. 공통 BPF01과 필터 전 Clean의 ±0.5초 교차상관에서 지연 하나를 구해 01·02에 재사용하고, 동일한 Clean 구간에서 각각 STOI·ESTOI를 계산한다. `02−01`의 조건별 차이·12개 소음/SNR 그룹 평균·상승/하락 수와 코드 사본을 `experiment/evaluation/omlsa_imcra/comparison/<회차>/`에 저장한다. 계획은 144쌍·288개 WAV·576개 점수다. 기존 점수를 덮어쓰지 않는다. 최초 기본값의 BPF 대비 단독 평가는 기존 `--omlsa-imcra --omlsa-run-id 20261202T095055Z-aff6ed5e`로 재현할 수 있다. 완료 회차·실제 수량·설정 근거·자료 관계는 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md#2026-12-03-om_lsa_imcra0102-설정과-대응-비교)에 기록한다.

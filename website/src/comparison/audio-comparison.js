@@ -1,3 +1,4 @@
+import { createListeningStudyDashboard } from './listening-study-admin.js';
 import {
   STATEMENTS,
   NOISES,
@@ -23,6 +24,7 @@ import { createPrefilterListening } from './prefilter-listening.js';
 import { createPaperStudy } from './paper-study.js';
 
 const $ = selector => document.querySelector(selector);
+const listeningDashboard=createListeningStudyDashboard($("#listening-study-dashboard"));
 const node = (tag, className = '', text = '') => {
   const result = document.createElement(tag);
   result.className = className;
@@ -464,6 +466,7 @@ function navigate() {
   document.querySelector('.nav-link.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   if (showMetricsDetail && page === 'metrics') document.querySelector('#metrics-table')?.scrollIntoView();
   else window.scrollTo(0, 0);
+  if (page === 'listening-test') listeningDashboard.load();
   if (storageReady && ['listening-test', 'analysis'].includes(page)) refreshListeningResults();
 }
 
@@ -514,7 +517,7 @@ async function initialize() {
   navigate();
   await refreshServerData();
   await refreshListeningResults();
-  setInterval(() => { if (!document.hidden) refreshListeningResults(); }, 5000);
+  setInterval(() => { if (!document.hidden) {refreshListeningResults();if(!$('#listening-test').hidden)listeningDashboard.load();} }, 30000);
 }
 
 initialize().catch(error => notify(`화면 준비 중 오류: ${error.message}`, true));

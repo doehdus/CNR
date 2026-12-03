@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "author_source_sha256": "947b8a662fc303c6935cc64a42d96f70d43f0f77ae517378562109e58757495c",
+  "sample_rate_hz": 16000,
+  "frame_samples": 512,
+  "hop_samples": 128,
+  "defaults": {
+    "w": 1, "alpha_s_ref": 0.9, "Nwin": 8, "Vwin": 15,
+    "delta_s": 1.67, "Bmin": 1.66, "delta_y": 4.6, "delta_yt": 3,
+    "alpha_d_ref": 0.85, "alpha_d_long": 0.99,
+    "alpha_xi_ref": 0.7, "w_xi_local": 1, "w_xi_global": 15,
+    "f_u": 10000, "f_l": 50, "P_min": 0.005,
+    "xi_lu_dB": -5, "xi_ll_dB": -10, "xi_gu_dB": -5, "xi_gl_dB": -10,
+    "xi_fu_dB": -5, "xi_fl_dB": -10, "xi_mu_dB": 10, "xi_ml_dB": 0,
+    "q_max": 0.998, "alpha_eta_ref": 0.95, "eta_min_dB": -18,
+    "broad_flag": 1, "tone_flag": 1, "nonstat": "medium", "zero_thres": 1e-10
+  },
+  "data_relationship": {
+    "policy": "one analysis-led fixed profile; paired diagnostic comparison on the same 144 BPF01 conditions",
+    "independent_final_evaluation": false,
+    "score_based_parameter_search": false,
+    "authorization": "User selected existing-analysis setting and same-144-condition paired comparison."
+  },
+  "candidates": {
+    "OM_LSA_IMCRA01": {
+      "description": "Author default parameters",
+      "overrides": {},
+      "existing_processing_result": "experiment/post/omlsa_imcra/bpf01/20261202T095055Z-aff6ed5e/result.json",
+      "existing_processing_result_sha256": "8df498ff0e2a2f75b86253c27ee74d7117b622856f4976e28647bebaddde4d5d",
+      "existing_evaluation_result": "experiment/evaluation/omlsa_imcra/20261202T095605Z-2cdccb4f/result.json",
+      "existing_evaluation_result_sha256": "ee0a0e13cd44c6385af78ee1c9593aaf3b24311253f36342911a6206fd759805"
+    },
+    "OM_LSA_IMCRA02": {
+      "description": "BPF01 passband speech decision and faster construction-noise tracking; design candidate, not an optimized winner",
+      "overrides": {"alpha_s_ref": 0.85, "alpha_d_ref": 0.8, "Vwin": 8, "f_l": 93.75, "f_u": 7875},
+      "design_basis": {
+        "source": "analysis/results/signals/20261126T093150Z-5b2301d3/tables/group_summary.csv",
+        "source_sha256": "7c9796f93320dc929afb41477f689c398b0831770b5c5285d1c7ad03232e6fa7",
+        "changing_bpf01_before_shape_tvd_mean": 0.25972996249420377,
+        "changing_bpf01_after_shape_tvd_mean": 0.43747754384711474,
+        "changing_bpf01_before_power_bias_db_mean": 1.6686185510518352,
+        "changing_bpf01_after_power_bias_db_mean": -0.7919368107070387,
+        "rationale": [
+          "Reduce smoothing time constants and nominal minimum-history duration to test faster tracking of the observed changing-noise mismatch. Numerical settings are an engineering design choice, not a measured optimum.",
+          "alpha_s 0.90 to 0.85 reduces its nominal exponential time constant from 75.93 to 49.23 ms at an 8 ms hop.",
+          "alpha_d 0.85 to 0.80 reduces its nominal base time constant from 49.23 to 35.85 ms; actual speech-probability-weighted updates remain adaptive.",
+          "Vwin 15 to 8, with Nwin fixed at 8, reduces nominal minimum history from 960 to 512 ms.",
+          "At 31.25 Hz FFT spacing, 93.75 through 7875 Hz are the retained FFT-bin centers within the selected BPF01 75 through 7900 Hz passband.",
+          "Keep all SNR floors, probability thresholds, tone/broad flags and nonstat mode at author defaults; apply one profile to all noises/SNRs."
+        ]
+      }
+    }
+  }
+}

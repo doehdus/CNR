@@ -45,10 +45,11 @@ test('SS·Wiener 후처리 화면은 4단계 비교를 제거하고 조건별 �
   assert.doesNotMatch(html, /SS 01과 SS 02 출력을 선택해 듣고 비교|Wiener 01과 Wiener 02 출력을 선택해 듣고 비교/);
 });
 
-test('청취평가 참가자 화면(QR/URL)은 모바일·PC 반응형이며 본 홈페이지 이동 링크가 없다', async () => {
+test('청취평가 화면은 반응형이며 새 그룹 화면은 홈페이지 현황으로 돌아간다', async () => {
   for (const file of ['survey.html', 'prefilter-survey.html', 'listening-study.html']) {
     const html = await readFile(new URL(`../../src/listening-test/${file}`, import.meta.url), 'utf8');
     assert.match(html, /name="viewport"/);
-    assert.doesNotMatch(html, /href=["'](?:\.\/|#|\.\.\/|\/website\/|index\.html)/i);
+    if(file==='listening-study.html')assert.match(html,/href="\/website\/#listening-test"/);
+    else assert.doesNotMatch(html, /href=["'](?:\.\/|#|\.\.\/|\/website\/|index\.html)/i);
   }
 });

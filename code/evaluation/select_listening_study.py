@@ -14,16 +14,23 @@ def select(root=ROOT):
     config = json.loads((root / 'code/config/listening_study.json').read_text(encoding='utf-8'))
     catalog = json.loads((root / 'website/public/dataset/audio/catalog.json').read_text(encoding='utf-8'))
     files = {row['path']: row for row in catalog['files']}
-    with (root / config['post_evaluation']).open(encoding='utf-8-sig', newline='') as stream:
-        metrics = {(r['prefilter'], r['candidate'], r['noise'], int(r['snr_db']), r['statement']): r for r in csv.DictReader(stream)}
+    fixed = config.get('playback_order') == 'group-fixed-v1'
+    configurable = config.get('version') == 3
+    if configurable and (not fixed or config.get('metrics_policy') != 'not-linked'):
+        raise ValueError('Configurable studies require fixed order and unlinked metrics.')
+    metrics = {}
+    if not fixed:
+        with (root / config['post_evaluation']).open(encoding='utf-8-sig', newline='') as stream:
+            metrics = {(r['prefilter'], r['candidate'], r['noise'], int(r['snr_db']), r['statement']): r for r in csv.DictReader(stream)}
     groups, missing = [], []
-    for group_index in range(5):
+    for group_index in range(len(config['groups']) if configurable else 5):
         trials = []
-        for sentence, noise, snr, assignment in config['rows']:
-            processing = assignment[group_index]
+        source_rows = config['groups'][group_index]['trials'] if fixed else config['rows']
+        for position, (sentence, noise, snr, assignment) in enumerate(source_rows, 1):
+            processing = assignment if fixed else assignment[group_index]
             method = config['methods'][processing]
             pre, post = method['prefilter_id'], method['postfilter_id']
-            prefix = f'outputs/{pre}_{post}' if post else f'outputs/{pre}' if pre else 'data/mixed'
+            prefix = method['audio_prefix'] if configurable else f'outputs/{pre}_{post}' if post else f'outputs/{pre}' if pre else 'data/mixed'
             audio_path = f'{prefix}/{noise}/snr{snr:02d}/{sentence}.wav'
             entry = files[audio_path]
             target = root / 'website/public/dataset/audio' / audio_path
@@ -43,26 +50,43 @@ def select(root=ROOT):
                        prefilter_id=pre, postfilter_id=post, sha256=entry['sha256'], size=entry['size'],
                        duration_seconds=duration, stoi=float(measured['stoi']) if measured else None,
                        estoi=float(measured['estoi']) if measured else None,
-                       metric_source=config['post_evaluation'] if post else None)
+                       metric_source=config['post_evaluation'] if post and not fixed else None)
+            if fixed:
+                row['position'] = position
+            if configurable:
+                row['trial_id'] = f'g{group_index + 1}-{position}-{sentence}'
             if measured is None:
                 missing.append(audio_path)
             trials.append(row)
-        if len(trials) != 12 or len({r['sentence_id'] for r in trials}) != 12:
-            raise ValueError('Each group requires twelve distinct sentences.')
-        if Counter(r['noise_type'] for r in trials) != dict(single=4, complex=4, changing=4):
-            raise ValueError('Noise distribution differs.')
-        if Counter(r['snr'] for r in trials) != {0: 3, 5: 3, 10: 3, 20: 3}:
-            raise ValueError('SNR distribution differs.')
-        if sorted(Counter(r['processing_id'] for r in trials).values()) != [2, 2, 2, 3, 3]:
-            raise ValueError('Processing distribution differs.')
+        expected = len(source_rows) if configurable else 10 if fixed else 12
+        if not expected or len(trials) != expected or (not configurable and len({r['sentence_id'] for r in trials}) != expected):
+            raise ValueError('Each group requires the approved number of distinct sentences.')
+        if fixed:
+            if config['groups'][group_index]['id'] != str(group_index + 1) or any(r['processing_id'] not in (config['methods'] if configurable else 'ABDE') for r in trials):
+                raise ValueError('Fixed group or processing differs.')
+        else:
+            if Counter(r['noise_type'] for r in trials) != dict(single=4, complex=4, changing=4):
+                raise ValueError('Noise distribution differs.')
+            if Counter(r['snr'] for r in trials) != {0: 3, 5: 3, 10: 3, 20: 3}:
+                raise ValueError('SNR distribution differs.')
+            if sorted(Counter(r['processing_id'] for r in trials).values()) != [2, 2, 2, 3, 3]:
+                raise ValueError('Processing distribution differs.')
         groups.append(dict(id=str(group_index + 1), trials=trials))
     all_trials = [r for g in groups for r in g['trials']]
-    if Counter(r['processing_id'] for r in all_trials) != dict.fromkeys('ABCDE', 12):
+    if not fixed and Counter(r['processing_id'] for r in all_trials) != dict.fromkeys('ABCDE', 12):
         raise ValueError('Expected twelve selected WAVs per method.')
-    return dict(version=1, study_id=config['study_id'], planned_audio_count=60,
-                actual_audio_count=len(all_trials), groups=groups, missing_metrics=missing,
+    unique = len({r['audio_id'] for r in all_trials})
+    result = dict(version=3 if configurable else 2 if fixed else 1, study_id=config['study_id'], planned_audio_count=unique if fixed else 60,
+                actual_audio_count=unique if fixed else len(all_trials), groups=groups, missing_metrics=missing,
                 questionnaire_version=config['questionnaire_version'], scale_version=config['scale_version'],
                 limitations=config['limitations'])
+    if fixed:
+        result.pop('missing_metrics')
+        result.update(playback_order=config['playback_order'], metrics_policy=config['metrics_policy'],
+                      planned_assignment_count=len(all_trials) if configurable else 50, actual_assignment_count=len(all_trials))
+    if configurable:
+        result.update(methods=config['methods'], title=config.get('title', '청취평가'))
+    return result
 
 
 def write_selection(root=ROOT):
@@ -91,7 +115,10 @@ if __name__ == '__main__':
         print(write_selection())
         raise SystemExit(0)
     result = select()
-    print(json.dumps(dict(study_id=result['study_id'], verified_audio=result['actual_audio_count'],
-                         groups=[dict(id=g['id'], trials=len(g['trials'])) for g in result['groups']],
-                         missing_metric_audio_count=len(result['missing_metrics']),
-                         missing_metrics=result['missing_metrics']), ensure_ascii=False, indent=2))
+    summary = dict(study_id=result['study_id'], verified_audio=result['actual_audio_count'],
+                   groups=[dict(id=g['id'], trials=len(g['trials'])) for g in result['groups']])
+    if result.get('metrics_policy') == 'not-linked':
+        summary.update(assigned_slots=result['actual_assignment_count'], metrics_policy='not-linked')
+    else:
+        summary.update(missing_metric_audio_count=len(result['missing_metrics']), missing_metrics=result['missing_metrics'])
+    print(json.dumps(summary, ensure_ascii=False, indent=2))

@@ -1,0 +1,62 @@
+
+% CNR compatibility additions. Author algorithm above remains byte-identical.
+% wavread was removed from modern MATLAB. Suppress only the local GUI calls.
+function [y, Fs] = wavread(fin, selection)
+info = audioinfo([fin '.wav']);
+Fs = info.SampleRate;
+if ischar(selection) && strcmp(selection, 'size')
+    y = [info.TotalSamples, info.NumChannels];
+else
+    [y, Fs] = audioread([fin '.wav'], [1 selection]);
+end
+
+function handle = waitbar(varargin)
+handle = [];
+
+function close(handle)
+assert(isempty(handle), 'Only the suppressed progress bar may be closed.');
+
+function count = fwrite(fid, values, precision)
+% Observe floating point headroom before the author's int16 conversion.
+global CNR_OMLSA_IO
+assert(strcmp(precision, 'int16'));
+samples = values;
+if CNR_OMLSA_IO.first_write
+    samples = samples(23:end); % The first 22 int16 words are the RIFF header.
+    CNR_OMLSA_IO.first_write = false;
+end
+assert(all(isfinite(samples)), 'Nonfinite author output.');
+CNR_OMLSA_IO.sample_count = CNR_OMLSA_IO.sample_count + numel(samples);
+CNR_OMLSA_IO.peak = max(CNR_OMLSA_IO.peak, max(abs(samples)) / 2^15);
+CNR_OMLSA_IO.overflow_samples = CNR_OMLSA_IO.overflow_samples + ...
+    sum(samples < -32768 | samples > 32767);
+assert(CNR_OMLSA_IO.overflow_samples == 0, ...
+    'PCM16 overflow: stop without automatic attenuation or clipping.');
+count = builtin('fwrite', fid, values, precision);
+
+function w = hamming(n)
+% Legacy symmetric Hamming, evaluated by half and mirrored (pre-cospi MATLAB).
+global CNR_OMLSA_IO
+half = ceil(n/2);
+x = (0:half-1)' / (n-1);
+w = 0.54 - 0.46*cos(2*pi*x);
+if rem(n,2)
+    w = [w; w(end-1:-1:1)];
+else
+    w = [w; w(end:-1:1)];
+end
+CNR_OMLSA_IO.windows.(['hamming' num2str(n)]) = w;
+
+function w = hanning(n)
+% Legacy MATLAB hanning has nonzero endpoints: hann(n+2), without its zeros.
+% It must not be replaced with hann(n), whose endpoints are zero.
+global CNR_OMLSA_IO
+half = ceil(n/2);
+x = (1:half)' / (n+1);
+w = 0.5 - 0.5*cos(2*pi*x);
+if rem(n,2)
+    w = [w; w(end-1:-1:1)];
+else
+    w = [w; w(end:-1:1)];
+end
+CNR_OMLSA_IO.windows.(['hanning' num2str(n)]) = w;

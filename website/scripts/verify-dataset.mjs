@@ -181,10 +181,10 @@ try {
   const selected = study.groups.flatMap(g => g.trials);
   for (const row of selected) {
     if (fingerprints[row.audio_path] !== row.sha256) throw Error('Selected listening audio fingerprint differs.');
-    if (row.postfilter_id) {
+    if (row.postfilter_id && study.metrics_policy !== 'not-linked') {
       const measured = paperStudy?.post_evaluation.conditions.find(r => r.output_path === row.audio_path);
       if (!measured || measured.stoi !== row.stoi || measured.estoi !== row.estoi) throw Error('Selected listening scores differ from completed per-file metrics.');
     }
   }
-  console.log('Verified listening study: 60 WAVs, 24 measured + 36 NULL, five fixed groups.');
+  console.log(`Verified listening study: ${selected.length} assigned slots, ${new Set(selected.map(r=>r.audio_id)).size} WAVs, ${study.playback_order || 'participant order'}.`);
 } catch (error) { if (error.code !== 'ENOENT') throw error; }

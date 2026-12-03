@@ -395,21 +395,30 @@
       <div>
         <div class="eyebrow accent">14 / SUBJECTIVE LISTENING EVALUATION</div>
         <h1>청취평가</h1>
-        <p>확정된 60개 음원을 5그룹으로 나눠 주요단어 정답률·음성 자연스러움·소음 정도를 평가합니다. 각 참가자는 중복 문장 없이 12개 음원을 평가하며 필요하면 횟수 제한 없이 다시 들을 수 있습니다.</p>
+        <p>정해진 그룹별 배정표의 순서대로 주요단어 정답률·음성 자연스러움·소음 정도를 평가합니다. 그룹 번호를 눌러 청취평가 페이지로 이동합니다. 현황과 결과는 이 섹터에서 확인하며 필요하면 횟수 제한 없이 다시 들을 수 있습니다.</p>
       </div>
-      <span class="status-tag ready" role="status">5그룹 · 60음원 배정 완료</span>
+      <span class="status-tag ready" role="status">그룹별 순서 고정</span>
     </div>
-    <div class="panel">
-      <div class="panel-heading"><h2>새 청취평가 설계 및 참가자 화면 격리</h2><span class="small-pill">모바일 · PC 겸용</span></div>
-      <p class="microcopy">새 참가자는 <code>listening-study.html?group=1</code>부터 <code>group=5</code>까지의 전용 URL·QR로 접속합니다. 처리 방식·파일명·조건·객관 지표·정답은 참가자 화면에 공개하지 않습니다. 기존 <code>survey.html</code>·<code>prefilter-survey.html</code> 설문과 응답은 별도로 보존합니다.</p>
-      <ol class="evaluation-steps">
-        <li><strong>음원 배정 완료</strong><span>Mixture · BPF01 · BPF02 · BPF01+SS01 · BPF01+Wiener01</span></li>
-        <li><strong>전용 URL · QR 접속</strong><span>모바일·데스크톱 반응형 질문지 자동 맞춤</span></li>
-        <li><strong>핵심정보 이해도 측정</strong><span>기존 객관식 4문항 · 보기 선택 원응답 보존</span></li>
-        <li><strong>5단계 주관 평가</strong><span>소음 방해 정도 · 음성 자연스러움 수집</span></li>
-      </ol>
-      <div class="button-row"><a class="button primary" href="listening-study.html?group=1">그룹 1 참여</a><a class="button primary" href="listening-study.html?group=2">그룹 2 참여</a><a class="button primary" href="listening-study.html?group=3">그룹 3 참여</a><a class="button primary" href="listening-study.html?group=4">그룹 4 참여</a><a class="button primary" href="listening-study.html?group=5">그룹 5 참여</a><a class="button secondary" href="listening-study-admin.html">새 청취평가 현황·분석·QR</a></div>
-      <p class="microcopy">후처리 24개만 STOI·ESTOI를 연결하며 나머지 36개는 미측정(NULL)입니다. 객관·주관 지표 상관분석은 측정된 후처리 음원별 응답 평균만 사용합니다. 참여 인원은 미정입니다.</p>
+    <div id="listening-study-dashboard">
+<p id="study-description">5그룹 × 10개 고정 배정 · 고유 음원 48개. 주요단어 정답률·음성 자연스러움·소음 정도를 수집합니다. 객관 지표는 연결하지 않습니다.</p>
+<p><a href="/website/?study=five-methods-20261128-v2#listening-test">이전 12개 평가 기록</a></p>
+<section class="panel"><h2>그룹 번호로 청취평가 이동</h2><div id="links" class="prefilter-group-links"></div></section>
+<div class="button-row"><button id="refresh" class="button secondary" type="button">현황 새로고침</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<section class="panel"><h2>분석 범위</h2><div class="filter-row"><label>참가자<select id="completed"><option value="0">제출된 응답 전체 · 미완료 포함</option><option value="1">그룹 평가 완료자만</option></select></label><label>재생 규칙<select id="playback-policy"><option value="repeat-allowed-v1">현재 · 반복 청취 허용</option><option value="single-play-v1">이전 · 1회 재생</option><option value="all">전체 · 규칙 혼재</option></select></label><label>소음<select id="noise"><option value="all">전체</option><option value="single">single</option><option value="complex">complex</option><option value="changing">changing</option></select></label><label>SNR<select id="snr"><option value="all">전체</option><option>0</option><option>5</option><option>10</option><option>20</option></select></label><label>문장 종류<select id="category"><option value="all">전체</option><option value="instruction">instruction</option><option value="warning">warning</option></select></label></div>
+<p>참여 인원은 등록된 참가자 수, 유효 응답 수는 아래 두 결과 표에 포함되는 저장 응답 수입니다. 평가 음원 수는 고정 배정 수입니다. 각 음원의 응답 평균을 먼저 구한 뒤 고유 음원을 동일 가중으로 요약합니다. 상관분석의 표본 수도 응답자가 아닌 음원 수입니다. 기존 핵심정보 4문항의 4지선다+모르겠음과 정답표를 그대로 사용하고 선택한 보기의 원응답을 보존합니다.</p></section>
+<section class="panel listening-results-summary"><h2>청취평가 응답 현황</h2><div id="counts"></div><div id="groups" class="table-scroll"></div></section>
+<section class="panel listening-results-summary"><h2>처리 방식별 청취 결과</h2><div id="methods" class="table-scroll"></div><p>핵심정보 전달률은 객관식 4문항의 정답률입니다. 두 평점은 1~5점이며 높을수록 자연스럽고 소음 방해가 적습니다.</p></section>
+<details class="panel"><summary>연구자 관리</summary><div class="button-row"><a class="button secondary" href="/signin-with-chatgpt?return_to=/website/listening-study-admin.html">연구자 로그인</a><button id="initialize" class="button primary" type="button">이 계정으로 평가 관리 시작</button><button id="open-management" class="button secondary" type="button">관리 기능 열기</button></div>
+<p>처음 관리 시작 시 로그인한 계정에 연결됩니다. 같은 브라우저의 관리 키를 보존해 주세요. 다른 계정이나 관리 키로는 원응답을 조회할 수 없습니다.</p>
+</details>
+<div id="private-results" hidden>
+<section class="panel"><h2>그룹별 배정표 · 고정 순서</h2><div id="assignment-order" class="table-scroll"></div></section>
+<details class="panel"><summary>세부 분석 · 점수 분포</summary><section class="panel"><h2>처리 방식별 응답 수·분포</h2><div id="method-distributions" class="table-scroll"></div></section><section class="panel"><h2>세부 조건별 비교</h2><div id="breakdowns" class="table-scroll"></div></section><section class="panel"><h2>Mixture·BPF01 대비 변화</h2><p>같은 문장·소음·SNR에 양쪽 응답 평균이 있을 때만 차이를 계산합니다. 대응 응답이 없는 조건의 변화량은 표시하지 않습니다.</p><div id="deltas" class="table-scroll"></div></section><section class="panel"><h2>정답률·주관 평가 관계</h2><p>주요단어 정답률과 주관 척도 간 관계는 대응 응답이 있는 고유 음원별 평균을 사용합니다. 상관계수는 동점을 고려한 Spearman ρ입니다.</p><div id="correlations" class="table-scroll"></div></section><section class="panel"><h2>음원별 응답 수·평균</h2><div id="audio-results" class="table-scroll"></div></section></details>
+<section class="panel"><h2>다운로드 · 원응답 보존</h2><div class="button-row"><button id="manifest-csv" class="button secondary" type="button">선정 배정표 CSV</button><button id="raw-csv" class="button secondary" type="button">원응답 CSV</button><button id="analysis-csv" class="button secondary" type="button">분석 결과 CSV</button><button id="backup" class="button secondary" type="button">응답·검토 이력 JSON 백업</button></div><p>원응답과 선택지 순서·재생 완료 횟수·검토 이력을 보존합니다. 객관 평가 결과와 별도로 관리합니다.</p></section>
+<details class="panel"><summary>원응답 · 수동 검토</summary><section class="panel"><h2>원응답·주요단어 수동 검토</h2><div id="review"></div></section></details>
+<details class="panel"><summary>설계상 한계</summary><section class="panel"><h2>설계상 한계</h2><ul id="limitations"></ul></section></details>
+</div>
     </div>
 
     <details class="panel">

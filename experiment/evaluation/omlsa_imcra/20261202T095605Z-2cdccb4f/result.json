@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "status": "completed",
+  "evaluation_run_id": "20261202T095605Z-2cdccb4f",
+  "processing_run_id": "20261202T095055Z-aff6ed5e",
+  "processing_result": "experiment/post/omlsa_imcra/bpf01/20261202T095055Z-aff6ed5e/result.json",
+  "processing_result_sha256": "8df498ff0e2a2f75b86253c27ee74d7117b622856f4976e28647bebaddde4d5d",
+  "tool_version": "pystoi/0.4.1; numpy/2.5.4; scipy/1.18.1; soundfile/0.13.1; cnr/2",
+  "planned_processed_wavs": 144,
+  "actual_processed_wavs": 144,
+  "planned_processed_score_values": 288,
+  "actual_processed_score_values": 288,
+  "planned_baseline_score_values": 288,
+  "actual_baseline_score_values": 288,
+  "planned_groups": 12,
+  "actual_groups": 12,
+  "overall": {
+    "stoi_mean": 0.8023361816997945,
+    "estoi_mean": 0.6292486584214566,
+    "baseline_stoi_mean": 0.7948329244141132,
+    "baseline_estoi_mean": 0.5941859675996125,
+    "delta_stoi_mean": 0.007503257285681211,
+    "delta_estoi_mean": 0.03506269082184411
+  },
+  "method": {
+    "sample_rate_hz": 16000,
+    "reference": "registered unfiltered Clean reference",
+    "alignment": "one ±0.5s absolute cross-correlation delay from BPF01, reused for OM-LSA",
+    "interval": "same complete Clean overlap present in both BPF01 and author output; no tail padding",
+    "score": "raw pystoi 0.4.1 STOI/ESTOI; paired BPF baseline freshly computed on the same interval"
+  },
+  "artifacts": {
+    "conditions.csv": {
+      "size": 88119,
+      "sha256": "83cf165b3ac8ef8fc1b0f72d8be76c3cffe7c526f7c7a8c0c744ab48f91732cb"
+    },
+    "group_summary.csv": {
+      "size": 1705,
+      "sha256": "09140b91c8e452a83604426df399069be71888203987cb373eaddb8d08ab875b"
+    },
+    "code/evaluation/calculate_metrics.py": {
+      "size": 33000,
+      "sha256": "54f6cafc1c766c1be2b7ffd0660e894904b46c41d309d09b6740ed1a9c5eec9e"
+    },
+    "code/evaluation/omlsa_metrics.py": {
+      "size": 10759,
+      "sha256": "3d4fb22c36f0b8ebec529adb8d5cb1b14c333f0447a9d0c704cc6609a483830e"
+    },
+    "code/evaluation/post_metrics.py": {
+      "size": 15832,
+      "sha256": "9c0f78bbcb878c4dab27a7d4876dd2ef7303e7e8de99ce4329556210cf4c26ee"
+    }
+  },
+  "selection_evaluation_split": null,
+  "interpretation": "Same 12 statements and 144 mixture conditions used for BPF selection; not independent final evaluation."
+}

@@ -478,7 +478,47 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--wiener-run-id", help="--wiener-fixed에 사용할 명시적인 완료 처리 회차 ID입니다.")
     parser.add_argument("--post-candidates", action="store_true", help="완료된 Butterworth→SS·Wiener 8개 조합의 STOI·ESTOI를 계산합니다.")
     parser.add_argument("--ss-run-id", help="--post-candidates에 사용할 명시적인 SS 완료 회차 ID입니다.")
+    parser.add_argument("--omlsa-imcra", action="store_true", help="완료된 BPF01→저자 OM-LSA+IMCRA 144개와 동일 구간 BPF 기준 지표를 계산합니다.")
+    parser.add_argument("--omlsa-run-id", help="명시적인 OM-LSA+IMCRA 완료 처리 회차 ID입니다.")
+    parser.add_argument("--omlsa-compare", action="store_true", help="OM_LSA_IMCRA01·02를 동일 구간에서 대응 비교합니다.")
+    parser.add_argument("--omlsa01-result", help="01의 명시적인 프로젝트 상대 result.json 경로입니다.")
+    parser.add_argument("--omlsa02-result", help="02의 명시적인 프로젝트 상대 result.json 경로입니다.")
     args = parser.parse_args(argv)
+    if args.omlsa_compare:
+        if (not args.omlsa01_result or not args.omlsa02_result or args.omlsa_imcra or args.omlsa_run_id
+                or args.post_candidates or args.wiener_fixed or args.prefilter_bpf
+                or args.ss_run_id or args.wiener_run_id or args.algorithm
+                or args.sample_rate != DEFAULT_SAMPLE_RATE or args.max_delay_seconds != DEFAULT_MAX_DELAY_SECONDS
+                or args.root.resolve() != PROJECT_ROOT or args.output_dir.resolve() != DEFAULT_OUTPUT_DIR
+                or args.manifest.resolve() != DEFAULT_MANIFEST):
+            parser.error('--omlsa-compare requires explicit 01/02 results and the fixed 16kHz, ±0.5s paired method.')
+        from .omlsa_comparison import generate as compare_omlsa
+        try:
+            result = compare_omlsa(args.omlsa01_result, args.omlsa02_result)
+        except (ValueError, OSError, KeyError) as error:
+            print(json.dumps({'status':'error', 'message':str(error)},ensure_ascii=False),file=sys.stderr)
+            return 1
+        print(json.dumps(result,ensure_ascii=False))
+        return 0
+    if args.omlsa01_result or args.omlsa02_result:
+        parser.error('--omlsa01-result/--omlsa02-result are only used with --omlsa-compare.')
+    if args.omlsa_imcra:
+        if (not args.omlsa_run_id or args.post_candidates or args.wiener_fixed or args.prefilter_bpf
+                or args.ss_run_id or args.wiener_run_id or args.algorithm
+                or args.sample_rate != DEFAULT_SAMPLE_RATE or args.max_delay_seconds != DEFAULT_MAX_DELAY_SECONDS
+                or args.root.resolve() != PROJECT_ROOT or args.output_dir.resolve() != DEFAULT_OUTPUT_DIR
+                or args.manifest.resolve() != DEFAULT_MANIFEST):
+            parser.error('--omlsa-imcra requires --omlsa-run-id and the fixed 16kHz, ±0.5s paired method.')
+        from .omlsa_metrics import generate as generate_omlsa
+        try:
+            result = generate_omlsa(args.omlsa_run_id)
+        except (ValueError, OSError, KeyError) as error:
+            print(json.dumps({'status': 'error', 'message': str(error)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
+    if args.omlsa_run_id:
+        parser.error('--omlsa-run-id is only used with --omlsa-imcra.')
     if args.post_candidates:
         if (not args.ss_run_id or not args.wiener_run_id or args.wiener_fixed
                 or args.prefilter_bpf or args.algorithm

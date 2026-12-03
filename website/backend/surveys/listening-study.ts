@@ -1,5 +1,5 @@
 import snapshot from '../../.sites-runtime/backend/listening-study.json' with { type: 'json' };
-import { validateStudy, analyzeStudy } from '../../shared/research/listening-study.js';
+import { validateStudy, analyzeStudy, studyTrialCount, studyGroup, studyMetadata } from '../../shared/research/listening-study.js';
 import { PREFILTER_QUESTIONS } from './prefilter-questions.ts';
 import { prefilterQuestions } from './prefilter.ts';
 import { hashToken, SurveyError } from './model.ts';
@@ -16,17 +16,17 @@ async function body(request: Request) {
   if (new TextEncoder().encode(text).length > 16000) throw new SurveyError(413, '입력이 너무 큽니다.');
   try { return JSON.parse(text); } catch { throw new SurveyError(400, '입력 형식을 확인하세요.'); }
 }
-function ordered(assignment: any, person: Person) { return JSON.parse(person.order_json).map((index: number) => assignment.groups[Number(person.group_id) - 1].trials[index]); }
+function ordered(assignment: any, person: Person) { return JSON.parse(person.order_json).map((index: number) => studyGroup(assignment,person.group_id).trials[index]); }
 async function current(db: D1Database, assignment: any, person: Person) {
   const row = await db.prepare('SELECT COUNT(*) AS n FROM listening_responses WHERE participant_id=?').bind(person.id).first<{n: number}>();
-  const index = row?.n || 0;
-  if(index<12)await db.prepare('INSERT OR IGNORE INTO listening_plays (participant_id,trial_index,ticket,started_at) VALUES (?,?,?,?)').bind(person.id,index,crypto.randomUUID(),new Date().toISOString()).run();
-  const play = index < 12 ? await db.prepare('SELECT * FROM listening_plays WHERE participant_id=? AND trial_index=?').bind(person.id, index).first<Play>() : null;
+  const index = row?.n || 0, total = studyTrialCount(assignment, person.group_id);
+  if(index<total)await db.prepare('INSERT OR IGNORE INTO listening_plays (participant_id,trial_index,ticket,started_at) VALUES (?,?,?,?)').bind(person.id,index,crypto.randomUUID(),new Date().toISOString()).run();
+  const play = index < total ? await db.prepare('SELECT * FROM listening_plays WHERE participant_id=? AND trial_index=?').bind(person.id, index).first<Play>() : null;
   const finished=await db.prepare('SELECT COUNT(*) AS n FROM listening_completed_plays WHERE participant_id=? AND trial_index=?').bind(person.id,index).first<{n:number}>();
-  return { participant_id: person.participant_code, group: person.group_id, current_index: index, total: 12, completed: index === 12,
+  return { study_id: assignment.study_id, participant_id: person.participant_code, group: person.group_id, current_index: index, total, completed: index === total,
     playback_count: finished?.n || (play?.ended_at?1:0), playback_completed: Boolean(play?.ended_at),
-    audio_url: play ? '/api/listening-study/audio/' + play.ticket : null,
-    ...(play?.ended_at ? {questions:prefilterQuestions(person,index,ordered(assignment,person)[index].sentence_id)} : {}) };
+    audio_url: play ? '/api/listening-study/audio/' + play.ticket + '?study=' + encodeURIComponent(assignment.study_id) : null,
+    ...(play && (assignment.version >= 2 || play.ended_at) ? {questions:prefilterQuestions(person,index,ordered(assignment,person)[index].sentence_id)} : {}) };
 }
 async function findPerson(request: Request, db: D1Database, id: string, group: string, token?: string) {
   const hash = await hashToken(checkedToken(token || bearer(request)));
@@ -55,11 +55,27 @@ async function records(db: D1Database, assignment: any) {
 export async function listeningStudyRequest(request: Request, db: D1Database, assets: Fetcher | undefined, available: () => Promise<AvailableAudio>, provided: unknown = snapshot): Promise<Response> {
   try {
     if (!provided) throw new SurveyError(503, '새 청취평가를 준비 중입니다.');
-    const assignment = validateStudy(provided), id = assignment.study_id, url = new URL(request.url), path = url.pathname;
+    const url = new URL(request.url), path = url.pathname, requested = url.searchParams.get('study');
+    let source: any = provided;
+    if (requested && requested !== source.study_id) {
+      const archived = await db.prepare('SELECT snapshot FROM listening_studies WHERE id=?').bind(requested).first<{snapshot:string}>();
+      if (!archived) throw new SurveyError(404, '평가 회차를 찾지 못했습니다.');
+      source = JSON.parse(archived.snapshot).assignment;
+    }
+    const assignment = validateStudy(source), id = assignment.study_id;
     const content = JSON.stringify({assignment, keywords:Object.fromEntries(Object.entries(PREFILTER_QUESTIONS).map(([key,questions])=>[key,questions.map(q=>q.correct)]))}), fingerprint = await hashToken(content);
     await db.prepare('INSERT OR IGNORE INTO listening_studies (id,fingerprint,snapshot,created_at) VALUES (?,?,?,?)').bind(id, fingerprint, content, new Date().toISOString()).run();
     const frozen = await db.prepare('SELECT fingerprint FROM listening_studies WHERE id=?').bind(id).first<{fingerprint: string}>();
     if (frozen?.fingerprint !== fingerprint) throw new SurveyError(503, '배정 자료가 기존 회차와 다릅니다. 새 버전으로 진행해 주세요.');
+    if (path === '/api/listening-study/info' && request.method === 'GET') return json({study:studyMetadata(assignment)});
+    if (path === '/api/listening-study/summary' && request.method === 'GET') {
+      const data=await records(db,assignment);
+      const filters={noise:url.searchParams.get('noise'),snr:url.searchParams.get('snr'),category:url.searchParams.get('category'),playback_policy:url.searchParams.get('playback_policy')};
+      const result=analyzeStudy(assignment,data.participants,data.responses,url.searchParams.get('completed')==='1',filters);
+      const {participants,completed,responses,included_responses,completed_only,groups,methods}=result;
+      return json({study:studyMetadata(assignment),analysis:{participants,completed,responses,included_responses,completed_only,groups,
+        methods:methods.map(({id,response_count,keyword_accuracy,naturalness_score,noise_score,naturalness_distribution,noise_distribution})=>({id,response_count,keyword_accuracy,naturalness_score,noise_score,naturalness_distribution,noise_distribution}))}});
+    }
     if (path === '/api/listening-study/control' && request.method === 'POST') {
       const user = request.headers.get('oai-authenticated-user-id');
       if (!user) throw new SurveyError(401, '연구자 계정으로 로그인해 주세요.');
@@ -88,7 +104,7 @@ export async function listeningStudyRequest(request: Request, db: D1Database, as
       return json({assignment, keyword_answers:Object.fromEntries(Object.entries(PREFILTER_QUESTIONS).map(([id,questions])=>[id,questions.map(q=>q.correct)])), participants: data.participants.map(({token_hash, order_json, ...p}) => ({...p, playback_order: JSON.parse(order_json)})), responses: data.responses,
         analysis: analyzeStudy(assignment, data.participants, data.responses, url.searchParams.get('completed') === '1')});
     }
-    const match = path.match(/^\/api\/listening-study\/groups\/([1-5])\/(join|state|start|finish|response)$/);
+    const match = path.match(/^\/api\/listening-study\/groups\/([1-9][0-9]*)\/(join|state|start|finish|response)$/);
     const audio = path.match(/^\/api\/listening-study\/audio\/([a-f0-9-]{36})$/);
     if (audio && ['GET','HEAD'].includes(request.method)) {
       // The opaque ticket is a capability for this participant's current trial.
@@ -108,15 +124,16 @@ export async function listeningStudyRequest(request: Request, db: D1Database, as
     }
     if (!match) throw new SurveyError(404, '평가 참여 주소를 확인하세요.');
     const [,group,action] = match;
+    if(!studyGroup(assignment,group))throw new SurveyError(404,'평가 그룹을 확인하세요.');
     if (action === 'join' && request.method === 'POST') {
       const input = await body(request), token = checkedToken(input.token);
       const files = await available();
-      for (const trial of assignment.groups[Number(group)-1].trials) if (files.get(trial.audio_path)?.sha256 !== trial.sha256) throw new SurveyError(503, '배정 음원 지문이 달라 평가를 시작할 수 없습니다.');
+      for (const trial of studyGroup(assignment,group).trials) if (files.get(trial.audio_path)?.sha256 !== trial.sha256) throw new SurveyError(503, '배정 음원 지문이 달라 평가를 시작할 수 없습니다.');
       const hash = await hashToken(token), existing = await db.prepare('SELECT * FROM listening_participants WHERE study_id=? AND token_hash=?').bind(id,hash).first<Person>();
       if (existing && existing.group_id !== group) throw new SurveyError(409, '이미 참여한 그룹의 링크에서 평가를 이어가 주세요.');
       const code = existing?.participant_code || 'P-' + hash.slice(0,20).toUpperCase();
-      const order = Array.from({length:12},(_,i)=>i);
-      for (let i=11;i>0;i--) { const j=crypto.getRandomValues(new Uint32Array(1))[0] % (i+1); [order[i],order[j]]=[order[j],order[i]]; }
+      const order = Array.from({length:studyTrialCount(assignment,group)},(_,i)=>i);
+      for (let i=assignment.playback_order === 'group-fixed-v1' ? 0 : order.length-1;i>0;i--) { const j=crypto.getRandomValues(new Uint32Array(1))[0] % (i+1); [order[i],order[j]]=[order[j],order[i]]; }
       await db.prepare('INSERT OR IGNORE INTO listening_participants (id,study_id,participant_code,group_id,token_hash,order_json,joined_at) VALUES (?,?,?,?,?,?,?)').bind(crypto.randomUUID(),id,code,group,hash,JSON.stringify(order),new Date().toISOString()).run();
       return json(await current(db,assignment,await findPerson(request,db,id,group,token)));
     }
@@ -124,7 +141,7 @@ export async function listeningStudyRequest(request: Request, db: D1Database, as
     if (action === 'state' && request.method === 'GET') return json(await current(db,assignment,person));
     if (request.method !== 'POST') throw new SurveyError(405, '지원하지 않는 요청입니다.');
     const input = await body(request), index = input.trial_index;
-    if (!Number.isInteger(index) || index < 0 || index > 11) throw new SurveyError(400, '평가 순서를 확인하세요.');
+    if (!Number.isInteger(index) || index < 0 || index >= studyTrialCount(assignment,group)) throw new SurveyError(400, '평가 순서를 확인하세요.');
     const state = await current(db,assignment,person);
     if (action === 'start') {
       if (state.current_index !== index) throw new SurveyError(409, '현재 음원에서 재생해 주세요.');
