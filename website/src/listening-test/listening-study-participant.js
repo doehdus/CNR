@@ -29,7 +29,11 @@ function render() {
   const changed=screen!==renderedScreen;renderedScreen=screen;
   const startScreen=()=>{if(!changed)return;
     const title=state?$(state.completed?'#complete-title':'#trial-title'):null;
-    title?.focus({preventScroll:true});window.scrollTo({top:0,left:0,behavior:'instant'});
+    title?.focus({preventScroll:true});
+    const resetScroll=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
+    resetScroll();
+    // Reapply after the new questions render so the browser cannot retain the old answer position.
+    window.requestAnimationFrame(()=>{if(renderedScreen===screen)resetScroll();});
   };
   if(!state){startScreen();return;}
   $('#progress-bar').max=state.total;

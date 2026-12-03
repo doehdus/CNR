@@ -20,3 +20,4 @@
 #listening-study-dashboard #links svg {display:block;width:100%;max-width:220px;margin:12px auto}
 #listening-study-dashboard #links input {width:100%;box-sizing:border-box;font-size:.875rem;margin-top:12px}
 #listening-study-dashboard [hidden] {display:none!important}
+html.listening-study-page{overflow-anchor:none;scroll-behavior:auto}

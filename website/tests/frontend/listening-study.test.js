@@ -17,8 +17,8 @@ async function fixture(t,{index=0,joined=false}={}){
  const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);};
  get('#answer-form').append(get('#key-questions'),get('#scales'));
  const study='fixed-groups-20261129-v1',storage=new Map([[study+'-participant',JSON.stringify({token:'a'.repeat(64),joined})]]);
- const scrolls=[];
- const globals={window:{history:{scrollRestoration:'auto'},scrollTo:options=>scrolls.push(options)},document:{querySelector:get,createElement:tag=>new Element(tag)},location:{href:'https://test.local/website/listening-study.html?group=1'},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},FormData:class{constructor(form){this.values=new Map(walk(form).filter(n=>n.checked).map(n=>[n.name,n.value]));}get(k){return this.values.get(k)||null;}}};
+ const scrolls=[],frames=[];
+ const globals={window:{history:{scrollRestoration:'auto'},scrollY:0,scrollTo:options=>{scrolls.push(options);globals.window.scrollY=options.top;},requestAnimationFrame:callback=>frames.push(callback)},document:{querySelector:get,createElement:tag=>new Element(tag)},location:{href:'https://test.local/website/listening-study.html?group=1'},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},FormData:class{constructor(form){this.values=new Map(walk(form).filter(n=>n.checked).map(n=>[n.name,n.value]));}get(k){return this.values.get(k)||null;}}};
  for(const [name,value]of Object.entries(globals)){const old=Object.getOwnPropertyDescriptor(globalThis,name);Object.defineProperty(globalThis,name,{configurable:true,value});t.after(()=>old?Object.defineProperty(globalThis,name,old):delete globalThis[name]);}
  const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'질문'+i,options:[{id:'choice-q'+i,label:'기존 보기'},{id:'unknown',label:'모르겠음'}]}));
  let state={study_id:study,participant_id:'P001',group:'1',current_index:index,total:10,completed:false,playback_count:0,playback_completed:false,audio_url:'/api/listening-study/audio/ticket-'+index,questions};
@@ -36,7 +36,7 @@ async function fixture(t,{index=0,joined=false}={}){
  await import('../../.sites-runtime/public/website/js/listening-study-participant.js?test='+serial++);await tick();
  const dispatch=async(id,type)=>{get(id).dispatchEvent(new Event(type,{cancelable:true}));await tick();await tick();};
  const choose=()=>{for(const q of questions)walk(get('#key-questions')).find(n=>n.value==='choice-'+q.id).checked=true;for(const [name,value]of [['naturalness_score','5'],['noise_score','1']])walk(get('#scales')).find(n=>n.name===name&&n.value===value).checked=true;};
- return {get,dispatch,choose,submitted,storage,study,questions,scrolls,setFail:()=>failResponse=true,setLost:()=>loseResponse=true,setGate:p=>finishGate=p};
+ return {get,dispatch,choose,submitted,storage,study,questions,scrolls,paint:()=>frames.splice(0).forEach(callback=>callback()),setFail:()=>failResponse=true,setLost:()=>loseResponse=true,setGate:p=>finishGate=p};
 }
 
 test('실제 submit 이벤트의 await 뒤 저장·초기화와 재청취 중 보기·답 유지',async t=>{
@@ -69,6 +69,7 @@ test('완료 요청 대기 중 재청취에서 보기 유지와 10번째 응답 
 test('그룹 청취 화면은 홈페이지 현황으로 돌아가며 조건·정답·파일명은 노출하지 않는다',async()=>{
  const html=await readFile(new URL('../../src/listening-test/listening-study.html',import.meta.url),'utf8');
  assert.match(html,/<h2 id="trial-title" tabindex="-1"/);assert(html.indexOf('id="key-questions"')<html.indexOf('id="scales"'));
+ assert.match(html,/<html[^>]*class="listening-study-page"/);
  assert.match(html,/name="viewport"/);assert.match(html,/<audio[^>]*\scontrols/);assert.match(html,/href="\/website\/#listening-test"/);
  assert.doesNotMatch(html,/STOI|ESTOI|BPF|SS01|Wiener01|instruction01|warning01/);
  assert.doesNotMatch(html,/<textarea/);assert.match(html,/key-questions/);
@@ -81,6 +82,7 @@ test('그룹 청취 화면은 홈페이지 현황으로 돌아가며 조건·정
 test('다음 음원·완료·서버 복구에서 화면 위로 이동하며 재청취·저장 실패는 위치를 유지한다',async t=>{
  const f=await fixture(t),{get}=f;assert.equal(window.history.scrollRestoration,'manual');
  await f.dispatch('#join-form','submit');assert.equal(get('#trial-title').focusCalls.length,1);
+ f.paint();assert.equal(window.scrollY,0);
  await f.dispatch('#audio','ended');f.choose();const first=f.scrolls.length;
  get('#audio').play();get('#audio').pause();await f.dispatch('#audio','ended');
  assert.equal(f.scrolls.length,first);
@@ -89,9 +91,10 @@ test('다음 음원·완료·서버 복구에서 화면 위로 이동하며 재�
  await f.dispatch('#answer-form','submit');assert.equal(f.scrolls.length,first+1);
  assert.deepEqual(f.scrolls.at(-1),{top:0,left:0,behavior:'instant'});
  assert.equal(get('#trial-title').focusCalls.length,2);
+ window.scrollY=1200;f.paint();assert.equal(window.scrollY,0);assert.equal(f.scrolls.length,first+2);
  await f.dispatch('#audio','ended');f.choose();f.setLost();await f.dispatch('#answer-form','submit');
- assert.equal(f.scrolls.length,first+1);await f.dispatch('#retry','click');
- assert.equal(f.scrolls.length,first+2);
+ assert.equal(f.scrolls.length,first+2);await f.dispatch('#retry','click');
+ assert.equal(f.scrolls.length,first+3);window.scrollY=1200;f.paint();assert.equal(window.scrollY,0);
 });
 
 
